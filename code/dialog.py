@@ -11,6 +11,7 @@ import textwrap
 ############### Own Modules ############
 from utilities import is_void, get_number
 from pandastable_local import util
+from dialog_tooltips import attach_tooltips
 
 
 class findRepDialog(FindReplaceDialog):
@@ -82,6 +83,7 @@ class Dialogs(BaseDialog):
         self.add_window_help(m)
         self.createWidgets(m)
         self.buttonsFrame()
+        attach_tooltips(self.main, title)  # texts from tooltips.json
         apply_dialog_theme(self.main)
         return
 

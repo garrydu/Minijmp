@@ -1,0 +1,2866 @@
+{
+ "shared": [
+  {
+   "section": "",
+   "label": "OK",
+   "tooltip": "Run the analysis with these settings and close this window. Results go to the output window."
+  },
+  {
+   "section": "",
+   "label": "Cancel",
+   "tooltip": "Close this window without running anything."
+  },
+  {
+   "section": "",
+   "label": "Help",
+   "tooltip": "Open the help page for this analysis in your web browser."
+  },
+  {
+   "section": "",
+   "label": "Plot",
+   "tooltip": "Draw the plot with these settings. The window stays open so you can change settings and plot again."
+  },
+  {
+   "section": "",
+   "label": "Close",
+   "tooltip": "Close this window."
+  },
+  {
+   "section": "X Axis",
+   "label": "Label",
+   "tooltip": "Title of the X axis. Leave empty to use the column name."
+  },
+  {
+   "section": "X Axis",
+   "label": "Min",
+   "tooltip": "Lowest value shown on the X axis. Auto (or any non-number) fits the data plus the margin."
+  },
+  {
+   "section": "X Axis",
+   "label": "Max",
+   "tooltip": "Highest value shown on the X axis. Auto (or any non-number) fits the data plus the margin."
+  },
+  {
+   "section": "Y Axis",
+   "label": "Label",
+   "tooltip": "Title of the Y axis. Leave empty to use the column name."
+  },
+  {
+   "section": "Y Axis",
+   "label": "Min",
+   "tooltip": "Lowest value shown on the Y axis. Auto (or any non-number) fits the data plus the margin."
+  },
+  {
+   "section": "Y Axis",
+   "label": "Max",
+   "tooltip": "Highest value shown on the Y axis. Auto (or any non-number) fits the data plus the margin."
+  },
+  {
+   "section": "Plot Setting",
+   "label": "Show Grid",
+   "tooltip": "Draw grid lines on the plot."
+  },
+  {
+   "section": "Plot Setting",
+   "label": "Show Legend",
+   "tooltip": "Show a legend that names the plotted items."
+  },
+  {
+   "section": "Plot Setting",
+   "label": "Margin",
+   "tooltip": "Space added around the data on Auto axes, as a fraction of the data range (0.1 = 10%)."
+  },
+  {
+   "section": "Alpha for CI and etc.",
+   "label": "Alpha",
+   "tooltip": "Significance level. Confidence intervals are 1 - alpha (0.05 gives 95%); p-values below alpha are significant."
+  }
+ ],
+ "dialogs": {
+  "2D Histogram": [
+   {
+    "section": "Data",
+    "label": "X Data Column",
+    "tooltip": "Numeric column for the X axis of the 2D histogram (heatmap of counts)."
+   },
+   {
+    "section": "Data",
+    "label": "Y Data Column",
+    "tooltip": "Numeric column for the Y axis of the 2D histogram (heatmap of counts)."
+   },
+   {
+    "section": "Grouping Data (Optional)",
+    "label": "Hue Data Column",
+    "tooltip": "Optional column that splits the data into groups, each drawn as its own colored heatmap."
+   },
+   {
+    "section": "Histogram Setting",
+    "label": "Bins",
+    "tooltip": "Number of bins on each axis. Leave Auto for automatic binning. Ignored if Bin Width is set."
+   },
+   {
+    "section": "Histogram Setting",
+    "label": "Bin Width",
+    "tooltip": "Bin width in data units on each axis; overrides Bins. Leave Auto for automatic."
+   },
+   {
+    "section": "X Axis",
+    "label": "Label",
+    "tooltip": "X axis title. Leave empty to use the column name."
+   },
+   {
+    "section": "X Axis",
+    "label": "Min",
+    "tooltip": "Left end of the X axis. Leave Auto (or any non-number) to fit the data."
+   },
+   {
+    "section": "X Axis",
+    "label": "Max",
+    "tooltip": "Right end of the X axis. Leave Auto (or any non-number) to fit the data."
+   },
+   {
+    "section": "Y Axis",
+    "label": "Label",
+    "tooltip": "Y axis title. Leave empty to use the column name."
+   },
+   {
+    "section": "Y Axis",
+    "label": "Min",
+    "tooltip": "Bottom of the Y axis. Leave Auto (or any non-number) to fit the data."
+   },
+   {
+    "section": "Y Axis",
+    "label": "Max",
+    "tooltip": "Top of the Y axis. Leave Auto (or any non-number) to fit the data."
+   },
+   {
+    "section": "Plot Setting",
+    "label": "Margin",
+    "tooltip": "Axis padding fraction. Not used by this plot; set X/Y Min and Max to change the range."
+   },
+   {
+    "section": "Color Palettes",
+    "label": "Palettes",
+    "tooltip": "Seaborn color palette for the hue groups; the strip previews it. Ignored when no grouping column is set."
+   }
+  ],
+  "Apply Function": [
+   {
+    "section": "",
+    "label": "Function:",
+    "tooltip": "NumPy function applied to the selected columns row by row (subtract, divide, mod... use the first two columns)."
+   },
+   {
+    "section": "",
+    "label": "New column name:",
+    "tooltip": "Name of the result column. Empty: the function name plus the column names."
+   },
+   {
+    "section": "",
+    "label": "In place:",
+    "tooltip": "Write the result over the first selected column instead of adding a new column."
+   },
+   {
+    "section": "",
+    "label": "New column suffix:",
+    "tooltip": "Not used at present; the new column is named by \"New column name\"."
+   }
+  ],
+  "Box Plot": [
+   {
+    "section": "Data in one column",
+    "label": "Data Col.",
+    "tooltip": "Numeric column to show as box plots. Non-numeric cells are skipped."
+   },
+   {
+    "section": "Data in one column",
+    "label": "Group Col.",
+    "tooltip": "Optional column whose values split the data into one box per group. Leave empty for a single box."
+   },
+   {
+    "section": "Data in its own column",
+    "label": "columns",
+    "tooltip": "Pick several columns to plot each as its own group; overrides the fields above. Press Esc to clear the selection."
+   },
+   {
+    "section": "X Axis",
+    "label": "Label",
+    "tooltip": "X axis title. Leave empty to use the group column name."
+   },
+   {
+    "section": "Y Axis",
+    "label": "Label",
+    "tooltip": "Y axis title. Leave empty to use the data column name."
+   },
+   {
+    "section": "Y Axis",
+    "label": "Min",
+    "tooltip": "Bottom of the Y axis. Leave Auto (or any non-number) to fit the data."
+   },
+   {
+    "section": "Y Axis",
+    "label": "Max",
+    "tooltip": "Top of the Y axis. Leave Auto (or any non-number) to fit the data."
+   },
+   {
+    "section": "Horizontal ref lines (optional)",
+    "label": "Y positions (sep by ,)",
+    "tooltip": "Y values for dashed horizontal reference lines, separated by commas or spaces. Leave empty for none."
+   },
+   {
+    "section": "Horizontal ref lines (optional)",
+    "label": "Show Label",
+    "tooltip": "Print each reference line's value next to it at the right edge of the plot."
+   },
+   {
+    "section": "Plot Setting",
+    "label": "Box Width",
+    "tooltip": "Box width: Full, Half or 1/4 of the space given to each group."
+   },
+   {
+    "section": "Extended Features",
+    "label": "Swarm Dots",
+    "tooltip": "Overlay every data point as a beeswarm (non-overlapping dots); flier markers are then hidden."
+   },
+   {
+    "section": "Extended Features",
+    "label": "Swarm Only",
+    "tooltip": "Show only the beeswarm dots, without boxes. Turns on swarm dots automatically."
+   },
+   {
+    "section": "Extended Features",
+    "label": "Hide Fliers",
+    "tooltip": "Hide the outlier markers beyond the whiskers. Whiskers are not changed."
+   },
+   {
+    "section": "Extended Features",
+    "label": "Log Y",
+    "tooltip": "Use a log scale for the value (Y) axis."
+   },
+   {
+    "section": "Professional Settings",
+    "label": "Native X Scale",
+    "tooltip": "Place a numeric or date group column at its real positions instead of evenly spaced categories."
+   },
+   {
+    "section": "Professional Settings",
+    "label": "Whisker Length or Percentiles",
+    "tooltip": "Whisker length as a multiple of the IQR (default 1.5 = Tukey), or percentiles like (5, 95). Invalid input uses 1.5."
+   }
+  ],
+  "Box Plot with Groups": [
+   {
+    "section": "Data have to be stacked",
+    "label": "Data Col.",
+    "tooltip": "Numeric column of values, stacked in one column. Required."
+   },
+   {
+    "section": "Data have to be stacked",
+    "label": "Group Col.",
+    "tooltip": "Optional column whose values give one box per group along the X axis."
+   },
+   {
+    "section": "Subgrouping",
+    "label": "Subgrouping Col. (Hue)",
+    "tooltip": "Optional column that splits each group into colored side-by-side boxes (seaborn hue)."
+   },
+   {
+    "section": "X Axis",
+    "label": "Label",
+    "tooltip": "X axis title. Leave empty to use the group column name."
+   },
+   {
+    "section": "Y Axis",
+    "label": "Label",
+    "tooltip": "Y axis title. Leave empty to use the data column name."
+   },
+   {
+    "section": "Y Axis",
+    "label": "Min",
+    "tooltip": "Bottom of the Y axis. Leave Auto (or any non-number) to fit the data."
+   },
+   {
+    "section": "Y Axis",
+    "label": "Max",
+    "tooltip": "Top of the Y axis. Leave Auto (or any non-number) to fit the data."
+   },
+   {
+    "section": "Horizontal ref lines (optional)",
+    "label": "Y positions (sep by ,)",
+    "tooltip": "Y values for dashed horizontal reference lines, separated by commas or spaces. Leave empty for none."
+   },
+   {
+    "section": "Horizontal ref lines (optional)",
+    "label": "Show Label",
+    "tooltip": "Print each reference line's value next to it at the right edge of the plot."
+   },
+   {
+    "section": "Plot Setting",
+    "label": "Box Width",
+    "tooltip": "Box width: Full, Half or 1/4 of the space given to each group."
+   },
+   {
+    "section": "Extended Features",
+    "label": "Swarm Dots",
+    "tooltip": "Overlay every data point as a beeswarm (non-overlapping dots); flier markers are then hidden."
+   },
+   {
+    "section": "Extended Features",
+    "label": "Hide Fliers",
+    "tooltip": "Hide the outlier markers beyond the whiskers. Whiskers are not changed."
+   },
+   {
+    "section": "Extended Features",
+    "label": "Log Y Scale",
+    "tooltip": "Use a log scale for the value (Y) axis."
+   },
+   {
+    "section": "Swarm Dots Setting",
+    "label": "Swarm Only",
+    "tooltip": "Show only the beeswarm dots, without boxes. Turns on swarm dots automatically."
+   },
+   {
+    "section": "Swarm Dots Setting",
+    "label": "Seperate",
+    "tooltip": "Draw swarm dots for each subgroup (Hue) separately, side by side, instead of mixed. Needs a Hue column."
+   },
+   {
+    "section": "Swarm Dots Setting",
+    "label": "Size",
+    "tooltip": "Size of the swarm dots in points (default 5). Values of 0 or less use 5."
+   },
+   {
+    "section": "Professional Settings",
+    "label": "Native X Scale",
+    "tooltip": "Place a numeric or date group column at its real positions instead of evenly spaced categories."
+   },
+   {
+    "section": "Professional Settings",
+    "label": "Whisker Length or Percentiles",
+    "tooltip": "Whisker length as a multiple of the IQR (default 1.5 = Tukey), or percentiles like (5, 95). Invalid input uses 1.5."
+   },
+   {
+    "section": "Color Palettes",
+    "label": "Palettes",
+    "tooltip": "Seaborn color palette for the boxes; the strip previews it. Swarm dots use it only with Swarm Only."
+   }
+  ],
+  "Categorical data": [
+   {
+    "section": "",
+    "label": "Convert to integer codes:",
+    "tooltip": "Replace each category of the current column by an integer code (0, 1, 2, ...) in a new column."
+   },
+   {
+    "section": "",
+    "label": "Name:",
+    "tooltip": "Name of the new column. Empty keeps the column name (binning adds \"_binned\")."
+   },
+   {
+    "section": "",
+    "label": "Get dummies:",
+    "tooltip": "Add one 0/1 column per category (dummy variables), e.g. for model fitting. Overrides the other options."
+   },
+   {
+    "section": "",
+    "label": "Dummies prefix:",
+    "tooltip": "Text put in front of the dummy column names. Empty uses the category values only."
+   },
+   {
+    "section": "",
+    "label": "Numerical bins:",
+    "tooltip": "Cut a number column into bins: one number = that many equal bins, or bin edges separated by commas."
+   },
+   {
+    "section": "",
+    "label": "Labels:",
+    "tooltip": "Names of the bins, separated by commas (one fewer than the edges). With a bin count, A, B, C... are used."
+   }
+  ],
+  "Clean Data": [
+   {
+    "section": "",
+    "label": "Fill missing method:",
+    "tooltip": "How to fill empty cells: with a value, copied from above or below, or a straight line between neighbours."
+   },
+   {
+    "section": "",
+    "label": "Fill empty data with:",
+    "tooltip": "Value for \"fill with a value\". A number fills all columns; text fills only text columns."
+   },
+   {
+    "section": "",
+    "label": "Limit gaps:",
+    "tooltip": "Most empty cells in a row to fill when copying from above/below. 0 = no limit."
+   },
+   {
+    "section": "",
+    "label": "Drop columns with null data:",
+    "tooltip": "Remove columns with empty cells (any or all of them empty, see Drop method)."
+   },
+   {
+    "section": "",
+    "label": "Drop rows with null data:",
+    "tooltip": "Remove rows with empty cells (any or all of them empty, see Drop method)."
+   },
+   {
+    "section": "",
+    "label": "Drop method:",
+    "tooltip": "any: drop when at least one cell is empty. all: drop only when every cell is empty."
+   },
+   {
+    "section": "",
+    "label": "Column subset for dropping:",
+    "tooltip": "Only look at this column when dropping rows. Empty: look at all columns."
+   },
+   {
+    "section": "",
+    "label": "Drop duplicate rows:",
+    "tooltip": "Remove rows that are exact copies of an earlier row."
+   },
+   {
+    "section": "",
+    "label": "Drop duplicate columns:",
+    "tooltip": "Remove columns whose name repeats an earlier column name."
+   },
+   {
+    "section": "",
+    "label": "Round numbers:",
+    "tooltip": "Round number columns to this many decimals. 0 = no rounding."
+   }
+  ],
+  "Confidence Intervals": [
+   {
+    "section": "Data Col. Select",
+    "label": "",
+    "tooltip": "Numeric column for the confidence intervals of the population mean and standard deviation (assumes normality)."
+   },
+   {
+    "section": "Alpha for CI and etc.",
+    "label": "Alpha",
+    "tooltip": "Significance level; CIs are (1 - alpha) x 100%, e.g. 0.05 gives 95%. Default 0.05. Sets both two-sided CIs and one-sided bounds."
+   }
+  ],
+  "Contingency Table and Chi SQ Test": [
+   {
+    "section": "Raw Data (categorical values)",
+    "label": "Rows",
+    "tooltip": "Categorical column whose levels form the table rows. Ignored if summarized count columns are selected."
+   },
+   {
+    "section": "Raw Data (categorical values)",
+    "label": "Columns",
+    "tooltip": "Categorical column whose levels form the table columns. Ignored if summarized count columns are selected."
+   },
+   {
+    "section": "Summarized in a 2 way table (overriding)",
+    "label": "columns",
+    "tooltip": "Count columns of an already-summarized table, one per level. If any are selected, the raw data above is ignored."
+   },
+   {
+    "section": "Summarized in a 2 way table (overriding)",
+    "label": "Row labels (optional col.)",
+    "tooltip": "Optional column with labels for the summarized table rows. Leave empty to label rows A, B, C..."
+   }
+  ],
+  "Control Chart C": [
+   {
+    "section": "Input Column",
+    "label": "Y, n Defective",
+    "tooltip": "Column with the number of defects counted in each subgroup (equal opportunity per subgroup)."
+   },
+   {
+    "section": "X axis setting (optional)",
+    "label": "X Label",
+    "tooltip": "X axis label. Leave empty to use 'Subgroup', or the Axes Label Col. name if one is chosen."
+   },
+   {
+    "section": "X axis setting (optional)",
+    "label": "Axes Label Col.",
+    "tooltip": "Column whose values label the X axis ticks. Rows blank in either column are skipped. Leave empty to number points 1, 2, ..."
+   },
+   {
+    "section": "X axis setting (optional)",
+    "label": "Max Axes Labels",
+    "tooltip": "Maximum number of X tick labels (default 25); labels are thinned out when there are more points."
+   },
+   {
+    "section": "Y axis setting (optional)",
+    "label": "Y Label",
+    "tooltip": "Y axis label. Leave empty for 'Count (column name)'."
+   },
+   {
+    "section": "Y ref lines (optional)",
+    "label": "Y positions (sep by ,)",
+    "tooltip": "Values for gray reference lines on the chart, separated by commas. Leave empty for none."
+   },
+   {
+    "section": "Known Historical Parameters (optional)",
+    "label": "Process Mean",
+    "tooltip": "Not used by this attribute chart; the center line always comes from the data."
+   },
+   {
+    "section": "Known Historical Parameters (optional)",
+    "label": "Process SD",
+    "tooltip": "Not used by this attribute chart; limits come from the binomial/Poisson model of the data."
+   },
+   {
+    "section": "Misc.",
+    "label": "Pooled SD",
+    "tooltip": "Not used by this chart; disabled."
+   },
+   {
+    "section": "Misc.",
+    "label": "All SD lines",
+    "tooltip": "Not used by this attribute chart; zone lines are drawn only on I, MR and X-bar charts."
+   }
+  ],
+  "Control Chart I": [
+   {
+    "section": "Input Column",
+    "label": "Values",
+    "tooltip": "Column with the numeric individual values to chart."
+   },
+   {
+    "section": "X axis setting (optional)",
+    "label": "X Label",
+    "tooltip": "X axis label. Leave empty to use the values column name."
+   },
+   {
+    "section": "X axis setting (optional)",
+    "label": "Axes Label Col.",
+    "tooltip": "Column whose values label the X axis ticks. Rows blank in either column are skipped. Leave empty to number points 1, 2, ..."
+   },
+   {
+    "section": "X axis setting (optional)",
+    "label": "Max Axes Labels",
+    "tooltip": "Maximum number of X tick labels (default 25); labels are thinned out when there are more points."
+   },
+   {
+    "section": "Y axis setting (optional)",
+    "label": "Y Label",
+    "tooltip": "Y axis label of the Individuals chart. Leave empty for the default label."
+   },
+   {
+    "section": "Y ref lines (optional)",
+    "label": "Y positions (sep by ,)",
+    "tooltip": "Values for gray reference lines on the chart, separated by commas. Leave empty for none."
+   },
+   {
+    "section": "Known Historical Parameters (optional)",
+    "label": "Process Mean",
+    "tooltip": "Known process mean, used as the center line instead of the data average. Leave empty to estimate from the data."
+   },
+   {
+    "section": "Known Historical Parameters (optional)",
+    "label": "Process SD",
+    "tooltip": "Known process SD, used for the control limits instead of MR-bar/d2. Leave empty to estimate from the data."
+   },
+   {
+    "section": "Misc.",
+    "label": "Pooled SD",
+    "tooltip": "Estimate sigma by the pooled SD. Only available for X-bar charts; disabled here."
+   },
+   {
+    "section": "Misc.",
+    "label": "All SD lines",
+    "tooltip": "Also draw dashed lines at 1 and 2 sigma from the center line (zone lines)."
+   }
+  ],
+  "Control Chart I/MR": [
+   {
+    "section": "Input Column",
+    "label": "Values",
+    "tooltip": "Column with the numeric individual values to chart."
+   },
+   {
+    "section": "Input Column",
+    "label": "Moving Range",
+    "tooltip": "Number of consecutive points per moving range (default 2). Invalid or too large values fall back to 2."
+   },
+   {
+    "section": "X axis setting (optional)",
+    "label": "X Label",
+    "tooltip": "X axis label. Leave empty to use the values column name."
+   },
+   {
+    "section": "X axis setting (optional)",
+    "label": "Axes Label Col.",
+    "tooltip": "Column whose values label the X axis ticks. Rows blank in either column are skipped. Leave empty to number points 1, 2, ..."
+   },
+   {
+    "section": "X axis setting (optional)",
+    "label": "Max Axes Labels",
+    "tooltip": "Maximum number of X tick labels (default 25); labels are thinned out when there are more points."
+   },
+   {
+    "section": "Y axis setting (optional)",
+    "label": "Y Label",
+    "tooltip": "Y axis label of the Individuals chart. Leave empty for the default label."
+   },
+   {
+    "section": "Y axis setting (optional)",
+    "label": "Y Label for chart 2",
+    "tooltip": "Y axis label of the Moving Range chart. Leave empty for the default label."
+   },
+   {
+    "section": "Y ref lines (optional)",
+    "label": "Y positions (sep by ,)",
+    "tooltip": "Values for gray reference lines on the Individuals chart, separated by commas. Leave empty for none."
+   },
+   {
+    "section": "Y ref lines (optional)",
+    "label": "Y pos for chart 2",
+    "tooltip": "Values for gray reference lines on the Moving Range chart, separated by commas. Leave empty for none."
+   },
+   {
+    "section": "Known Historical Parameters (optional)",
+    "label": "Process Mean",
+    "tooltip": "Known process mean, used as the center line instead of the data average. Leave empty to estimate from the data."
+   },
+   {
+    "section": "Known Historical Parameters (optional)",
+    "label": "Process SD",
+    "tooltip": "Known process SD, used for the control limits instead of the estimate from the data. Leave empty to estimate."
+   },
+   {
+    "section": "Misc.",
+    "label": "Pooled SD",
+    "tooltip": "Estimate sigma by the pooled SD. Only available for X-bar charts; disabled here."
+   },
+   {
+    "section": "Misc.",
+    "label": "All SD lines",
+    "tooltip": "Also draw dashed lines at 1 and 2 sigma from the center line (zone lines)."
+   }
+  ],
+  "Control Chart MR": [
+   {
+    "section": "Input Column",
+    "label": "Values",
+    "tooltip": "Column with the numeric individual values to chart."
+   },
+   {
+    "section": "Input Column",
+    "label": "Moving Range",
+    "tooltip": "Number of consecutive points per moving range (default 2). Invalid or too large values fall back to 2."
+   },
+   {
+    "section": "X axis setting (optional)",
+    "label": "X Label",
+    "tooltip": "X axis label. Leave empty to use the values column name."
+   },
+   {
+    "section": "X axis setting (optional)",
+    "label": "Axes Label Col.",
+    "tooltip": "Column whose values label the X axis ticks. Rows blank in either column are skipped. Leave empty to number points 1, 2, ..."
+   },
+   {
+    "section": "X axis setting (optional)",
+    "label": "Max Axes Labels",
+    "tooltip": "Maximum number of X tick labels (default 25); labels are thinned out when there are more points."
+   },
+   {
+    "section": "Y axis setting (optional)",
+    "label": "Y Label",
+    "tooltip": "Y axis label of the Moving Range chart. Leave empty for the default label."
+   },
+   {
+    "section": "Y ref lines (optional)",
+    "label": "Y positions (sep by ,)",
+    "tooltip": "Values for gray reference lines on the Moving Range chart, separated by commas. Leave empty for none."
+   },
+   {
+    "section": "Known Historical Parameters (optional)",
+    "label": "Process Mean",
+    "tooltip": "Known process mean. Does not change the Moving Range chart, which only plots ranges."
+   },
+   {
+    "section": "Known Historical Parameters (optional)",
+    "label": "Process SD",
+    "tooltip": "Known process SD, used for the control limits instead of the estimate from the data. Leave empty to estimate."
+   },
+   {
+    "section": "Misc.",
+    "label": "Pooled SD",
+    "tooltip": "Estimate sigma by the pooled SD. Only available for X-bar charts; disabled here."
+   },
+   {
+    "section": "Misc.",
+    "label": "All SD lines",
+    "tooltip": "Also draw dashed lines at 1 and 2 sigma from the center line (zone lines)."
+   }
+  ],
+  "Control Chart NP": [
+   {
+    "section": "Input Column",
+    "label": "Y, n Defective",
+    "tooltip": "Column with the number of defective items in each subgroup."
+   },
+   {
+    "section": "Input Column",
+    "label": "n Trials",
+    "tooltip": "Number of items inspected in every subgroup (constant sample size, whole number; default 200)."
+   },
+   {
+    "section": "X axis setting (optional)",
+    "label": "X Label",
+    "tooltip": "X axis label. Leave empty to use 'Subgroup', or the Axes Label Col. name if one is chosen."
+   },
+   {
+    "section": "X axis setting (optional)",
+    "label": "Axes Label Col.",
+    "tooltip": "Column whose values label the X axis ticks. Rows blank in either column are skipped. Leave empty to number points 1, 2, ..."
+   },
+   {
+    "section": "X axis setting (optional)",
+    "label": "Max Axes Labels",
+    "tooltip": "Maximum number of X tick labels (default 25); labels are thinned out when there are more points."
+   },
+   {
+    "section": "Y axis setting (optional)",
+    "label": "Y Label",
+    "tooltip": "Y axis label. Leave empty for 'Count (column name)'."
+   },
+   {
+    "section": "Y ref lines (optional)",
+    "label": "Y positions (sep by ,)",
+    "tooltip": "Values for gray reference lines on the chart, separated by commas. Leave empty for none."
+   },
+   {
+    "section": "Known Historical Parameters (optional)",
+    "label": "Process Mean",
+    "tooltip": "Not used by this attribute chart; the center line always comes from the data."
+   },
+   {
+    "section": "Known Historical Parameters (optional)",
+    "label": "Process SD",
+    "tooltip": "Not used by this attribute chart; limits come from the binomial/Poisson model of the data."
+   },
+   {
+    "section": "Misc.",
+    "label": "Pooled SD",
+    "tooltip": "Not used by this chart; disabled."
+   },
+   {
+    "section": "Misc.",
+    "label": "All SD lines",
+    "tooltip": "Not used by this attribute chart; zone lines are drawn only on I, MR and X-bar charts."
+   }
+  ],
+  "Control Chart P": [
+   {
+    "section": "Input Column",
+    "label": "Y, n Defective",
+    "tooltip": "Column with the number of defective items in each subgroup."
+   },
+   {
+    "section": "Input Column",
+    "label": "n Trials",
+    "tooltip": "Column with the number of items inspected in each subgroup (sample size may vary by row)."
+   },
+   {
+    "section": "X axis setting (optional)",
+    "label": "X Label",
+    "tooltip": "X axis label. Leave empty to use 'Subgroup', or the Axes Label Col. name if one is chosen."
+   },
+   {
+    "section": "X axis setting (optional)",
+    "label": "Axes Label Col.",
+    "tooltip": "Column whose values label the X axis ticks. Rows blank in either column are skipped. Leave empty to number points 1, 2, ..."
+   },
+   {
+    "section": "X axis setting (optional)",
+    "label": "Max Axes Labels",
+    "tooltip": "Maximum number of X tick labels (default 25); labels are thinned out when there are more points."
+   },
+   {
+    "section": "Y axis setting (optional)",
+    "label": "Y Label",
+    "tooltip": "Y axis label. Leave empty for 'Proportion (column name)'."
+   },
+   {
+    "section": "Y ref lines (optional)",
+    "label": "Y positions (sep by ,)",
+    "tooltip": "Values for gray reference lines on the chart, separated by commas. Leave empty for none."
+   },
+   {
+    "section": "Known Historical Parameters (optional)",
+    "label": "Process Mean",
+    "tooltip": "Not used by this attribute chart; the center line always comes from the data."
+   },
+   {
+    "section": "Known Historical Parameters (optional)",
+    "label": "Process SD",
+    "tooltip": "Not used by this attribute chart; limits come from the binomial/Poisson model of the data."
+   },
+   {
+    "section": "Misc.",
+    "label": "Pooled SD",
+    "tooltip": "Not used by this chart; disabled."
+   },
+   {
+    "section": "Misc.",
+    "label": "All SD lines",
+    "tooltip": "Not used by this attribute chart; zone lines are drawn only on I, MR and X-bar charts."
+   }
+  ],
+  "Control Chart U": [
+   {
+    "section": "Input Column",
+    "label": "Y, n Defective",
+    "tooltip": "Column with the number of defects counted in each subgroup."
+   },
+   {
+    "section": "Input Column",
+    "label": "Unit Size",
+    "tooltip": "Column with the number of units inspected in each subgroup; defects per unit = count / unit size."
+   },
+   {
+    "section": "X axis setting (optional)",
+    "label": "X Label",
+    "tooltip": "X axis label. Leave empty to use 'Subgroup', or the Axes Label Col. name if one is chosen."
+   },
+   {
+    "section": "X axis setting (optional)",
+    "label": "Axes Label Col.",
+    "tooltip": "Column whose values label the X axis ticks. Rows blank in either column are skipped. Leave empty to number points 1, 2, ..."
+   },
+   {
+    "section": "X axis setting (optional)",
+    "label": "Max Axes Labels",
+    "tooltip": "Maximum number of X tick labels (default 25); labels are thinned out when there are more points."
+   },
+   {
+    "section": "Y axis setting (optional)",
+    "label": "Y Label",
+    "tooltip": "Y axis label. Leave empty for 'Count per unit for column name'."
+   },
+   {
+    "section": "Y ref lines (optional)",
+    "label": "Y positions (sep by ,)",
+    "tooltip": "Values for gray reference lines on the chart, separated by commas. Leave empty for none."
+   },
+   {
+    "section": "Known Historical Parameters (optional)",
+    "label": "Process Mean",
+    "tooltip": "Not used by this attribute chart; the center line always comes from the data."
+   },
+   {
+    "section": "Known Historical Parameters (optional)",
+    "label": "Process SD",
+    "tooltip": "Not used by this attribute chart; limits come from the binomial/Poisson model of the data."
+   },
+   {
+    "section": "Misc.",
+    "label": "Pooled SD",
+    "tooltip": "Not used by this chart; disabled."
+   },
+   {
+    "section": "Misc.",
+    "label": "All SD lines",
+    "tooltip": "Not used by this attribute chart; zone lines are drawn only on I, MR and X-bar charts."
+   }
+  ],
+  "Control Chart X Bar/R": [
+   {
+    "section": "Input Column",
+    "label": "Values",
+    "tooltip": "Column with the numeric measurements; blanks and text are left out of their subgroup."
+   },
+   {
+    "section": "Input Column / Grouping By",
+    "label": "Size",
+    "tooltip": "Number of consecutive rows per subgroup. Takes priority over ID Col.; leave empty to group by ID column."
+   },
+   {
+    "section": "Input Column / Grouping By",
+    "label": "ID Col.",
+    "tooltip": "Column with the subgroup ID of each row, used when Size is empty. Subgroups are sorted by ID; blank IDs are skipped."
+   },
+   {
+    "section": "X axis setting (optional)",
+    "label": "X Label",
+    "tooltip": "X axis label. Leave empty to use the values column name."
+   },
+   {
+    "section": "X axis setting (optional)",
+    "label": "Axes Label Col.",
+    "tooltip": "Column whose non-blank values label the subgroups in order. Leave empty to use subgroup IDs or 1, 2, ..."
+   },
+   {
+    "section": "X axis setting (optional)",
+    "label": "Max Axes Labels",
+    "tooltip": "Maximum number of X tick labels (default 25); labels are thinned out when there are more points."
+   },
+   {
+    "section": "Y axis setting (optional)",
+    "label": "Y Label",
+    "tooltip": "Y axis label of the X-bar chart. Leave empty for the default label."
+   },
+   {
+    "section": "Y axis setting (optional)",
+    "label": "Y Label for chart 2",
+    "tooltip": "Y axis label of the Range chart. Leave empty for the default label."
+   },
+   {
+    "section": "Y ref lines (optional)",
+    "label": "Y positions (sep by ,)",
+    "tooltip": "Values for gray reference lines on the X-bar chart, separated by commas. Leave empty for none."
+   },
+   {
+    "section": "Y ref lines (optional)",
+    "label": "Y pos for chart 2",
+    "tooltip": "Values for gray reference lines on the Range chart, separated by commas. Leave empty for none."
+   },
+   {
+    "section": "Known Historical Parameters (optional)",
+    "label": "Process Mean",
+    "tooltip": "Known process mean, used as the X-bar center line instead of the grand mean. Leave empty to estimate."
+   },
+   {
+    "section": "Known Historical Parameters (optional)",
+    "label": "Process SD",
+    "tooltip": "Known process SD, used for all control limits instead of the estimate from the ranges. Leave empty to estimate."
+   },
+   {
+    "section": "Misc.",
+    "label": "Pooled SD",
+    "tooltip": "Estimate sigma by the pooled SD over c4 instead of from the ranges. Ignored when Process SD is entered."
+   },
+   {
+    "section": "Misc.",
+    "label": "All SD lines",
+    "tooltip": "Also draw dashed lines at 1 and 2 sigma from the center line (zone lines)."
+   }
+  ],
+  "Control Chart X Bar/S": [
+   {
+    "section": "Input Column",
+    "label": "Values",
+    "tooltip": "Column with the numeric measurements; blanks and text are left out of their subgroup."
+   },
+   {
+    "section": "Input Column / Grouping By",
+    "label": "Size",
+    "tooltip": "Number of consecutive rows per subgroup. Takes priority over ID Col.; leave empty to group by ID column."
+   },
+   {
+    "section": "Input Column / Grouping By",
+    "label": "ID Col.",
+    "tooltip": "Column with the subgroup ID of each row, used when Size is empty. Subgroups are sorted by ID; blank IDs are skipped."
+   },
+   {
+    "section": "X axis setting (optional)",
+    "label": "X Label",
+    "tooltip": "X axis label. Leave empty to use the values column name."
+   },
+   {
+    "section": "X axis setting (optional)",
+    "label": "Axes Label Col.",
+    "tooltip": "Column whose non-blank values label the subgroups in order. Leave empty to use subgroup IDs or 1, 2, ..."
+   },
+   {
+    "section": "X axis setting (optional)",
+    "label": "Max Axes Labels",
+    "tooltip": "Maximum number of X tick labels (default 25); labels are thinned out when there are more points."
+   },
+   {
+    "section": "Y axis setting (optional)",
+    "label": "Y Label",
+    "tooltip": "Y axis label of the X-bar chart. Leave empty for the default label."
+   },
+   {
+    "section": "Y axis setting (optional)",
+    "label": "Y Label for chart 2",
+    "tooltip": "Y axis label of the S chart. Leave empty for the default label."
+   },
+   {
+    "section": "Y ref lines (optional)",
+    "label": "Y positions (sep by ,)",
+    "tooltip": "Values for gray reference lines on the X-bar chart, separated by commas. Leave empty for none."
+   },
+   {
+    "section": "Y ref lines (optional)",
+    "label": "Y pos for chart 2",
+    "tooltip": "Values for gray reference lines on the S chart, separated by commas. Leave empty for none."
+   },
+   {
+    "section": "Known Historical Parameters (optional)",
+    "label": "Process Mean",
+    "tooltip": "Known process mean, used as the X-bar center line instead of the grand mean. Leave empty to estimate."
+   },
+   {
+    "section": "Known Historical Parameters (optional)",
+    "label": "Process SD",
+    "tooltip": "Known process SD, used for all control limits instead of the estimate from the subgroup SDs. Leave empty to estimate."
+   },
+   {
+    "section": "Misc.",
+    "label": "Pooled SD",
+    "tooltip": "Estimate sigma by the pooled SD over c4 instead of from the subgroup SDs. Ignored when Process SD is entered."
+   },
+   {
+    "section": "Misc.",
+    "label": "All SD lines",
+    "tooltip": "Also draw dashed lines at 1 and 2 sigma from the center line (zone lines)."
+   }
+  ],
+  "Convert col names": [
+   {
+    "section": "",
+    "label": "replace",
+    "tooltip": "Text to find in every column name."
+   },
+   {
+    "section": "",
+    "label": "with:",
+    "tooltip": "Text that replaces it. Empty removes the found text."
+   },
+   {
+    "section": "",
+    "label": "add symbol to start:",
+    "tooltip": "Text added to the front of every column name."
+   },
+   {
+    "section": "",
+    "label": "make lowercase",
+    "tooltip": "Change all column names to lower case."
+   },
+   {
+    "section": "",
+    "label": "make uppercase",
+    "tooltip": "Change all column names to upper case (ignored when lowercase is also ticked)."
+   }
+  ],
+  "Convert to numeric": [
+   {
+    "section": "",
+    "label": "convert to",
+    "tooltip": "Number type of the result: float (decimals) or int (whole numbers; fails if there are empty cells)."
+   },
+   {
+    "section": "",
+    "label": "convert currency",
+    "tooltip": "Remove $, £, €, commas and \")\" and read \"(\" as a minus sign, so (1,200) becomes -1200."
+   },
+   {
+    "section": "",
+    "label": "try to remove text",
+    "tooltip": "Remove everything except digits and the decimal point before converting (this also drops minus signs)."
+   },
+   {
+    "section": "",
+    "label": "selected columns only:",
+    "tooltip": "Convert only the selected columns. Off: every column in the table."
+   },
+   {
+    "section": "",
+    "label": "fill empty:",
+    "tooltip": "Put 0 in empty cells. Text that cannot be read as a number still becomes empty."
+   }
+  ],
+  "Correlation": [
+   {
+    "section": "X Y Values",
+    "label": "X",
+    "tooltip": "Numeric column for the X (predictor) axis. Rows with a non-numeric X or Y are dropped."
+   },
+   {
+    "section": "X Y Values",
+    "label": "Y",
+    "tooltip": "Numeric column for the Y (response) axis. Rows with a non-numeric X or Y are dropped."
+   },
+   {
+    "section": "Correlation Select",
+    "label": "Pearson: linear relationship",
+    "tooltip": "Pearson r with CI and p-value for linear association. Printed only when an ellipse option is also on."
+   },
+   {
+    "section": "Correlation Select",
+    "label": "Spearman's rho: monotonic relationship",
+    "tooltip": "Spearman's rank correlation rho and p-value: tests for a monotonic relationship."
+   },
+   {
+    "section": "Correlation Select",
+    "label": "Kendall's tau: monotonic relationship",
+    "tooltip": "Kendall's tau rank correlation and p-value: tests for a monotonic relationship, robust to ties and outliers."
+   },
+   {
+    "section": "Correlation Select",
+    "label": "Hoeffding's D: independent or not (Slow, O(n^2))",
+    "tooltip": "Hoeffding's D test of independence; detects non-monotonic dependence. Slow on large data (O(n^2))."
+   },
+   {
+    "section": "Scatter Plot / Pearson's Correlation Only",
+    "label": "Correlation Ellipse",
+    "tooltip": "Shade the (1-alpha) bivariate normal density ellipse. Used only when Pearson is checked."
+   },
+   {
+    "section": "Scatter Plot / Pearson's Correlation Only",
+    "label": "Ellipse Outline",
+    "tooltip": "Draw the density ellipse as a red outline. Used only when Pearson is checked."
+   },
+   {
+    "section": "Scatter Plot / Pearson's Correlation Only",
+    "label": "Alpha",
+    "tooltip": "Significance level for the Pearson correlation CI and the density ellipse. 0.05 = 95%. Used only with Pearson."
+   },
+   {
+    "section": "Scatter Plot / X Axis",
+    "label": "Label",
+    "tooltip": "X-axis title. Leave empty to use the X column name."
+   },
+   {
+    "section": "Scatter Plot / X Axis",
+    "label": "Min",
+    "tooltip": "Lower X-axis limit. 'Auto' (or any non-number) uses the data minimum minus the margin."
+   },
+   {
+    "section": "Scatter Plot / X Axis",
+    "label": "Max",
+    "tooltip": "Upper X-axis limit. 'Auto' (or any non-number) uses the data maximum plus the margin."
+   },
+   {
+    "section": "Scatter Plot / Y Axis",
+    "label": "Label",
+    "tooltip": "Y-axis title. Leave empty to use the Y column name."
+   },
+   {
+    "section": "Scatter Plot / Y Axis",
+    "label": "Min",
+    "tooltip": "Lower Y-axis limit. 'Auto' (or any non-number) uses the data minimum minus the margin."
+   },
+   {
+    "section": "Scatter Plot / Y Axis",
+    "label": "Max",
+    "tooltip": "Upper Y-axis limit. 'Auto' (or any non-number) uses the data maximum plus the margin."
+   },
+   {
+    "section": "Scatter Plot / Plot Setting",
+    "label": "Show Grid",
+    "tooltip": "Show grid lines on the plot."
+   },
+   {
+    "section": "Scatter Plot / Plot Setting",
+    "label": "Show Legend",
+    "tooltip": "Show a legend naming the data points, fit lines and bands."
+   },
+   {
+    "section": "Scatter Plot / Plot Setting",
+    "label": "Margin",
+    "tooltip": "Padding added to each side of 'Auto' axis limits, as a fraction of the data range. 0.1 = 10%."
+   }
+  ],
+  "Count Plot with Groups": [
+   {
+    "section": "Data in one column",
+    "label": "Data Col.",
+    "tooltip": "Column whose distinct values are counted; one bar per value."
+   },
+   {
+    "section": "Data in one column",
+    "label": "Group Col.(optional)",
+    "tooltip": "Optional column that splits each bar into colored side-by-side bars per group. Leave empty for none."
+   },
+   {
+    "section": "Data in its own column",
+    "label": "columns",
+    "tooltip": "Pick several numeric columns to count values per column; overrides the fields above. Press Esc to clear."
+   },
+   {
+    "section": "Plot Settings",
+    "label": "Label",
+    "tooltip": "X axis title. Leave empty to use the data column name."
+   },
+   {
+    "section": "Plot Settings",
+    "label": "Stats.",
+    "tooltip": "Bar height: count, or probability, proportion or percent of all rows."
+   },
+   {
+    "section": "Y Axis",
+    "label": "Label",
+    "tooltip": "Y axis title. Leave empty for the default (the statistic name)."
+   },
+   {
+    "section": "Y Axis",
+    "label": "Min",
+    "tooltip": "Bottom of the Y axis. Leave Auto (or any non-number) to fit the data."
+   },
+   {
+    "section": "Y Axis",
+    "label": "Max",
+    "tooltip": "Top of the Y axis. Leave Auto (or any non-number) to fit the data."
+   },
+   {
+    "section": "Horizontal ref lines (optional)",
+    "label": "Y positions (sep by ,)",
+    "tooltip": "Y values for dashed horizontal reference lines, separated by commas or spaces. Leave empty for none."
+   },
+   {
+    "section": "Horizontal ref lines (optional)",
+    "label": "Show Label",
+    "tooltip": "Print each reference line's value next to it at the right edge of the plot."
+   },
+   {
+    "section": "Color Palettes",
+    "label": "Palettes",
+    "tooltip": "Seaborn color palette for the bars; the strip previews it."
+   }
+  ],
+  "Crossed Gage R&R": [
+   {
+    "section": "Input Columns",
+    "label": "Measurement",
+    "tooltip": "Column with the numeric measurement results. Non-numeric cells are skipped."
+   },
+   {
+    "section": "Input Columns",
+    "label": "Part #",
+    "tooltip": "Column identifying the part measured, treated as categories. At least 2 different parts are needed."
+   },
+   {
+    "section": "Optional Input",
+    "label": "Operators",
+    "tooltip": "Column identifying the operator. Leave empty for a single-operator study; reproducibility is then not estimated."
+   },
+   {
+    "section": "Algo Setting",
+    "label": "Method",
+    "tooltip": "Calculation method: AIAG or EMP (two-way ANOVA, as in Minitab/JMP) or the classic Xbar/R average-and-range method."
+   },
+   {
+    "section": "Algo Setting",
+    "label": "Operator x Part Interaction",
+    "tooltip": "Include the Operator x Part interaction term. Auto keeps it only if its p-value <= Alpha. Ignored by Xbar/R and with no operators."
+   },
+   {
+    "section": "AIAG and Xbar/R setting (optional)",
+    "label": "USL - LSL",
+    "tooltip": "Tolerance width (USL - LSL); adds a %Tolerance column. Leave empty to skip. Used by AIAG and Xbar/R, ignored by EMP."
+   },
+   {
+    "section": "AIAG and Xbar/R setting (optional)",
+    "label": "Historical SD",
+    "tooltip": "Known total process SD (part + gage); adds a %Process column. Leave empty to skip. Used by AIAG and Xbar/R, ignored by EMP."
+   },
+   {
+    "section": "Plot Setting",
+    "label": "Y Label",
+    "tooltip": "Y axis label of the variability chart. Leave empty to use the measurement column name."
+   },
+   {
+    "section": "Alpha for CI and etc.",
+    "label": "Alpha",
+    "tooltip": "Significance level for the Auto interaction test (default 0.05). Values outside (0, 0.5] fall back to 0.05."
+   }
+  ],
+  "Date->string extract": [
+   {
+    "section": "",
+    "label": "Column name:",
+    "tooltip": "Name of the result column. Empty overwrites the column (for extract: names it after the part, e.g. month)."
+   },
+   {
+    "section": "",
+    "label": "Conversion format:",
+    "tooltip": "Not used here; it applies when converting text to dates."
+   },
+   {
+    "section": "",
+    "label": "Extract from datetime:",
+    "tooltip": "Part of the date to put in a column: day, month, year, hour, week of year, quarter..."
+   },
+   {
+    "section": "",
+    "label": "In place:",
+    "tooltip": "With a new name: off puts the new column next to the source, on adds it at the end."
+   },
+   {
+    "section": "",
+    "label": "Force:",
+    "tooltip": "Not used when extracting from dates."
+   }
+  ],
+  "Distribution Plot": [
+   {
+    "section": "Distribution",
+    "label": "Distribution",
+    "tooltip": "Distribution to display. The parameter fields below change with this choice."
+   },
+   {
+    "section": "Distribution",
+    "label": "Mean",
+    "tooltip": "Mean of the distribution: center of the Normal curve, or the average event count (lambda) for Poisson."
+   },
+   {
+    "section": "Distribution",
+    "label": "Standard deviation",
+    "tooltip": "Standard deviation (spread) of the Normal distribution; must be greater than 0."
+   },
+   {
+    "section": "Show the area corresponding to the following",
+    "label": "A specified probability",
+    "tooltip": "Tail probability (between 0 and 1). Shows the x for left, right and equal two-sided tails. Ignored if X is set."
+   },
+   {
+    "section": "Show the area corresponding to the following",
+    "label": "A specified x value (overriding)",
+    "tooltip": "An x value: prints the PDF and left/right tail probabilities at x. Overrides the probability."
+   },
+   {
+    "section": "Show the area corresponding to the following",
+    "label": "Show Plot",
+    "tooltip": "Draw the density curve with the tail cut-offs. Uncheck to only print the results."
+   },
+   {
+    "section": "Distribution",
+    "label": "Degrees of freedom",
+    "tooltip": "Degrees of freedom of the Chi Square or t distribution. A t with large df is close to Normal."
+   },
+   {
+    "section": "Distribution",
+    "label": "Numerator degrees of freedom",
+    "tooltip": "Numerator degrees of freedom of the F distribution."
+   },
+   {
+    "section": "Distribution",
+    "label": "Denominator degrees of freedom",
+    "tooltip": "Denominator degrees of freedom of the F distribution."
+   },
+   {
+    "section": "Distribution",
+    "label": "Scale",
+    "tooltip": "LogNormal shape s: standard deviation of log(X), with log-mean 0 (passed to scipy as the shape, not a scale)."
+   },
+   {
+    "section": "Distribution",
+    "label": "Number of trials",
+    "tooltip": "Number of independent trials n of the Binomial distribution; decimals are truncated."
+   },
+   {
+    "section": "Distribution",
+    "label": "Event probability",
+    "tooltip": "Probability of the event on each trial (between 0 and 1) for the Binomial distribution."
+   }
+  ],
+  "Distribution Plot Compare": [
+   {
+    "section": "Distribution 1",
+    "label": "Distribution",
+    "tooltip": "First distribution, drawn in blue. The parameter fields below change with this choice."
+   },
+   {
+    "section": "Distribution 1",
+    "label": "Mean",
+    "tooltip": "Mean of the distribution: center of the Normal curve, or the average event count (lambda) for Poisson."
+   },
+   {
+    "section": "Distribution 1",
+    "label": "Standard deviation",
+    "tooltip": "Standard deviation (spread) of the Normal distribution; must be greater than 0."
+   },
+   {
+    "section": "Distribution 2",
+    "label": "Distribution",
+    "tooltip": "Second distribution, drawn in green over the first. The parameter fields below change with this choice."
+   },
+   {
+    "section": "Distribution 2",
+    "label": "Mean",
+    "tooltip": "Mean of the distribution: center of the Normal curve, or the average event count (lambda) for Poisson."
+   },
+   {
+    "section": "Distribution 2",
+    "label": "Standard deviation",
+    "tooltip": "Standard deviation (spread) of the Normal distribution; must be greater than 0."
+   },
+   {
+    "section": "Distribution 1",
+    "label": "Degrees of freedom",
+    "tooltip": "Degrees of freedom of the Chi Square or t distribution. A t with large df is close to Normal."
+   },
+   {
+    "section": "Distribution 1",
+    "label": "Numerator degrees of freedom",
+    "tooltip": "Numerator degrees of freedom of the F distribution."
+   },
+   {
+    "section": "Distribution 1",
+    "label": "Denominator degrees of freedom",
+    "tooltip": "Denominator degrees of freedom of the F distribution."
+   },
+   {
+    "section": "Distribution 1",
+    "label": "Scale",
+    "tooltip": "LogNormal shape s: standard deviation of log(X), with log-mean 0 (passed to scipy as the shape, not a scale)."
+   },
+   {
+    "section": "Distribution 1",
+    "label": "Number of trials",
+    "tooltip": "Number of independent trials n of the Binomial distribution; decimals are truncated."
+   },
+   {
+    "section": "Distribution 1",
+    "label": "Event probability",
+    "tooltip": "Probability of the event on each trial (between 0 and 1) for the Binomial distribution."
+   },
+   {
+    "section": "Distribution 2",
+    "label": "Degrees of freedom",
+    "tooltip": "Degrees of freedom of the Chi Square or t distribution. A t with large df is close to Normal."
+   },
+   {
+    "section": "Distribution 2",
+    "label": "Numerator degrees of freedom",
+    "tooltip": "Numerator degrees of freedom of the F distribution."
+   },
+   {
+    "section": "Distribution 2",
+    "label": "Denominator degrees of freedom",
+    "tooltip": "Denominator degrees of freedom of the F distribution."
+   },
+   {
+    "section": "Distribution 2",
+    "label": "Scale",
+    "tooltip": "LogNormal shape s: standard deviation of log(X), with log-mean 0 (passed to scipy as the shape, not a scale)."
+   },
+   {
+    "section": "Distribution 2",
+    "label": "Number of trials",
+    "tooltip": "Number of independent trials n of the Binomial distribution; decimals are truncated."
+   },
+   {
+    "section": "Distribution 2",
+    "label": "Event probability",
+    "tooltip": "Probability of the event on each trial (between 0 and 1) for the Binomial distribution."
+   }
+  ],
+  "Dot Plot with Groups": [
+   {
+    "section": "Y Data in one column",
+    "label": "Y Data Col.",
+    "tooltip": "Numeric column plotted on the Y axis."
+   },
+   {
+    "section": "Y Data in one column",
+    "label": "Group Col.(optional)",
+    "tooltip": "Optional column that colors the dots by group. Leave empty for one color."
+   },
+   {
+    "section": "Y Data in its own column",
+    "label": "columns",
+    "tooltip": "Pick several columns to plot each as its own colored dot series against the X column; overrides the fields above. Esc clears."
+   },
+   {
+    "section": "X Data",
+    "label": "X Data Col.",
+    "tooltip": "Column for the X axis. Required."
+   },
+   {
+    "section": "X Axis",
+    "label": "Label",
+    "tooltip": "X axis title. Leave empty to use the X column name."
+   },
+   {
+    "section": "X Axis",
+    "label": "Min",
+    "tooltip": "X axis minimum. Currently not applied to dot plots; the axis always fits the data."
+   },
+   {
+    "section": "X Axis",
+    "label": "Max",
+    "tooltip": "X axis maximum. Currently not applied to dot plots; the axis always fits the data."
+   },
+   {
+    "section": "Y Axis",
+    "label": "Label",
+    "tooltip": "Y axis title. Leave empty for the default title."
+   },
+   {
+    "section": "Y Axis",
+    "label": "Min",
+    "tooltip": "Bottom of the Y axis. Leave Auto (or any non-number) to fit the data."
+   },
+   {
+    "section": "Y Axis",
+    "label": "Max",
+    "tooltip": "Top of the Y axis. Leave Auto (or any non-number) to fit the data."
+   },
+   {
+    "section": "Plot Setting",
+    "label": "Margin",
+    "tooltip": "Axis padding fraction. Not used by this plot; set X/Y Min and Max to change the range."
+   },
+   {
+    "section": "Horizontal ref lines (optional)",
+    "label": "Y positions (sep by ,)",
+    "tooltip": "Y values for dashed horizontal reference lines, separated by commas or spaces. Leave empty for none."
+   },
+   {
+    "section": "Horizontal ref lines (optional)",
+    "label": "Show Label",
+    "tooltip": "Print each reference line's value next to it at the right edge of the plot."
+   },
+   {
+    "section": "Color Palettes",
+    "label": "Palettes",
+    "tooltip": "Seaborn color palette for the hue groups; the strip previews it. Ignored when no grouping column is set."
+   }
+  ],
+  "Find duplicates": [
+   {
+    "section": "",
+    "label": "Remove duplicates:",
+    "tooltip": "Also remove the duplicate rows from the table. Off: only list them in a new table."
+   },
+   {
+    "section": "",
+    "label": "Use selected columns:",
+    "tooltip": "Compare only the selected columns. Off: rows must match in every column."
+   },
+   {
+    "section": "",
+    "label": "Keep:",
+    "tooltip": "Which copy counts as the original: first keeps the first one, last keeps the last one."
+   }
+  ],
+  "Fit Distributions": [
+   {
+    "section": "Data Col. Select",
+    "label": "",
+    "tooltip": "Numeric column to fit the distributions to. Non-numeric cells are skipped."
+   },
+   {
+    "section": "Models",
+    "label": "Normal ",
+    "tooltip": "Fit a normal distribution and report its parameters and fit statistics."
+   },
+   {
+    "section": "Models",
+    "label": "Student's t ",
+    "tooltip": "Fit a Student's t distribution and report its parameters and fit statistics."
+   },
+   {
+    "section": "Models",
+    "label": "Gamma : Input values > 0",
+    "tooltip": "Fit a gamma distribution. Not fitted if any value is <= 0."
+   },
+   {
+    "section": "Models",
+    "label": "Lognormal : Input values > 0",
+    "tooltip": "Fit a lognormal distribution. Not fitted if any value is <= 0."
+   },
+   {
+    "section": "Models",
+    "label": "Exponential : Input values >=0",
+    "tooltip": "Fit an exponential distribution. Not fitted if any value is negative."
+   },
+   {
+    "section": "Models",
+    "label": "Weibull : Input values > 0",
+    "tooltip": "Fit a Weibull distribution. Not fitted if any value is <= 0."
+   }
+  ],
+  "Group-Aggregate": [
+   {
+    "section": "group by",
+    "label": "columns",
+    "tooltip": "Columns that define the groups (click to select one or more). One result row per combination."
+   },
+   {
+    "section": "aggregate on",
+    "label": "columns",
+    "tooltip": "Columns to summarize within each group (click to select one or more)."
+   },
+   {
+    "section": "aggregate on",
+    "label": "functions",
+    "tooltip": "Summaries to compute for each group, e.g. mean, sum, count. Select one or more."
+   },
+   {
+    "section": "",
+    "label": "Apply",
+    "tooltip": "Compute the summary and show it in a new table. The window stays open."
+   },
+   {
+    "section": "",
+    "label": "Close",
+    "tooltip": "Close this window."
+   },
+   {
+    "section": "",
+    "label": "Help",
+    "tooltip": "Open the pandas group-by documentation in your web browser."
+   },
+   {
+    "section": "",
+    "label": "map columns to functions",
+    "tooltip": "Pair columns and functions one to one, in selection order (1st column with 1st function...)."
+   },
+   {
+    "section": "",
+    "label": "set grouping column as index",
+    "tooltip": "Use the group columns as row labels of the result. Off: keep them as normal columns."
+   }
+  ],
+  "Histogram + Distribution Fit": [
+   {
+    "section": "Data",
+    "label": "Data Column",
+    "tooltip": "Numeric column to plot. Non-numeric and empty cells are skipped."
+   },
+   {
+    "section": "Histogram Setting",
+    "label": "Stats.",
+    "tooltip": "Bar height: count, frequency (count / bin width), proportion, percent, or density (total area = 1)."
+   },
+   {
+    "section": "Histogram Setting",
+    "label": "Bins",
+    "tooltip": "Number of bins. Leave Auto (or 0/non-number) for automatic binning. Ignored if Bin Width is set."
+   },
+   {
+    "section": "Histogram Setting",
+    "label": "Bin Width",
+    "tooltip": "Width of each bin in data units; overrides Bins. Leave Auto for automatic."
+   },
+   {
+    "section": "Distribution Fit",
+    "label": "Distribution",
+    "tooltip": "Distribution to fit to the data (maximum likelihood). Used only when Show Fit is checked."
+   },
+   {
+    "section": "Distribution Fit",
+    "label": "Show Fit",
+    "tooltip": "Fit the chosen distribution, print its parameters, and overlay its density curve on a right-hand axis."
+   },
+   {
+    "section": "X Axis",
+    "label": "Label",
+    "tooltip": "X axis title. Leave empty to use the column name."
+   },
+   {
+    "section": "X Axis",
+    "label": "Min",
+    "tooltip": "Left end of the X axis. Leave Auto for the data range plus the margin."
+   },
+   {
+    "section": "X Axis",
+    "label": "Max",
+    "tooltip": "Right end of the X axis. Leave Auto for the data range plus the margin."
+   },
+   {
+    "section": "Plot Setting",
+    "label": "Margin",
+    "tooltip": "Padding added on each side of the auto X range, as a fraction of the data range (default 0.1)."
+   }
+  ],
+  "Histogram with Groups": [
+   {
+    "section": "Data in one column",
+    "label": "Data Col.",
+    "tooltip": "Numeric column to plot as histograms."
+   },
+   {
+    "section": "Data in one column",
+    "label": "Group Col.",
+    "tooltip": "Optional column that splits the data into groups, each with its own color. Leave empty for one histogram."
+   },
+   {
+    "section": "Data in its own column",
+    "label": "columns",
+    "tooltip": "Pick several columns to plot each as its own group; overrides the fields above. Press Esc to clear the selection."
+   },
+   {
+    "section": "Extended Features",
+    "label": "Multiple",
+    "tooltip": "How group histograms combine: layer (overlap), dodge (side by side), stack, or fill (stacked to 100%)."
+   },
+   {
+    "section": "Extended Features",
+    "label": "Element",
+    "tooltip": "How bars are drawn: bars, step (outline) or poly (polygon through bin midpoints)."
+   },
+   {
+    "section": "Extended Features",
+    "label": "KDE",
+    "tooltip": "Add a KDE (smoothed density) curve on top of each histogram."
+   },
+   {
+    "section": "Extended Features",
+    "label": "KDE Only",
+    "tooltip": "Show only the KDE (smoothed density) curves and hide the histogram bars."
+   },
+   {
+    "section": "Histogram Setting",
+    "label": "Stats.",
+    "tooltip": "Bar height: count, frequency (count / bin width), proportion, percent, or density (total area = 1)."
+   },
+   {
+    "section": "Histogram Setting",
+    "label": "Bins",
+    "tooltip": "Number of bins. Leave Auto (or 0/non-number) for automatic binning. Ignored if Bin Width is set."
+   },
+   {
+    "section": "Histogram Setting",
+    "label": "Bin Width",
+    "tooltip": "Width of each bin in data units; overrides Bins. Leave Auto for automatic."
+   },
+   {
+    "section": "X Axis",
+    "label": "Label",
+    "tooltip": "X axis title. Leave empty to use the column name."
+   },
+   {
+    "section": "X Axis",
+    "label": "Min",
+    "tooltip": "Left end of the X axis. Leave Auto (or any non-number) to fit the data."
+   },
+   {
+    "section": "X Axis",
+    "label": "Max",
+    "tooltip": "Right end of the X axis. Leave Auto (or any non-number) to fit the data."
+   },
+   {
+    "section": "Plot Setting",
+    "label": "Margin",
+    "tooltip": "Axis padding fraction. Not used by this plot; set X/Y Min and Max to change the range."
+   },
+   {
+    "section": "Color Palettes",
+    "label": "Palettes",
+    "tooltip": "Seaborn color palette for the groups; the strip previews it. Ignored when no group is set."
+   }
+  ],
+  "Line Plot with Groups": [
+   {
+    "section": "Y Data in one column",
+    "label": "Y Data Col.",
+    "tooltip": "Numeric column plotted on the Y axis."
+   },
+   {
+    "section": "Y Data in one column",
+    "label": "Group Col.(optional)",
+    "tooltip": "Optional column that splits the data into separate colored lines. Leave empty for one line."
+   },
+   {
+    "section": "Y Data in its own column",
+    "label": "columns",
+    "tooltip": "Pick several columns to plot each as its own line against the X column; overrides the fields above. Esc clears."
+   },
+   {
+    "section": "X Data",
+    "label": "X Data Col.",
+    "tooltip": "Column for the X axis. Required. Repeated X values are averaged with a 95% CI band."
+   },
+   {
+    "section": "X Axis",
+    "label": "Label",
+    "tooltip": "X axis title. Leave empty to use the X column name."
+   },
+   {
+    "section": "X Axis",
+    "label": "Min",
+    "tooltip": "X axis minimum. Currently not applied to line plots; the axis always fits the data."
+   },
+   {
+    "section": "X Axis",
+    "label": "Max",
+    "tooltip": "X axis maximum. Currently not applied to line plots; the axis always fits the data."
+   },
+   {
+    "section": "Y Axis",
+    "label": "Label",
+    "tooltip": "Y axis title. Leave empty for the default title."
+   },
+   {
+    "section": "Y Axis",
+    "label": "Min",
+    "tooltip": "Bottom of the Y axis. Leave Auto (or any non-number) to fit the data."
+   },
+   {
+    "section": "Y Axis",
+    "label": "Max",
+    "tooltip": "Top of the Y axis. Leave Auto (or any non-number) to fit the data."
+   },
+   {
+    "section": "Plot Setting",
+    "label": "Margin",
+    "tooltip": "Axis padding fraction. Not used by this plot; set X/Y Min and Max to change the range."
+   },
+   {
+    "section": "Horizontal ref lines (optional)",
+    "label": "Y positions (sep by ,)",
+    "tooltip": "Y values for dashed horizontal reference lines, separated by commas or spaces. Leave empty for none."
+   },
+   {
+    "section": "Horizontal ref lines (optional)",
+    "label": "Show Label",
+    "tooltip": "Print each reference line's value next to it at the right edge of the plot."
+   },
+   {
+    "section": "Color Palettes",
+    "label": "Palettes",
+    "tooltip": "Seaborn color palette for the hue groups; the strip previews it. Ignored when no grouping column is set."
+   }
+  ],
+  "Linear Regression": [
+   {
+    "section": "X Y Values",
+    "label": "X",
+    "tooltip": "Numeric column for the X (predictor) axis. Rows with a non-numeric X or Y are dropped."
+   },
+   {
+    "section": "X Y Values",
+    "label": "Y",
+    "tooltip": "Numeric column for the Y (response) axis. Rows with a non-numeric X or Y are dropped."
+   },
+   {
+    "section": "Scatter Plot",
+    "label": "Scatter Dots",
+    "tooltip": "Plot the individual data points."
+   },
+   {
+    "section": "Scatter Plot",
+    "label": "Correlation Ellipse",
+    "tooltip": "Shade the (1-alpha) bivariate normal density ellipse. Also prints the Pearson correlation report."
+   },
+   {
+    "section": "Scatter Plot",
+    "label": "Ellipse Outline",
+    "tooltip": "Draw the density ellipse as a red outline. Also prints the Pearson correlation report."
+   },
+   {
+    "section": "Linear Regression",
+    "label": "Show Fit",
+    "tooltip": "Draw the least-squares regression line and print the linear fit report (coefficients, ANOVA)."
+   },
+   {
+    "section": "Linear Regression",
+    "label": "Confidence Interval",
+    "tooltip": "Draw the confidence band for the mean response at each X. Needs the linear fit shown."
+   },
+   {
+    "section": "Linear Regression",
+    "label": "Prediction Interval",
+    "tooltip": "Draw the prediction band for a single new observation at each X. Needs the linear fit shown."
+   },
+   {
+    "section": "Orthogonal Regression",
+    "label": "Show Fit",
+    "tooltip": "Draw the orthogonal (Deming) regression line and print its slope and intercept with confidence intervals."
+   },
+   {
+    "section": "Orthogonal Regression",
+    "label": "Residual Table",
+    "tooltip": "Print a table of each point's fitted X, fitted Y and orthogonal residual. Needs the orthogonal fit shown."
+   },
+   {
+    "section": "Orthogonal Regression",
+    "label": "Error varaince ratio (y/x)",
+    "tooltip": "Ratio of Y to X measurement error variance for orthogonal (Deming) regression. 1 = equal errors (default)."
+   },
+   {
+    "section": "X Axis",
+    "label": "Label",
+    "tooltip": "X-axis title. Leave empty to use the X column name."
+   },
+   {
+    "section": "X Axis",
+    "label": "Min",
+    "tooltip": "Lower X-axis limit. 'Auto' (or any non-number) uses the data minimum minus the margin."
+   },
+   {
+    "section": "X Axis",
+    "label": "Max",
+    "tooltip": "Upper X-axis limit. 'Auto' (or any non-number) uses the data maximum plus the margin."
+   },
+   {
+    "section": "Y Axis",
+    "label": "Label",
+    "tooltip": "Y-axis title. Leave empty to use the Y column name."
+   },
+   {
+    "section": "Y Axis",
+    "label": "Min",
+    "tooltip": "Lower Y-axis limit. 'Auto' (or any non-number) uses the data minimum minus the margin."
+   },
+   {
+    "section": "Y Axis",
+    "label": "Max",
+    "tooltip": "Upper Y-axis limit. 'Auto' (or any non-number) uses the data maximum plus the margin."
+   },
+   {
+    "section": "Plot Setting",
+    "label": "Margin",
+    "tooltip": "Padding added to each side of 'Auto' axis limits, as a fraction of the data range. 0.1 = 10%."
+   },
+   {
+    "section": "Alpha for CI and etc.",
+    "label": "Alpha",
+    "tooltip": "Significance level for the CI/PI bands, the density ellipse and the CIs in the reports. 0.05 = 95% level."
+   }
+  ],
+  "Multi Column Correlation": [
+   {
+    "section": "Variables",
+    "label": "columns",
+    "tooltip": "Numeric columns to correlate pairwise (Ctrl/Cmd-click for several). Only rows valid in all of them are used."
+   },
+   {
+    "section": "Correlation Select",
+    "label": "Pearson: linear relationship",
+    "tooltip": "Print the Pearson r and p-value matrices. Ellipses are drawn only when this is checked."
+   },
+   {
+    "section": "Correlation Select",
+    "label": "Spearman's rho: monotonic relationship",
+    "tooltip": "Print matrices of Spearman's rho and p-values: tests each pair for a monotonic relationship."
+   },
+   {
+    "section": "Correlation Select",
+    "label": "Kendall's tau: monotonic relationship",
+    "tooltip": "Print matrices of Kendall's tau and p-values: rank-based test for a monotonic relationship."
+   },
+   {
+    "section": "Correlation Select",
+    "label": "Hoeffding's D: independent or not (Slow, O(n^2))",
+    "tooltip": "Print matrices of Hoeffding's D and p-values (test of independence). Slow on large data (O(n^2))."
+   },
+   {
+    "section": "Plot Setting",
+    "label": "Margin (0.1=10%% of data range)",
+    "tooltip": "Padding around each scatter panel as a fraction of the data range. 0.1 = 10%."
+   },
+   {
+    "section": "Plot Setting",
+    "label": "Horizontal Y-labels",
+    "tooltip": "Show the row (Y) variable names horizontally instead of rotated."
+   },
+   {
+    "section": "Plot Setting",
+    "label": "45-degree X-labels",
+    "tooltip": "Rotate the bottom-row X variable names by 45 degrees."
+   },
+   {
+    "section": "Plot Setting",
+    "label": "45-degree X-ticks",
+    "tooltip": "Rotate the X-axis tick values by 45 degrees."
+   },
+   {
+    "section": "Plot Setting / Pearson's Correlation Only",
+    "label": "Correlation Ellipse",
+    "tooltip": "Shade the (1-alpha) density ellipse in each scatter panel. Used only when Pearson is checked."
+   },
+   {
+    "section": "Plot Setting / Pearson's Correlation Only",
+    "label": "Ellipse Outline",
+    "tooltip": "Draw the density ellipse as a red outline in each panel. Used only when Pearson is checked."
+   },
+   {
+    "section": "Plot Setting / Pearson's Correlation Only",
+    "label": "Alpha",
+    "tooltip": "Sets the ellipse coverage: (1-alpha) probability. 0.05 = 95%. Used only with Pearson and an ellipse option."
+   }
+  ],
+  "Mutli-sample Std Dev Test": [
+   {
+    "section": "Variables",
+    "label": "columns",
+    "tooltip": "Numeric columns, one per sample (2 or more). Ctrl/Cmd+click or Shift+click to select several. Each needs at least 2 values."
+   },
+   {
+    "section": "Alpha for CI and etc.",
+    "label": "Alpha",
+    "tooltip": "Significance level; CIs are (1 - alpha) x 100%, e.g. 0.05 gives 95%. Default 0.05. Sets each sample's Std Dev CI."
+   }
+  ],
+  "Nested Gage R&R": [
+   {
+    "section": "Input Columns",
+    "label": "Measurement",
+    "tooltip": "Column with the numeric measurement results. Non-numeric cells are skipped."
+   },
+   {
+    "section": "Input Columns",
+    "label": "Part #",
+    "tooltip": "Column identifying the part, treated as categories. Each part is measured by only one operator."
+   },
+   {
+    "section": "Input Columns",
+    "label": "Operators",
+    "tooltip": "Column identifying the operator who measured each part. Required for a nested study."
+   },
+   {
+    "section": "Optional Input",
+    "label": "Historical Process(total) Std Dev",
+    "tooltip": "Known total process SD. If not smaller than the GRR SD, part-to-part variation is derived from it. Leave empty to skip."
+   }
+  ],
+  "Normal Dist TI": [
+   {
+    "section": "Sample Values",
+    "label": "",
+    "tooltip": "Column with the sample values. Not needed if N, SD and Mean are all entered below."
+   },
+   {
+    "section": "Summarized Data (Overriding)",
+    "label": "N",
+    "tooltip": "Sample size. With SD and Mean all filled, the summary overrides the data column."
+   },
+   {
+    "section": "Summarized Data (Overriding)",
+    "label": "SD",
+    "tooltip": "Sample standard deviation. With N and Mean all filled, the summary overrides the data column."
+   },
+   {
+    "section": "Summarized Data (Overriding)",
+    "label": "Mean",
+    "tooltip": "Sample mean. With N and SD all filled, the summary overrides the data column."
+   },
+   {
+    "section": "Proportion Setting",
+    "label": "Specify Proportion to cover",
+    "tooltip": "Minimum proportion of the population the interval must cover, e.g. 0.9 (default). Values outside (0, 1] fall back to 0.9."
+   },
+   {
+    "section": "Alpha for CI and etc.",
+    "label": "Alpha",
+    "tooltip": "Confidence level is 1 - Alpha (default 0.05). Values outside (0, 0.5] fall back to 0.05."
+   }
+  ],
+  "Normality Test": [
+   {
+    "section": "Data Col. Select",
+    "label": "",
+    "tooltip": "Numeric column to test for normality with Shapiro-Wilk and Anderson-Darling. Non-numeric cells are skipped."
+   },
+   {
+    "section": "Plot",
+    "label": "Show QQ Plot",
+    "tooltip": "Also draw a normal QQ (probability) plot: observed values vs. theoretical normal quantiles."
+   }
+  ],
+  "One Proportion Test": [
+   {
+    "section": "Sample Values",
+    "label": "Sample",
+    "tooltip": "Column with the categorical sample values. Ignored when the number of events and trials are both filled in below."
+   },
+   {
+    "section": "Sample Values",
+    "label": "Name of Event",
+    "tooltip": "Value that counts as an event (e.g. Fail), matched case-insensitively. All other non-empty values count as non-events."
+   },
+   {
+    "section": "Summarized Data (Overriding)",
+    "label": "Number of events",
+    "tooltip": "Number of events in the sample. Fill events and trials to use summary data instead of the column."
+   },
+   {
+    "section": "Summarized Data (Overriding)",
+    "label": "Number of trials",
+    "tooltip": "Total number of trials (sample size). Fill events and trials to use summary data instead of the column."
+   },
+   {
+    "section": "Hypothesis Test",
+    "label": "Hypothesized proportion",
+    "tooltip": "Hypothesized proportion (p0) to test against, between 0 and 1. Default 0.5."
+   },
+   {
+    "section": "Alpha for CI and etc.",
+    "label": "Alpha",
+    "tooltip": "Significance level; CIs are (1 - alpha) x 100%, e.g. 0.05 gives 95%. Default 0.05."
+   }
+  ],
+  "One sample Std Dev test": [
+   {
+    "section": "Sample Values",
+    "label": "",
+    "tooltip": "Column with the sample values. Ignored when both N and Std Dev are filled in below."
+   },
+   {
+    "section": "Summarized Data (Overriding)",
+    "label": "N",
+    "tooltip": "Sample size for summary data. Fill N and Std Dev to use it instead of a column; then only the chi-square test is run, not Bonett."
+   },
+   {
+    "section": "Summarized Data (Overriding)",
+    "label": "Std Dev",
+    "tooltip": "Sample standard deviation for summary data. Fill N and Std Dev to use it instead of a column (chi-square test only, no Bonett)."
+   },
+   {
+    "section": "Hypothesis Test",
+    "label": "Std Dev",
+    "tooltip": "Hypothesized standard deviation (s0) the sample is tested against. Required: the test does not run if empty."
+   },
+   {
+    "section": "Alpha for CI and etc.",
+    "label": "Alpha",
+    "tooltip": "Significance level; CIs are (1 - alpha) x 100%, e.g. 0.05 gives 95%. Default 0.05."
+   }
+  ],
+  "One sample mean Z-test": [
+   {
+    "section": "Sample Values",
+    "label": "",
+    "tooltip": "Column with the sample values. Ignored when both N and Mean are filled in below."
+   },
+   {
+    "section": "Summarized Data (Overriding)",
+    "label": "N",
+    "tooltip": "Sample size for summary data. Fill both N and Mean to test summary data instead of a column."
+   },
+   {
+    "section": "Summarized Data (Overriding)",
+    "label": "Mean",
+    "tooltip": "Sample mean for summary data. Fill both N and Mean to test summary data instead of a column."
+   },
+   {
+    "section": "Hypothesis Test",
+    "label": "Mean",
+    "tooltip": "Hypothesized mean (u0) tested against the sample mean. Required: the test does not run if empty."
+   },
+   {
+    "section": "Known Value",
+    "label": "Std Dev",
+    "tooltip": "Known population standard deviation (sigma) used by the Z-test. Required: the test does not run if empty."
+   },
+   {
+    "section": "Alpha for CI and etc.",
+    "label": "Alpha",
+    "tooltip": "Significance level; CIs are (1 - alpha) x 100%, e.g. 0.05 gives 95%. Default 0.05."
+   }
+  ],
+  "One sample mean t-test": [
+   {
+    "section": "Sample Values",
+    "label": "",
+    "tooltip": "Column with the sample values. Ignored when N, Std Dev and Mean are all filled in below."
+   },
+   {
+    "section": "Summarized Data (Overriding)",
+    "label": "N",
+    "tooltip": "Sample size for summary data. Fill N, Std Dev and Mean to test summary data instead of a column."
+   },
+   {
+    "section": "Summarized Data (Overriding)",
+    "label": "Std Dev",
+    "tooltip": "Sample standard deviation for summary data. Fill N, Std Dev and Mean to test summary data instead of a column."
+   },
+   {
+    "section": "Summarized Data (Overriding)",
+    "label": "Mean",
+    "tooltip": "Sample mean for summary data. Fill N, Std Dev and Mean to test summary data instead of a column."
+   },
+   {
+    "section": "Hypothesis Test",
+    "label": "Mean",
+    "tooltip": "Hypothesized mean (u0) tested against the sample mean. Required: the test does not run if empty."
+   },
+   {
+    "section": "Alpha for CI and etc.",
+    "label": "Alpha",
+    "tooltip": "Significance level; CIs are (1 - alpha) x 100%, e.g. 0.05 gives 95%. Default 0.05."
+   }
+  ],
+  "One-Way ANOVA": [
+   {
+    "section": "Stacked Data",
+    "label": "Data Col.",
+    "tooltip": "Numeric response column for stacked data. Used with Group Col.; ignored if columns are selected in the list below."
+   },
+   {
+    "section": "Stacked Data",
+    "label": "Group Col.",
+    "tooltip": "Grouping (factor) column for stacked data; each distinct value is one group. Rows with a blank group are left out."
+   },
+   {
+    "section": "Data in separated columns",
+    "label": "columns",
+    "tooltip": "Numeric columns, one per group. Selecting any overrides the stacked data above. Ctrl/Cmd+click to select; Esc to deselect."
+   },
+   {
+    "section": "Alpha for CI and etc.",
+    "label": "Alpha",
+    "tooltip": "Significance level; CIs are (1 - alpha) x 100%, e.g. 0.05 gives 95%. Default 0.05. Also used for mean comparison and plot CIs."
+   },
+   {
+    "section": "Mean Comparison",
+    "label": "Each Pair, Student's t",
+    "tooltip": "Also run Each Pair, Student's t comparisons (pooled variance, as in JMP) with a connecting letters report."
+   },
+   {
+    "section": "Interval Plot Setting",
+    "label": "Show Plot",
+    "tooltip": "Draw an interval plot of each group's mean and its (1 - alpha) CI. On by default."
+   },
+   {
+    "section": "Interval Plot Setting",
+    "label": "Show Grid",
+    "tooltip": "Show grid lines on the interval plot. Off by default."
+   },
+   {
+    "section": "Interval Plot Setting / X Axis",
+    "label": "Label",
+    "tooltip": "X axis label of the interval plot. Leave empty to use the group column name (or Groups)."
+   },
+   {
+    "section": "Interval Plot Setting / Y Axis",
+    "label": "Label",
+    "tooltip": "Y axis label of the interval plot. Leave empty to use the data column name (or Values)."
+   },
+   {
+    "section": "Interval Plot Setting / Y Axis",
+    "label": "Min",
+    "tooltip": "Lower limit of the plot's Y axis. Auto or empty: set from the data."
+   },
+   {
+    "section": "Interval Plot Setting / Y Axis",
+    "label": "Max",
+    "tooltip": "Upper limit of the plot's Y axis. Auto or empty: set from the data."
+   },
+   {
+    "section": "Interval Plot Setting / Horizontal ref lines (optional)",
+    "label": "Y positions (sep by ,)",
+    "tooltip": "Y positions of dashed horizontal reference lines, separated by commas, e.g. 20, 30. Leave empty for none."
+   },
+   {
+    "section": "Interval Plot Setting / Horizontal ref lines (optional)",
+    "label": "Show Label",
+    "tooltip": "Show each reference line's value as a label at the right edge of the plot."
+   }
+  ],
+  "Orthogonal Regression": [
+   {
+    "section": "X Y Values",
+    "label": "X",
+    "tooltip": "Numeric column for the X (predictor) axis. Rows with a non-numeric X or Y are dropped."
+   },
+   {
+    "section": "X Y Values",
+    "label": "Y",
+    "tooltip": "Numeric column for the Y (response) axis. Rows with a non-numeric X or Y are dropped."
+   },
+   {
+    "section": "Scatter Plot",
+    "label": "Scatter Dots",
+    "tooltip": "Plot the individual data points."
+   },
+   {
+    "section": "Scatter Plot",
+    "label": "Correlation Ellipse",
+    "tooltip": "Shade the (1-alpha) bivariate normal density ellipse. Also prints the Pearson correlation report."
+   },
+   {
+    "section": "Scatter Plot",
+    "label": "Ellipse Outline",
+    "tooltip": "Draw the density ellipse as a red outline. Also prints the Pearson correlation report."
+   },
+   {
+    "section": "Linear Regression",
+    "label": "Show Fit",
+    "tooltip": "Draw the least-squares regression line and print its report. Off by default in this dialog."
+   },
+   {
+    "section": "Linear Regression",
+    "label": "Confidence Interval",
+    "tooltip": "Draw the confidence band for the mean response at each X. Needs the linear fit shown."
+   },
+   {
+    "section": "Linear Regression",
+    "label": "Prediction Interval",
+    "tooltip": "Draw the prediction band for a single new observation at each X. Needs the linear fit shown."
+   },
+   {
+    "section": "Orthogonal Regression",
+    "label": "Show Fit",
+    "tooltip": "Draw the orthogonal (Deming) regression line and print slope/intercept with CIs. On by default here."
+   },
+   {
+    "section": "Orthogonal Regression",
+    "label": "Residual Table",
+    "tooltip": "Print a table of each point's fitted X, fitted Y and orthogonal residual. Needs the orthogonal fit shown."
+   },
+   {
+    "section": "Orthogonal Regression",
+    "label": "Error varaince ratio (y/x)",
+    "tooltip": "Ratio of Y to X measurement error variance for orthogonal (Deming) regression. 1 = equal errors (default)."
+   },
+   {
+    "section": "X Axis",
+    "label": "Label",
+    "tooltip": "X-axis title. Leave empty to use the X column name."
+   },
+   {
+    "section": "X Axis",
+    "label": "Min",
+    "tooltip": "Lower X-axis limit. 'Auto' (or any non-number) uses the data minimum minus the margin."
+   },
+   {
+    "section": "X Axis",
+    "label": "Max",
+    "tooltip": "Upper X-axis limit. 'Auto' (or any non-number) uses the data maximum plus the margin."
+   },
+   {
+    "section": "Y Axis",
+    "label": "Label",
+    "tooltip": "Y-axis title. Leave empty to use the Y column name."
+   },
+   {
+    "section": "Y Axis",
+    "label": "Min",
+    "tooltip": "Lower Y-axis limit. 'Auto' (or any non-number) uses the data minimum minus the margin."
+   },
+   {
+    "section": "Y Axis",
+    "label": "Max",
+    "tooltip": "Upper Y-axis limit. 'Auto' (or any non-number) uses the data maximum plus the margin."
+   },
+   {
+    "section": "Plot Setting",
+    "label": "Margin",
+    "tooltip": "Padding added to each side of 'Auto' axis limits, as a fraction of the data range. 0.1 = 10%."
+   },
+   {
+    "section": "Alpha for CI and etc.",
+    "label": "Alpha",
+    "tooltip": "Significance level for the CI/PI bands, the density ellipse and the CIs in the reports. 0.05 = 95% level."
+   }
+  ],
+  "Paired t-test": [
+   {
+    "section": "Sample Values",
+    "label": "Sample 1",
+    "tooltip": "Column with the first measurement of each pair. Rows where either column is not numeric are skipped."
+   },
+   {
+    "section": "Sample Values",
+    "label": "Sample 2",
+    "tooltip": "Column with the second measurement of each pair. Differences are Sample 1 - Sample 2."
+   },
+   {
+    "section": "Hypothesized mean of the differences",
+    "label": "Sample 1 - Sample 2",
+    "tooltip": "Hypothesized mean of the paired differences (Sample 1 - Sample 2). Default 0."
+   },
+   {
+    "section": "Alpha for CI and etc.",
+    "label": "Alpha",
+    "tooltip": "Significance level; CIs are (1 - alpha) x 100%, e.g. 0.05 gives 95%. Default 0.05."
+   }
+  ],
+  "Process Capability": [
+   {
+    "section": "Input Column",
+    "label": "Measurement",
+    "tooltip": "Column with the numeric measurements. Non-numeric cells are ignored."
+   },
+   {
+    "section": "Enter Spec Limits",
+    "label": "LSL",
+    "tooltip": "Lower spec limit. Must be less than USL."
+   },
+   {
+    "section": "Enter Spec Limits",
+    "label": "Target",
+    "tooltip": "Target value; must lie between LSL and USL. Leave at 0 to use the midpoint of LSL and USL."
+   },
+   {
+    "section": "Enter Spec Limits",
+    "label": "USL",
+    "tooltip": "Upper spec limit. Must be greater than LSL."
+   },
+   {
+    "section": "",
+    "label": "Show within sigma of moving average of neighbor observations.",
+    "tooltip": "Also estimate within sigma from moving ranges of 2 and report Cpk; draws the within curve. Off: overall (Ppk) only."
+   },
+   {
+    "section": "Plot Setting",
+    "label": "X Label",
+    "tooltip": "X axis label of the histogram. Leave empty to use the measurement column name."
+   },
+   {
+    "section": "Plot Setting",
+    "label": "Show Spec Limits",
+    "tooltip": "Draw the LSL, Target and USL as vertical lines on the histogram."
+   },
+   {
+    "section": "Alpha for CI and etc.",
+    "label": "Alpha",
+    "tooltip": "Alpha for the confidence intervals of the capability indices (default 0.05). Values outside (0, 0.5] fall back to 0.05."
+   }
+  ],
+  "Process Capability with Subgroups": [
+   {
+    "section": "Input Column",
+    "label": "Measurement",
+    "tooltip": "Column with the numeric measurements. Non-numeric cells are ignored."
+   },
+   {
+    "section": "Enter Spec Limits",
+    "label": "LSL",
+    "tooltip": "Lower spec limit. Must be less than USL."
+   },
+   {
+    "section": "Enter Spec Limits",
+    "label": "Target",
+    "tooltip": "Target value. Required here and must lie strictly between LSL and USL."
+   },
+   {
+    "section": "Enter Spec Limits",
+    "label": "USL",
+    "tooltip": "Upper spec limit. Must be greater than LSL."
+   },
+   {
+    "section": "Subgroup",
+    "label": "Option",
+    "tooltip": "How to form subgroups: by a subgroup ID column, or by a fixed size of consecutive rows (default)."
+   },
+   {
+    "section": "Subgroup",
+    "label": "ID Col.",
+    "tooltip": "Column with the subgroup ID of each row. Used only when Option is 'Use Subgrp ID Col.'; rows with a blank ID are skipped."
+   },
+   {
+    "section": "Subgroup",
+    "label": "Subgroup Size",
+    "tooltip": "Number of consecutive rows per subgroup (2 or more, default 2). Used only when Option is 'Use Subgrp Size'."
+   },
+   {
+    "section": "Within-Subgroup Variation",
+    "label": "Method",
+    "tooltip": "How within-subgroup sigma is estimated: average unbiased SD (S-bar/c4), average range (R-bar/d2), or pooled SD."
+   },
+   {
+    "section": "Plot Setting",
+    "label": "X Label",
+    "tooltip": "X axis label of the histogram. Leave empty to use the measurement column name."
+   },
+   {
+    "section": "Plot Setting",
+    "label": "Show Spec Limits",
+    "tooltip": "Draw the LSL, Target and USL as vertical lines on the histogram."
+   },
+   {
+    "section": "Alpha for CI and etc.",
+    "label": "Alpha",
+    "tooltip": "Alpha for the confidence intervals of the capability indices (default 0.05). Values outside (0, 0.5] fall back to 0.05."
+   }
+  ],
+  "Propabilities Chi SQ Test": [
+   {
+    "section": "Raw Data (categorical values)",
+    "label": "Sample",
+    "tooltip": "Categorical column of raw observations; levels are counted. You then enter the hypothesized probabilities."
+   },
+   {
+    "section": "Summarized counts (overriding)",
+    "label": "Levels",
+    "tooltip": "Column with the level names for summarized counts. Used only when Counts is also set; overrides raw data."
+   },
+   {
+    "section": "Summarized counts (overriding)",
+    "label": "Counts",
+    "tooltip": "Column with the observed count for each level. Used only when Levels is also set; overrides raw data."
+   }
+  ],
+  "Residual Plots": [
+   {
+    "section": "X Y Values",
+    "label": "X",
+    "tooltip": "Numeric predictor (X) column for the least-squares fit whose residuals are plotted."
+   },
+   {
+    "section": "X Y Values",
+    "label": "Y",
+    "tooltip": "Numeric response (Y) column. Shows residuals vs fit, order, histogram and normal probability plot."
+   }
+  ],
+  "Sort All Columns": [
+   {
+    "section": "",
+    "label": "Sort By",
+    "tooltip": "First column to sort the whole table by. Numbers come before text; empty cells are always last."
+   },
+   {
+    "section": "",
+    "label": "Ascending",
+    "tooltip": "Sort this key from small to large (A to Z). Off: large to small."
+   },
+   {
+    "section": "",
+    "label": "Then By",
+    "tooltip": "Next column to sort by when the keys above are equal. Leave empty to stop here."
+   }
+  ],
+  "Sort Selected Columns": [
+   {
+    "section": "",
+    "label": "Sort By",
+    "tooltip": "First column to sort the whole table by. Numbers come before text; empty cells are always last."
+   },
+   {
+    "section": "",
+    "label": "Ascending",
+    "tooltip": "Sort this key from small to large (A to Z). Off: large to small."
+   },
+   {
+    "section": "",
+    "label": "Then By",
+    "tooltip": "Next column to sort by when the keys above are equal. Leave empty to stop here."
+   }
+  ],
+  "Split Column": [
+   {
+    "section": "",
+    "label": "Data Column",
+    "tooltip": "Column with the values to split into separate columns."
+   },
+   {
+    "section": "",
+    "label": "Grouping ID Column",
+    "tooltip": "Column whose values say which new column each value goes to (one new column per group). Empty rows are skipped."
+   }
+  ],
+  "Stats Summary": [
+   {
+    "section": "Stats Summary",
+    "label": "",
+    "tooltip": "Numeric column to summarize. Non-numeric and empty cells are skipped."
+   },
+   {
+    "section": "Percentiles",
+    "label": "",
+    "tooltip": "Comma-separated percentiles (0-100) for the Quantiles table. Values outside 0-100 are dropped; invalid text restores the default."
+   }
+  ],
+  "Stats Summary Multi Datasets": [
+   {
+    "section": "Data",
+    "label": "columns",
+    "tooltip": "Numeric columns to summarize, one output column each. Ctrl/Cmd+click or Shift+click to select several."
+   },
+   {
+    "section": "Statistics",
+    "label": "N",
+    "tooltip": "Include the number of non-empty numeric values in the table."
+   },
+   {
+    "section": "Statistics",
+    "label": "Mean",
+    "tooltip": "Include the sample mean in the table."
+   },
+   {
+    "section": "Statistics",
+    "label": "Standard Deviation",
+    "tooltip": "Include the sample standard deviation (n - 1 denominator) in the table."
+   },
+   {
+    "section": "Statistics",
+    "label": "Variance",
+    "tooltip": "Include the sample variance (n - 1 denominator) in the table."
+   },
+   {
+    "section": "Statistics",
+    "label": "Minimum",
+    "tooltip": "Include the smallest value in the table."
+   },
+   {
+    "section": "Statistics",
+    "label": "First Quartile",
+    "tooltip": "Include the first quartile (25th percentile) in the table."
+   },
+   {
+    "section": "Statistics",
+    "label": "Median",
+    "tooltip": "Include the median (50th percentile) in the table."
+   },
+   {
+    "section": "Statistics",
+    "label": "Third Quartile",
+    "tooltip": "Include the third quartile (75th percentile) in the table."
+   },
+   {
+    "section": "Statistics",
+    "label": "Maximum",
+    "tooltip": "Include the largest value in the table."
+   },
+   {
+    "section": "Statistics",
+    "label": "SE of Mean",
+    "tooltip": "Include the standard error of the mean (Std Dev / sqrt(N)) in the table."
+   },
+   {
+    "section": "Statistics",
+    "label": "Coefficient of Variation",
+    "tooltip": "Include the coefficient of variation (100 x Std Dev / Mean) in the table. Not available when the mean is 0."
+   },
+   {
+    "section": "Statistics",
+    "label": "Sum",
+    "tooltip": "Include the sum of all values in the table."
+   },
+   {
+    "section": "Statistics",
+    "label": "Range",
+    "tooltip": "Include the range (Maximum - Minimum) in the table."
+   },
+   {
+    "section": "Statistics",
+    "label": "Interquartile Range",
+    "tooltip": "Include the interquartile range (Q3 - Q1) in the table."
+   },
+   {
+    "section": "Statistics",
+    "label": "Skewness",
+    "tooltip": "Include the sample skewness (bias-corrected, as in JMP/Minitab) in the table."
+   },
+   {
+    "section": "Statistics",
+    "label": "Kurtosis",
+    "tooltip": "Include the sample excess kurtosis (bias-corrected, as in JMP/Minitab) in the table."
+   },
+   {
+    "section": "Statistics",
+    "label": "Mode",
+    "tooltip": "Include the most frequent value in the table."
+   },
+   {
+    "section": "Statistics",
+    "label": "N of Mode",
+    "tooltip": "Include how many times the mode occurs in the table."
+   }
+  ],
+  "String Operation": [
+   {
+    "section": "",
+    "label": "Function:",
+    "tooltip": "Text operation applied to the first selected column (concat joins it with the second selected column)."
+   },
+   {
+    "section": "",
+    "label": "Split sep:",
+    "tooltip": "Separator for split (one new column per piece) and for concat."
+   },
+   {
+    "section": "",
+    "label": "Slice start:",
+    "tooltip": "For slice: position of the first character to keep, counting from 0."
+   },
+   {
+    "section": "",
+    "label": "Slice end:",
+    "tooltip": "For slice: position after the last character to keep."
+   },
+   {
+    "section": "",
+    "label": "Pattern:",
+    "tooltip": "For replace: text or regular expression to find. For lstrip: characters to remove from the start."
+   },
+   {
+    "section": "",
+    "label": "Replace with:",
+    "tooltip": "For replace: the text that takes the place of each match."
+   },
+   {
+    "section": "",
+    "label": "In place:",
+    "tooltip": "Overwrite the column. Off: add a new column named <column>_<function> next to it."
+   }
+  ],
+  "String->datetime convert": [
+   {
+    "section": "",
+    "label": "Column name:",
+    "tooltip": "Name of the result column. Empty overwrites the column (for extract: names it after the part, e.g. month)."
+   },
+   {
+    "section": "",
+    "label": "Conversion format:",
+    "tooltip": "How the dates are written, e.g. %d/%m/%Y. \"infer\" lets pandas work it out."
+   },
+   {
+    "section": "",
+    "label": "Extract from datetime:",
+    "tooltip": "Not used here; it applies when the selected column already holds dates."
+   },
+   {
+    "section": "",
+    "label": "In place:",
+    "tooltip": "With a new name: off puts the new column next to the source, on adds it at the end."
+   },
+   {
+    "section": "",
+    "label": "Force:",
+    "tooltip": "Turn text that cannot be read as a date into empty cells. Off: such text stays and the column may not convert."
+   }
+  ],
+  "Table to Text": [
+   {
+    "section": "",
+    "label": "justify:",
+    "tooltip": "Align the column headers to the left or right."
+   },
+   {
+    "section": "",
+    "label": "header ",
+    "tooltip": "Include the column names."
+   },
+   {
+    "section": "",
+    "label": "include index:",
+    "tooltip": "Include the row labels at the left."
+   },
+   {
+    "section": "",
+    "label": "sparsify:",
+    "tooltip": "For grouped (multi-level) row labels: show a repeated label only once."
+   },
+   {
+    "section": "",
+    "label": "na_rep:",
+    "tooltip": "Text shown for empty cells."
+   },
+   {
+    "section": "",
+    "label": "max_cols",
+    "tooltip": "Most columns to show; the middle ones are replaced by \"...\". 0 = all columns."
+   },
+   {
+    "section": "",
+    "label": "use selected",
+    "tooltip": "Use only the selected cells. Off: the whole table."
+   }
+  ],
+  "Two Proportions Test": [
+   {
+    "section": "Sample 1",
+    "label": "Col.",
+    "tooltip": "Column with the categorical values of sample 1. Ignored when sample 1 events and trials are filled in below."
+   },
+   {
+    "section": "Sample 1",
+    "label": "Name of Event",
+    "tooltip": "Value in the sample 1 column that counts as an event, matched case-insensitively. Other non-empty values are non-events."
+   },
+   {
+    "section": "Sample 2",
+    "label": "Col.",
+    "tooltip": "Column with the categorical values of sample 2. Ignored when sample 2 events and trials are filled in below."
+   },
+   {
+    "section": "Sample 2",
+    "label": "Name of Event",
+    "tooltip": "Value in the sample 2 column that counts as an event, matched case-insensitively. Other non-empty values are non-events."
+   },
+   {
+    "section": "Summarized Sample 1 (Overriding)",
+    "label": "Number of events",
+    "tooltip": "Number of events in sample 1. Fill events and trials to use summary data instead of the sample 1 column."
+   },
+   {
+    "section": "Summarized Sample 1 (Overriding)",
+    "label": "Number of trials",
+    "tooltip": "Total number of trials in sample 1. Fill events and trials to use summary data instead of the sample 1 column."
+   },
+   {
+    "section": "Summarized Sample 2 (Overriding)",
+    "label": "Number of events",
+    "tooltip": "Number of events in sample 2. Fill events and trials to use summary data instead of the sample 2 column."
+   },
+   {
+    "section": "Summarized Sample 2 (Overriding)",
+    "label": "Number of trials",
+    "tooltip": "Total number of trials in sample 2. Fill events and trials to use summary data instead of the sample 2 column."
+   },
+   {
+    "section": "Alpha for CI and etc.",
+    "label": "Alpha",
+    "tooltip": "Significance level; CIs are (1 - alpha) x 100%, e.g. 0.05 gives 95%. Default 0.05. Used for the CI of p1 - p2."
+   }
+  ],
+  "Two samples t-test": [
+   {
+    "section": "Sample Values",
+    "label": "Sample 1",
+    "tooltip": "Column with the values of sample 1. Ignored when N, Std Dev and Mean of sample 1 are all filled in below."
+   },
+   {
+    "section": "Sample Values",
+    "label": "Sample 2",
+    "tooltip": "Column with the values of sample 2. Ignored when N, Std Dev and Mean of sample 2 are all filled in below."
+   },
+   {
+    "section": "Summarized Data (Overriding) / Sample 1",
+    "label": "N",
+    "tooltip": "Sample size of sample 1. Fill N, Std Dev and Mean to use summary data instead of the sample 1 column."
+   },
+   {
+    "section": "Summarized Data (Overriding) / Sample 1",
+    "label": "Std Dev",
+    "tooltip": "Standard deviation of sample 1. Fill N, Std Dev and Mean to use summary data instead of the sample 1 column."
+   },
+   {
+    "section": "Summarized Data (Overriding) / Sample 1",
+    "label": "Mean (u1)",
+    "tooltip": "Mean of sample 1 (u1). Fill N, Std Dev and Mean to use summary data instead of the sample 1 column."
+   },
+   {
+    "section": "Summarized Data (Overriding) / Sample 2",
+    "label": "N",
+    "tooltip": "Sample size of sample 2. Fill N, Std Dev and Mean to use summary data instead of the sample 2 column."
+   },
+   {
+    "section": "Summarized Data (Overriding) / Sample 2",
+    "label": "Std Dev",
+    "tooltip": "Standard deviation of sample 2. Fill N, Std Dev and Mean to use summary data instead of the sample 2 column."
+   },
+   {
+    "section": "Summarized Data (Overriding) / Sample 2",
+    "label": "Mean (u2)",
+    "tooltip": "Mean of sample 2 (u2). Fill N, Std Dev and Mean to use summary data instead of the sample 2 column."
+   },
+   {
+    "section": "Hypothesis Test",
+    "label": "u2 - u1 = ",
+    "tooltip": "Hypothesized difference u2 - u1 (d0). Can be negative. Default 0; empty also means 0."
+   },
+   {
+    "section": "Hypothesis Test",
+    "label": " Assume Equal Variances",
+    "tooltip": "Use the pooled-variance t-test. Unchecked (default): Welch's unequal-variances t-test, as in JMP."
+   },
+   {
+    "section": "Alpha for CI and etc.",
+    "label": "Alpha",
+    "tooltip": "Significance level; CIs are (1 - alpha) x 100%, e.g. 0.05 gives 95%. Default 0.05."
+   }
+  ],
+  "Two-Way ANOVA": [
+   {
+    "section": "Factors",
+    "label": "A",
+    "tooltip": "Column with the levels of factor A (categorical)."
+   },
+   {
+    "section": "Factors",
+    "label": "B",
+    "tooltip": "Column with the levels of factor B (categorical)."
+   },
+   {
+    "section": "Response",
+    "label": "",
+    "tooltip": "Numeric response column. Rows with a missing factor or a non-numeric response are left out."
+   },
+   {
+    "section": "Options",
+    "label": "With Interaction",
+    "tooltip": "Include the A x B interaction term in the model. Uncheck for a main-effects-only model. On by default."
+   }
+  ]
+ }
+}

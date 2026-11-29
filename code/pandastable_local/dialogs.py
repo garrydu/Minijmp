@@ -72,6 +72,10 @@ import numpy as np
 import pandas as pd
 from .data import TableModel
 from . import util, images
+
+# Set by the application (dialog_tooltips.py) to a function(window, title)
+# that gives the controls of a window their hover tooltips.
+TOOLTIP_HOOK = None
 import tkinter as tk
 
 def setGeometry(win, width=None):
@@ -541,6 +545,8 @@ class MultipleValDialog(Dialog):
             if self.tooltips != None:
                 ToolTip.createToolTip(self.entries[i], self.tooltips[i])
             r+=1
+        if TOOLTIP_HOOK is not None:
+            TOOLTIP_HOOK(self, self.title())
         apply_dialog_theme(self)
         return self.entries[0] # initial focus
 
@@ -1081,7 +1087,7 @@ class AggregateDialog(BaseDialog):
 
     def __init__(self, parent=None, df=None):
 
-        BaseDialog.__init__(self, parent, df)
+        BaseDialog.__init__(self, parent, df, title='Group-Aggregate')
         m = Frame(self.main)
         m.pack(side=TOP)
         self.createWidgets(m)
@@ -1097,6 +1103,8 @@ class AggregateDialog(BaseDialog):
         w = Checkbutton(f,text='set grouping column as index',
                          variable=self.keepcols)
         w.pack(padx=2,pady=2)
+        if TOOLTIP_HOOK is not None:
+            TOOLTIP_HOOK(self.main, 'Group-Aggregate')
 
         #self.main.wait_window()
         return

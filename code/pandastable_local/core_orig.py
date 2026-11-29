@@ -1641,7 +1641,7 @@ class Table(Canvas):
         if dummies == 1:
             new = pd.get_dummies(df[col], prefix=prefix)
             new.columns = new.columns.astype(str)
-            self.model.df = pd.concat([df, new], 1)
+            self.model.df = pd.concat([df, new], axis=1)
         elif convert == 1:
             df[name] = pd.Categorical(df[col]).codes
         elif bins != '':
@@ -1909,7 +1909,7 @@ class Table(Canvas):
             'replace',
             'concat']
         d = MultipleValDialog(
-            title='Apply Function',
+            title='String Operation',
             initialvalues=(
                 funcs,
                 ',',
@@ -1956,7 +1956,7 @@ class Table(Canvas):
         if func == 'split':
             new = df[col].str.split(sep).apply(pd.Series)
             new.columns = [col + '_' + str(i) for i in new.columns]
-            self.model.df = pd.concat([df, new], 1)
+            self.model.df = pd.concat([df, new], axis=1)
             self.redraw()
             return
         elif func == 'strip':
