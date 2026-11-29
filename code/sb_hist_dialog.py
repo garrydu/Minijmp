@@ -64,14 +64,12 @@ class singleHistoDialog(SBDialog):
         self.bins = tk.StringVar(value="Auto")
         w = tk.Label(master, text="Bins")
         w.pack(side=LEFT, fill=X, padx=2)
-        w = tk.Entry(master, textvariable=self.bins,
-                     bg='white', width=5)
+        w = ttk.Entry(master, textvariable=self.bins, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
         self.binwidth = tk.StringVar(value="Auto")
         w = tk.Label(master, text="Bin Width")
         w.pack(side=LEFT, fill=X, padx=2)
-        w = tk.Entry(master, textvariable=self.binwidth,
-                     bg='white', width=5)
+        w = ttk.Entry(master, textvariable=self.binwidth, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
 
     def apply(self):
@@ -298,14 +296,12 @@ class xyHistoDialog(SBDialog):
         self.bins = tk.StringVar(value="Auto")
         w = tk.Label(master, text="Bins")
         w.pack(side=LEFT, fill=X, padx=2)
-        w = tk.Entry(master, textvariable=self.bins,
-                     bg='white', width=5)
+        w = ttk.Entry(master, textvariable=self.bins, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
         self.binwidth = tk.StringVar(value="Auto")
         w = tk.Label(master, text="Bin Width")
         w.pack(side=LEFT, fill=X, padx=2)
-        w = tk.Entry(master, textvariable=self.binwidth,
-                     bg='white', width=5)
+        w = ttk.Entry(master, textvariable=self.binwidth, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
 
     def apply(self):

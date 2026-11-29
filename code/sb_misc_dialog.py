@@ -44,8 +44,7 @@ class countPlotDialog(singleBoxDialog):
         master.pack(side=TOP, fill=BOTH, padx=2)
         w = tk.Label(master, text="Label")
         w.pack(side=LEFT, fill=X, padx=2)
-        w = tk.Entry(master, textvariable=self.xlabel,
-                     bg='white', width=15)
+        w = ttk.Entry(master, textvariable=self.xlabel, width=15)
         w.pack(side=LEFT, padx=2, pady=2)
         stat_list = ['count', 'probability', 'proportion', 'percent']
         self.stat = tk.StringVar(value=stat_list[0])

@@ -117,8 +117,7 @@ class SBDialog(Dialogs):
 
         w = tk.Label(master, text="Y positions (sep by ,)")
         w.pack(side=LEFT, fill=X, padx=2)
-        w = tk.Entry(master, textvariable=self.yref,
-                     bg='white', width=15)
+        w = ttk.Entry(master, textvariable=self.yref, width=15)
         w.pack(side=LEFT, padx=2, pady=2)
         self.yref_label = tk.BooleanVar(value=False)
         w = tk.Checkbutton(master, text='Show Label',

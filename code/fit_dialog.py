@@ -84,8 +84,7 @@ class LinearFitDialog(Dialogs):
         slave.pack(side=TOP, fill=BOTH)
         w = tk.Label(slave, text="Error varaince ratio (y/x)")
         w.pack(side=LEFT, fill=X, padx=2)
-        w = tk.Entry(slave, textvariable=self.ortho_ratio,
-                     bg='white', width=5)
+        w = ttk.Entry(slave, textvariable=self.ortho_ratio, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
 
         self.add_xy_plot_settings(m)
@@ -210,8 +209,7 @@ class CorrelationDialog(LinearFitDialog):
         self.alpha = tk.DoubleVar(value=0.05)
         w = tk.Label(slave, text="Alpha")
         w.pack(side=LEFT, fill=X, padx=2)
-        w = tk.Entry(slave, textvariable=self.alpha,
-                     bg='white', width=5)
+        w = ttk.Entry(slave, textvariable=self.alpha, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
         #  self.add_alpha(slave)
         self.add_xy_plot_settings(master)
@@ -358,8 +356,7 @@ class MCorDialog(Dialogs):
         slave.pack(side=TOP, fill=BOTH, padx=2)
         w = tk.Label(slave, text="Margin (0.1=10%% of data range)")
         w.pack(side=LEFT, fill=X, padx=2)
-        w = tk.Entry(slave, textvariable=self.ax_margin,
-                     bg='white', width=5)
+        w = ttk.Entry(slave, textvariable=self.ax_margin, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
         w = tk.Checkbutton(master, text="Horizontal Y-labels",
                            variable=self.ylabel_0deg)
@@ -386,8 +383,7 @@ class MCorDialog(Dialogs):
         self.alpha = tk.DoubleVar(value=0.05)
         w = tk.Label(slave, text="Alpha")
         w.pack(side=LEFT, fill=X, padx=2)
-        w = tk.Entry(slave, textvariable=self.alpha,
-                     bg='white', width=5)
+        w = ttk.Entry(slave, textvariable=self.alpha, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
         #  w = tk.Checkbutton(master, text='Ellipse Outline',
         #                     variable=self.red_ellipse)

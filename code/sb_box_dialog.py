@@ -43,8 +43,7 @@ class singleBoxDialog(SBDialog):
         master.pack(side=TOP, fill=BOTH, padx=2)
         w = tk.Label(master, text="Label")
         w.pack(side=LEFT, fill=X, padx=2)
-        w = tk.Entry(master, textvariable=self.xlabel,
-                     bg='white', width=15)
+        w = ttk.Entry(master, textvariable=self.xlabel, width=15)
         w.pack(side=LEFT, padx=2, pady=2)
 
         self.add_y_plot_settings(m)
@@ -112,8 +111,7 @@ class singleBoxDialog(SBDialog):
         self.whis = tk.StringVar(value="1.5")
         w = tk.Label(master, text="Whisker Length or Percentiles")
         w.pack(side=LEFT, fill=X, padx=2)
-        w = tk.Entry(master, textvariable=self.whis,
-                     bg='white', width=10)
+        w = ttk.Entry(master, textvariable=self.whis, width=10)
         w.pack(side=LEFT, padx=2, pady=2)
         return
 
@@ -149,8 +147,7 @@ class singleBoxDialog(SBDialog):
 
         w = tk.Label(master, text="Y positions (sep by ,)")
         w.pack(side=LEFT, fill=X, padx=2)
-        w = tk.Entry(master, textvariable=self.yref,
-                     bg='white', width=15)
+        w = ttk.Entry(master, textvariable=self.yref, width=15)
         w.pack(side=LEFT, padx=2, pady=2)
         self.yref_label = tk.BooleanVar(value=False)
         w = tk.Checkbutton(master, text='Show Label',
@@ -253,8 +250,7 @@ class multiBoxDialog(singleBoxDialog):
         master.pack(side=TOP, fill=BOTH, padx=2)
         w = tk.Label(master, text="Label")
         w.pack(side=LEFT, fill=X, padx=2)
-        w = tk.Entry(master, textvariable=self.xlabel,
-                     bg='white', width=15)
+        w = ttk.Entry(master, textvariable=self.xlabel, width=15)
         w.pack(side=LEFT, padx=2, pady=2)
 
         self.add_y_plot_settings(m)
@@ -299,8 +295,7 @@ class multiBoxDialog(singleBoxDialog):
         self.swarm_size = tk.DoubleVar(value=5)
         w = tk.Label(master, text="Size")
         w.pack(side=LEFT, fill=X, padx=2)
-        w = tk.Entry(master, textvariable=self.swarm_size,
-                     bg='white', width=15)
+        w = ttk.Entry(master, textvariable=self.swarm_size, width=15)
         w.pack(side=LEFT, padx=2, pady=2)
 
         master = tk.LabelFrame(m, text='Professional Settings')
@@ -312,8 +307,7 @@ class multiBoxDialog(singleBoxDialog):
         self.whis = tk.StringVar(value="1.5")
         w = tk.Label(master, text="Whisker Length or Percentiles")
         w.pack(side=LEFT, fill=X, padx=2)
-        w = tk.Entry(master, textvariable=self.whis,
-                     bg='white', width=10)
+        w = ttk.Entry(master, textvariable=self.whis, width=10)
         w.pack(side=LEFT, padx=2, pady=2)
         return
 
