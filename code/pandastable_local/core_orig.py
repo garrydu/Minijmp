@@ -310,7 +310,7 @@ class Table(Canvas):
 
         self.bind("<Button-1>", self.handle_left_click)
         self.bind("<Double-Button-1>", self.handle_double_click)
-        self.bind("<Control-Button-1>", self.handle_left_ctrl_click)
+        util.bind_modifier(self, "Button-1", self.handle_left_ctrl_click)
         self.bind("<Shift-Button-1>", self.handle_left_shift_click)
 
         self.bind("<ButtonRelease-1>", self.handle_left_release)
@@ -324,13 +324,14 @@ class Table(Canvas):
         self.bind('<B1-Motion>', self.handle_mouse_drag)
         #self.bind('<Motion>', self.handle_motion)
 
-        self.bind("<Control-c>", self.copy)
+        # Command on macOS, Control on Windows and Linux
+        util.bind_modifier(self, "c", self.copy)
         #self.bind("<Control-x>", self.deleteRow)
         self.bind("<Delete>", self.clearData)
-        self.bind("<Control-v>", self.paste)
-        self.bind("<Control-z>", self.undo)
-        self.bind("<Control-a>", self.selectAll)
-        self.bind("<Control-f>", self.findText)
+        util.bind_modifier(self, "v", self.paste)
+        util.bind_modifier(self, "z", self.undo)
+        util.bind_modifier(self, "a", self.selectAll)
+        util.bind_modifier(self, "f", self.findText)
 
         self.bind("<Right>", self.handle_arrow_keys)
         self.bind("<Left>", self.handle_arrow_keys)
@@ -1332,7 +1333,7 @@ class Table(Canvas):
 
         dists = ['normal', 'gamma', 'uniform', 'random integer', 'logistic']
         d = MultipleValDialog(
-            title='New Column',
+            title='Fill Column',
             initialvalues=(
                 0,
                 1,
@@ -1354,13 +1355,6 @@ class Table(Canvas):
                 'combobox',
                 'float',
                 'float'),
-            tooltips=(
-                'start value if filling with data',
-                'end value if filling with data',
-                'create random noise data in the ranges',
-                'sampling distribution for noise',
-                'mean/scale of distribution',
-                'std dev./shape of distribution'),
             parent=self.parentframe)
         if d.result is None:
             return
@@ -1618,10 +1612,6 @@ class Table(Canvas):
                                       'Numerical bins:', 'Labels:'),
                               types=('checkbutton', 'string', 'checkbutton',
                                      'string', 'string', 'string'),
-                              tooltips=(None, 'name if new column',
-                                        'get dummy columns for fitting', None,
-                                        'define bins edges for numerical data',
-                                        'labels for bins'),
                               parent=self.parentframe)
         if d.result is None:
             return
@@ -1640,7 +1630,7 @@ class Table(Canvas):
         if dummies == 1:
             new = pd.get_dummies(df[col], prefix=prefix)
             new.columns = new.columns.astype(str)
-            self.model.df = pd.concat([df, new], 1)
+            self.model.df = pd.concat([df, new], axis=1)
         elif convert == 1:
             df[name] = pd.Categorical(df[col]).codes
         elif bins != '':
@@ -1703,11 +1693,6 @@ class Table(Canvas):
                 'string',
                 'checkbutton',
                 'string'),
-            tooltips=(
-                None,
-                'New column name',
-                'Update in place',
-                'suffix for new columns'),
             parent=self.parentframe)
         if d.result is None:
             return
@@ -1760,7 +1745,7 @@ class Table(Canvas):
             'nuttall',
             'barthann']
         d = MultipleValDialog(
-            title='Apply Function',
+            title='Window Function',
             initialvalues=(
                 funcs,
                 winfuncs,
@@ -1782,13 +1767,6 @@ class Table(Canvas):
                 'integer',
                 'string',
                 'checkbutton'),
-            tooltips=(
-                None,
-                'Summary function for windowing',
-                'Window type',
-                'Window size',
-                'Suffix for new column',
-                'Replace column'),
             parent=self.parentframe)
         if d.result is None:
             return
@@ -1853,10 +1831,6 @@ class Table(Canvas):
                 'combobox',
                 'string',
                 'combobox'),
-            tooltips=(
-                'Unit of time e.g. M for months',
-                'How often to group e.g. every 2 months',
-                'Function to apply'),
             parent=self.parentframe)
         if d.result is None:
             return
@@ -1908,7 +1882,7 @@ class Table(Canvas):
             'replace',
             'concat']
         d = MultipleValDialog(
-            title='Apply Function',
+            title='String Operation',
             initialvalues=(
                 funcs,
                 ',',
@@ -1933,14 +1907,6 @@ class Table(Canvas):
                 'string',
                 'string',
                 'checkbutton'),
-            tooltips=(
-                None,
-                'separator for split or concat',
-                'start index for slice',
-                'end index for slice',
-                'characters or regular expression for replace',
-                'characters to replace with',
-                'replace column'),
             parent=self.parentframe)
         if d.result is None:
             return
@@ -1955,7 +1921,7 @@ class Table(Canvas):
         if func == 'split':
             new = df[col].str.split(sep).apply(pd.Series)
             new.columns = [col + '_' + str(i) for i in new.columns]
-            self.model.df = pd.concat([df, new], 1)
+            self.model.df = pd.concat([df, new], axis=1)
             self.redraw()
             return
         elif func == 'strip':
@@ -2322,23 +2288,23 @@ class Table(Canvas):
             'apply',
             self.evalFunction,
             images.accept(),
-            'apply',
+            tipgroup='Function Bar',
             side=LEFT)
         addButton(
             bf,
             'preset',
             self.applyColumnFunction,
             images.function(),
-            'preset function',
+            tipgroup='Function Bar',
             side=LEFT)
         addButton(
             bf,
             'clear',
             clear,
             images.delete(),
-            'clear stored functions',
+            tipgroup='Function Bar',
             side=LEFT)
-        addButton(bf, 'close', reset, images.cross(), 'close', side=LEFT)
+        addButton(bf, 'close', reset, images.cross(), tipgroup='Function Bar', side=LEFT)
 
         bf = Frame(ef)
         bf.pack(side=TOP, fill=BOTH)
@@ -2912,7 +2878,7 @@ class Table(Canvas):
                  'sin', 'cos', 'tan', 'degrees', 'radians']
 
         d = MultipleValDialog(
-            title='Apply Function',
+            title='Apply Constant',
             initialvalues=(
                 funcs,
                 1,
@@ -2925,10 +2891,6 @@ class Table(Canvas):
                 'combobox',
                 'string',
                 'checkbutton'),
-            tooltips=(
-                None,
-                'value to apply with arithmetic operations',
-                'apply to selected data only'),
             parent=self.parentframe)
         if d.result is None:
             return
@@ -2990,10 +2952,6 @@ class Table(Canvas):
                 'combobox',
                 'listbox',
                 'entry'),
-            tooltips=(
-                'Column(s) to use as identifier variables',
-                'Column(s) to unpivot',
-                'name of variable column'),
             parent=self.parentframe)
         if d.result is None:
             return
@@ -3047,11 +3005,6 @@ class Table(Canvas):
                 'listbox',
                 'listbox',
                 'combobox'),
-            tooltips=(
-                'a unique index to reshape on',
-                'column with variables',
-                'selecting no values uses all remaining cols',
-                'function to aggregate on'),
             parent=self.parentframe)
         if d.result is None:
             return
@@ -4226,86 +4179,86 @@ class ToolBar(Frame):
         self.parentframe = parent
         self.parentapp = parentapp
         img = images.open_proj()
-        addButton(self, 'Load table', self.parentapp.load, img, 'load table')
+        addButton(self, 'Load table', self.parentapp.load, img, tipgroup='Main Toolbar')
         img = images.save_proj()
-        addButton(self, 'Save', self.parentapp.save, img, 'save')
+        addButton(self, 'Save', self.parentapp.save, img, tipgroup='Main Toolbar')
         img = images.importcsv()
         def func(): return self.parentapp.importCSV(dialog=1)
-        addButton(self, 'Import', func, img, 'import csv')
+        addButton(self, 'Import', func, img, tipgroup='Main Toolbar')
         img = images.excel()
         addButton(
             self,
             'Load excel',
             self.parentapp.loadExcel,
             img,
-            'load excel file')
+            tipgroup='Main Toolbar')
         img = images.copy()
         addButton(
             self,
             'Copy',
             self.parentapp.copyTable,
             img,
-            'copy table to clipboard')
+            tipgroup='Main Toolbar')
         img = images.paste()
-        addButton(self, 'Paste', self.parentapp.paste, img, 'paste table')
+        addButton(self, 'Paste', self.parentapp.paste, img, tipgroup='Main Toolbar')
         img = images.plot()
         addButton(
             self,
             'Plot',
             self.parentapp.plotSelected,
             img,
-            'plot selected')
+            tipgroup='Main Toolbar')
         img = images.transpose()
         addButton(
             self,
             'Transpose',
             self.parentapp.transpose,
             img,
-            'transpose')
+            tipgroup='Main Toolbar')
         img = images.aggregate()
         addButton(
             self,
             'Aggregate',
             self.parentapp.aggregate,
             img,
-            'aggregate')
+            tipgroup='Main Toolbar')
         img = images.pivot()
-        addButton(self, 'Pivot', self.parentapp.pivot, img, 'pivot')
+        addButton(self, 'Pivot', self.parentapp.pivot, img, tipgroup='Main Toolbar')
         img = images.melt()
-        addButton(self, 'Melt', self.parentapp.melt, img, 'melt')
+        addButton(self, 'Melt', self.parentapp.melt, img, tipgroup='Main Toolbar')
         img = images.merge()
         addButton(
             self,
             'Merge',
             self.parentapp.doCombine,
             img,
-            'merge, concat or join')
+            tipgroup='Main Toolbar')
         img = images.table_multiple()
         addButton(
             self,
             'Table from selection',
             self.parentapp.tableFromSelection,
             img,
-            'sub-table from selection')
+            tipgroup='Main Toolbar')
         img = images.filtering()
-        addButton(self, 'Query', self.parentapp.queryBar, img, 'filter table')
+        addButton(self, 'Query', self.parentapp.queryBar, img, tipgroup='Main Toolbar')
         img = images.calculate()
         addButton(
             self,
             'Evaluate function',
             self.parentapp.evalBar,
             img,
-            'calculate')
+            tipgroup='Main Toolbar')
         img = images.fit()
         addButton(
             self,
             'Stats models',
             self.parentapp.statsViewer,
             img,
-            'model fitting')
+            tipgroup='Main Toolbar')
 
         img = images.table_delete()
-        addButton(self, 'Clear', self.parentapp.clearTable, img, 'clear table')
+        addButton(self, 'Clear', self.parentapp.clearTable, img, tipgroup='Main Toolbar')
         #img = images.prefs()
         #addButton(self, 'Prefs', self.parentapp.showPrefs, img, 'table preferences')
         return
@@ -4319,37 +4272,37 @@ class ChildToolBar(ToolBar):
         self.parentframe = parent
         self.parentapp = parentapp
         img = images.open_proj()
-        addButton(self, 'Load table', self.parentapp.load, img, 'load table')
+        addButton(self, 'Load table', self.parentapp.load, img, tipgroup='Sub-table Toolbar')
         img = images.importcsv()
         def func(): return self.parentapp.importCSV(dialog=1)
-        addButton(self, 'Import', func, img, 'import csv')
+        addButton(self, 'Import', func, img, tipgroup='Sub-table Toolbar')
         img = images.plot()
         addButton(
             self,
             'Plot',
             self.parentapp.plotSelected,
             img,
-            'plot selected')
+            tipgroup='Sub-table Toolbar')
         img = images.transpose()
         addButton(
             self,
             'Transpose',
             self.parentapp.transpose,
             img,
-            'transpose')
+            tipgroup='Sub-table Toolbar')
         img = images.copy()
         addButton(
             self,
             'Copy',
             self.parentapp.copyTable,
             img,
-            'copy to clipboard')
+            tipgroup='Sub-table Toolbar')
         img = images.paste()
-        addButton(self, 'Paste', self.parentapp.paste, img, 'paste table')
+        addButton(self, 'Paste', self.parentapp.paste, img, tipgroup='Sub-table Toolbar')
         img = images.table_delete()
-        addButton(self, 'Clear', self.parentapp.clearTable, img, 'clear table')
+        addButton(self, 'Clear', self.parentapp.clearTable, img, tipgroup='Sub-table Toolbar')
         img = images.cross()
-        addButton(self, 'Close', self.parentapp.remove, img, 'close')
+        addButton(self, 'Close', self.parentapp.remove, img, tipgroup='Sub-table Toolbar')
         return
 
 
@@ -4386,7 +4339,7 @@ class statusBar(Frame):
             'Contract Cols',
             self.parentapp.contractColumns,
             img,
-            'contract columns',
+            tipgroup='Table Status Bar',
             side=LEFT,
             padding=1)
         img = images.expand_col()
@@ -4395,7 +4348,7 @@ class statusBar(Frame):
             'Expand Cols',
             self.parentapp.expandColumns,
             img,
-            'expand columns',
+            tipgroup='Table Status Bar',
             side=LEFT,
             padding=1)
         img = images.zoom_out()
@@ -4404,7 +4357,7 @@ class statusBar(Frame):
             'Zoom Out',
             self.parentapp.zoomOut,
             img,
-            'zoom out',
+            tipgroup='Table Status Bar',
             side=LEFT,
             padding=1)
         img = images.zoom_in()
@@ -4413,7 +4366,7 @@ class statusBar(Frame):
             'Zoom In',
             self.parentapp.zoomIn,
             img,
-            'zoom in',
+            tipgroup='Table Status Bar',
             side=LEFT,
             padding=1)
         return

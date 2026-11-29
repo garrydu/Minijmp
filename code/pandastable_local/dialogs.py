@@ -21,6 +21,7 @@
 
 from __future__ import absolute_import, division, print_function
 import sys,os,types
+import math
 import platform
 from datetime import datetime
 try:
@@ -71,6 +72,41 @@ import numpy as np
 import pandas as pd
 from .data import TableModel
 from . import util, images
+
+# Set by the application (dialog_tooltips.py) to a function(window, title)
+# that gives the controls of a window their hover tooltips.
+TOOLTIP_HOOK = None
+
+# All hover tooltip texts live in one file, code/tooltips.json:
+#   "shared", "dialogs": controls of dialog windows (see dialog_tooltips.py)
+#   "toolbars": {group: [{"label": button name, "tooltip": text}]}
+#   "options":  {group: [{"label": option name, "tooltip": text}]}
+TOOLTIP_FILE = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+    'tooltips.json')
+_tooltip_data = None
+
+
+def tooltip_data():
+    """The tooltips file as a dict (empty if it is missing or broken)."""
+    global _tooltip_data
+    if _tooltip_data is None:
+        import json
+        try:
+            with open(TOOLTIP_FILE, encoding='utf-8') as f:
+                _tooltip_data = json.load(f)
+        except (OSError, ValueError):
+            _tooltip_data = {}
+    return _tooltip_data
+
+
+def tooltip_text(kind, group, label):
+    """Text for label in group of kind ('toolbars' or 'options'), or None."""
+    for e in tooltip_data().get(kind, {}).get(group, []):
+        if e['label'] == label:
+            return e['tooltip']
+    return None
+import tkinter as tk
 
 def setGeometry(win, width=None):
     """Set window geometry to center of screen"""
@@ -127,10 +163,47 @@ def pickColor(parent, oldcolor):
         return None
     return str(newcolor)
 
+def _labeled_scale(parent, label, from_, to, interval, var):
+    """A native (ttk) slider with its name and current value above it,
+    in place of the classic tk Scale, whose colors did not follow the
+    light/dark mode. Dragging snaps the value to steps of interval; a
+    value set by the program (e.g. a saved setting of 83 with steps of 5)
+    is kept as it is, as the tk Scale did."""
+
+    from tkinter.ttk import Scale as TScale
+    box = Frame(parent)
+    top = Frame(box)
+    top.pack(side=TOP, fill=X)
+    Label(top, text=label).pack(side=LEFT)
+    shown = StringVar()
+    Label(top, textvariable=shown).pack(side=RIGHT)
+    digits = max(0, -int(math.floor(math.log10(interval)))) if interval < 1 else 0
+
+    def show(*args):
+        try:
+            shown.set('%g' % round(float(var.get()), max(digits, 3)))
+        except (TclError, ValueError):
+            pass
+
+    def dragged(value):
+        x = float(value)
+        s = round(round((x - from_) / interval) * interval + from_, digits)
+        if s != x:
+            var.set(s)
+
+    util.trace_write(var, show)
+    TScale(box, from_=from_, to=to, orient='horizontal', variable=var,
+           command=dragged).pack(side=TOP, fill=X)
+    show()
+    return box
+
+
 def dialogFromOptions(parent, opts, groups=None, callback=None,
-                        sticky='news',  layout='horizontal'):
+                        sticky='news',  layout='horizontal', tipgroup=None):
     """Auto create tk vars and widgets for corresponding options and
-       and return the enclosing frame"""
+       and return the enclosing frame. With tipgroup, each option widget
+       gets the text for its option name in that group of "options" in
+       tooltips.json as its tooltip."""
 
     tkvars = {}
     widgets = {}
@@ -175,7 +248,7 @@ def dialogFromOptions(parent, opts, groups=None, callback=None,
                 v.set(opts[i]['default'])
                 w = Entry(frame,textvariable=v, width=w, command=callback)
             elif opt['type'] == 'scrolledtext':
-                w = ScrolledText(frame, width=20, wrap=WORD)
+                w = ScrolledText(frame, width=20, height=8, wrap=WORD)
                 tkvars[i] = None
             elif opt['type'] == 'checkbutton':
                 tkvars[i] = v = IntVar()
@@ -198,8 +271,6 @@ def dialogFromOptions(parent, opts, groups=None, callback=None,
                          textvariable=v,width=w,
                          validatecommand=callback,validate='key')
                 w.set(opt['default'])
-                if 'tooltip' in opt:
-                    ToolTip.createToolTip(w, opt['tooltip'])
             elif opt['type'] == 'spinbox':
                 if 'label' in opt:
                    label=opt['label']
@@ -235,11 +306,8 @@ def dialogFromOptions(parent, opts, groups=None, callback=None,
                 fr,to=opt['range']
                 tkvars[i] = v = DoubleVar()
                 v.set(opts[i]['default'])
-                w = Scale(frame,label=opt['label'],
-                         from_=fr,to=to,
-                         orient='horizontal',
-                         resolution=opt['interval'],
-                         variable=v)
+                w = _labeled_scale(frame, opt['label'], fr, to,
+                                   opt['interval'], v)
             elif opt['type'] == 'colorchooser':
                 tkvars[i] = v = StringVar()
                 clr = opts[i]['default']
@@ -254,13 +322,20 @@ def dialogFromOptions(parent, opts, groups=None, callback=None,
             if w != None:
                 w.pack(fill=BOTH,expand=1,pady=1)
                 widgets[i] = w
+                text = (tooltip_text('options', tipgroup, i)
+                        if tipgroup is not None else None)
+                text = text or opt.get('tooltip')
+                if text:
+                    ToolTip.createToolTip(w, text)
             row+=1
 
     return dialog, tkvars, widgets
 
 def addButton(frame, name, callback, img=None, tooltip=None,
-              side=TOP, compound=None, width=None, padding=1):
-    """Add a button with image, toolip to a tkinter frame"""
+              side=TOP, compound=None, width=None, padding=1, tipgroup=None):
+    """Add a button with image, toolip to a tkinter frame. With tipgroup
+    the tooltip is the text for name in that group of "toolbars" in
+    tooltips.json."""
 
     #style = ttk.Style()
     #style.configure('TButton', padding=1)
@@ -271,6 +346,8 @@ def addButton(frame, name, callback, img=None, tooltip=None,
                          image=img, compound=compound, padding=padding)
     b.image = img
     b.pack(side=side,fill=X,padx=padding)
+    if tipgroup is not None:
+        tooltip = tooltip_text('toolbars', tipgroup, name) or tooltip
     if tooltip != None:
         ToolTip.createToolTip(b, tooltip)
     return
@@ -507,6 +584,8 @@ class MultipleValDialog(Dialog):
             if self.tooltips != None:
                 ToolTip.createToolTip(self.entries[i], self.tooltips[i])
             r+=1
+        if TOOLTIP_HOOK is not None:
+            TOOLTIP_HOOK(self, self.title())
         apply_dialog_theme(self)
         return self.entries[0] # initial focus
 
@@ -550,24 +629,42 @@ class ToolTip(object):
         if self.tipwindow or not self.text:
             return
 
-        x, y, cx, cy = self.widget.bbox("insert")
-        x = x + event.x
-        x = x + self.widget.winfo_rootx() + 25
-        y = y + cy + self.widget.winfo_rooty() + 10
+        if util.checkOS() == 'darwin':
+            # macOS system colors follow light/dark mode by themselves.
+            # No border: macOS rounds the window corners and draws its own
+            # edge, and a square border cut by the rounding looks pointed.
+            bg, fg, border = ('systemWindowBackgroundColor',
+                              'systemTextColor', 0)
+        else:
+            bg, fg, border = '#ffffe0', 'black', 1
         self.tipwindow = tw = Toplevel(self.widget)
         tw.wm_overrideredirect(1)
-        tw.wm_geometry("+%d+%d" % (x, y))
         try:
-            # For Mac OS
+            # For Mac OS with Tk 8 (Tk 9 has no such command)
             tw.tk.call("::tk::unsupported::MacWindowStyle",
                        "style", tw._w,
                        "help", "noActivates")
         except TclError:
             pass
-        label = Label(tw, text=self.text, justify=LEFT,
-                      background="#ffffe0", relief=SOLID, borderwidth=1,
-                      font=("tahoma", "8", "normal"), foreground='black')
-        label.pack(ipadx=1)
+        tw.configure(background=bg)
+        # The padding keeps the text clear of macOS's rounded window corners.
+        label = tk.Label(tw, text=self.text, justify=LEFT,
+                         background=bg, foreground=fg,
+                         highlightthickness=border,
+                         highlightbackground='gray50',
+                         font='TkDefaultFont', padx=10, pady=3)
+        label.pack()
+        # Below the widget, not over it (that hid the button and made the
+        # tip flicker); above it when there is no room below.
+        tw.update_idletasks()
+        w, h = tw.winfo_reqwidth(), tw.winfo_reqheight()
+        wx, wy = self.widget.winfo_rootx(), self.widget.winfo_rooty()
+        x = wx + min(event.x if event else 0, self.widget.winfo_width() // 2)
+        y = wy + self.widget.winfo_height() + 4
+        if y + h > tw.winfo_screenheight():
+            y = wy - h - 4
+        x = max(0, min(x, tw.winfo_screenwidth() - w))
+        tw.wm_geometry("+%d+%d" % (x, y))
 
     def hidetip(self, event=None):
         """Hide tooltip"""
@@ -625,40 +722,28 @@ class ImportDialog(Frame):
                 'other':['rowsperfile']}
         grps = OrderedDict(sorted(grps.items()))
         opts = self.opts = {'delimiter':{'type':'combobox','default':',',
-                        'items':delimiters, 'tooltip':'seperator'},
-                     'header':{'type':'entry','default':0,'label':'header',
-                               'tooltip':'position of column header'},
+                        'items':delimiters},
+                     'header':{'type':'entry','default':0,'label':'header'},
                      #'index_col':{'type':'entry','default':'','label':'index col',
                      #            'tooltip':''},
-                     'decimal':{'type':'combobox','default':'.','items':['.',','],
-                                'tooltip':'decimal point symbol'},
-                     'comment':{'type':'entry','default':'#','label':'comment',
-                                'tooltip':'comment symbol'},
-                     'skipinitialspace':{'type':'checkbutton','default':0,'label':'skip initial space',
-                                'tooltip':'skip initial space'},
-                     'skiprows':{'type':'entry','default':0,'label':'skiprows',
-                                'tooltip':'rows to skip'},
-                     'skip_blank_lines':  {'type':'checkbutton','default':0,'label':'skip blank lines',
-                                'tooltip':'do not use blank lines'},
-                     'numbers_as_string':  {'type':'checkbutton','default':0,'label':'numbers as string',
-                                'tooltip':'import numbers as string'},
-                     'parse_dates':  {'type':'checkbutton','default':1,'label':'parse dates',
-                                'tooltip':'try to parse date/time columns'},
-                     'time format': {'type':'combobox','default':'','items':timeformats,
-                                'tooltip':'date/time format'},
-                     'encoding':{'type':'combobox','default':'utf-8','items':encodings,
-                                'tooltip':'file encoding'},
+                     'decimal':{'type':'combobox','default':'.','items':['.',',']},
+                     'comment':{'type':'entry','default':'#','label':'comment'},
+                     'skipinitialspace':{'type':'checkbutton','default':0,'label':'skip initial space'},
+                     'skiprows':{'type':'entry','default':0,'label':'skiprows'},
+                     'skip_blank_lines':  {'type':'checkbutton','default':0,'label':'skip blank lines'},
+                     'numbers_as_string':  {'type':'checkbutton','default':0,'label':'numbers as string'},
+                     'parse_dates':  {'type':'checkbutton','default':1,'label':'parse dates'},
+                     'time format': {'type':'combobox','default':'','items':timeformats},
+                     'encoding':{'type':'combobox','default':'utf-8','items':encodings},
                      #'prefix':{'type':'entry','default':None,'label':'prefix',
                      #           'tooltip':''}
-                     'rowsperfile':{'type':'entry','default':'','label':'rows per file',
-                                'tooltip':'rows to read'},
-                     'names':{'type':'entry','default':'','label':'column names',
-                                'tooltip':'col labels'},
-                     }
+                     'rowsperfile':{'type':'entry','default':'','label':'rows per file'},
+                     'names':{'type':'entry','default':'','label':'column names'}}
         bf = Frame(self.main)
         bf.pack(side=LEFT,fill=BOTH)
         optsframe, self.tkvars, w = dialogFromOptions(bf, opts, grps,
-                                    sticky='nwe', layout='vertical')
+                                    sticky='nwe', layout='vertical',
+                                    tipgroup='Text Import')
 
         self.m = PanedWindow(self.main, orient=VERTICAL)
         self.m.pack(side=LEFT,fill=BOTH,expand=1)
@@ -799,22 +884,21 @@ class CombineDialog(Frame):
         cols1 = list(df1.columns)
         cols2 = list(df2.columns)
         opts = self.opts = {'left_on':{'type':'listbox','default':'',
-                            'items':cols1, 'tooltip':'left column'},
+                            'items':cols1},
                             'right_on':{'type':'listbox','default':'',
-                            'items':cols2, 'tooltip':'right column'},
+                            'items':cols2},
                             #'left_index':{'type':'checkbutton','default':0,'label':'use left index'},
                             #'right_index':{'type':'checkbutton','default':0,'label':'use right index'},
                             'suffix1':{'type':'entry','default':'_1','label':'left suffix'},
                             'suffix2':{'type':'entry','default':'_2','label':'right suffix'},
                             'how':{'type':'combobox','default':'inner',
-                            'items':how, 'tooltip':'how to merge'},
+                            'items':how},
                             'join':{'type':'combobox','default':'inner',
-                            'items':['inner','outer'], 'tooltip':'how to join'},
-                            'ignore_index':{'type':'checkbutton','default':0,'label':'ignore index',
-                                'tooltip':'do not use the index values on the concatenation axis'},
-                            'verify_integrity':{'type':'checkbutton','default':0,'label':'check duplicates'},
-                             }
-        optsframe, self.tkvars, w = dialogFromOptions(wf, opts, grps, sticky='new')
+                            'items':['inner','outer']},
+                            'ignore_index':{'type':'checkbutton','default':0,'label':'ignore index'},
+                            'verify_integrity':{'type':'checkbutton','default':0,'label':'check duplicates'}}
+        optsframe, self.tkvars, w = dialogFromOptions(wf, opts, grps, sticky='new',
+                                                       tipgroup='Merge/Join/Concat')
         optsframe.pack(side=TOP,fill=BOTH)
 
         bf = Frame(wf)
@@ -1029,7 +1113,7 @@ class AggregateDialog(BaseDialog):
 
     def __init__(self, parent=None, df=None):
 
-        BaseDialog.__init__(self, parent, df)
+        BaseDialog.__init__(self, parent, df, title='Group-Aggregate')
         m = Frame(self.main)
         m.pack(side=TOP)
         self.createWidgets(m)
@@ -1039,12 +1123,13 @@ class AggregateDialog(BaseDialog):
         w = Checkbutton(f,text='map columns to functions',
                          variable=self.mapcolfuncs)
         w.pack(padx=2,pady=2)
-        ToolTip.createToolTip(w, 'do 1-1 mapping of cols to functions')
         self.keepcols = BooleanVar()
         self.keepcols.set(False)
         w = Checkbutton(f,text='set grouping column as index',
                          variable=self.keepcols)
         w.pack(padx=2,pady=2)
+        if TOOLTIP_HOOK is not None:
+            TOOLTIP_HOOK(self.main, 'Group-Aggregate')
 
         #self.main.wait_window()
         return
@@ -1347,10 +1432,10 @@ class FindReplaceDialog(Frame):
         f = Frame(sf)
         f.pack(side=TOP, fill=BOTH, padx=2, pady=2)
         #  addButton(f, 'Find Next', self.findNext, None, None, side=LEFT)
-        addButton(f, 'Find All', self.findAll, None, None, side=LEFT)
-        addButton(f, 'Replace All', self.replace, None, None, side=LEFT)
-        addButton(f, 'Clear', self.clear, None, None, side=LEFT)
-        addButton(f, 'Close', self.close, None, None, side=LEFT)
+        addButton(f, 'Find All', self.findAll, None, tipgroup='Find/Replace', side=LEFT)
+        addButton(f, 'Replace All', self.replace, None, tipgroup='Find/Replace', side=LEFT)
+        addButton(f, 'Clear', self.clear, None, tipgroup='Find/Replace', side=LEFT)
+        addButton(f, 'Close', self.close, None, tipgroup='Find/Replace', side=LEFT)
         f = Frame(sf)
         f.pack(side=TOP, fill=BOTH, padx=2, pady=2)
         self.casevar = BooleanVar()
@@ -1478,10 +1563,10 @@ class QueryDialog(Frame):
         self.fbar.pack(side=TOP,fill=BOTH,expand=1,padx=2,pady=2)
         f = Frame(qf)
         f.pack(side=TOP, fill=BOTH, padx=2, pady=2)
-        addButton(f, 'find', self.query, images.filtering(), 'apply filters', side=LEFT)
+        addButton(f, 'find', self.query, images.filtering(), tipgroup='Filter Bar', side=LEFT)
         addButton(f, 'add manual filter', self.addFilter, images.add(),
-                  'add manual filter', side=LEFT)
-        addButton(f, 'close', self.close, images.cross(), 'close', side=LEFT)
+                  tipgroup='Filter Bar', side=LEFT)
+        addButton(f, 'close', self.close, images.cross(), tipgroup='Filter Bar', side=LEFT)
         self.applyqueryvar = BooleanVar()
         self.applyqueryvar.set(True)
         c = Checkbutton(f, text='show filtered only', variable=self.applyqueryvar,

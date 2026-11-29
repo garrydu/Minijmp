@@ -34,8 +34,7 @@ class comboNEntries:
             w = tk.Label(f, text=label)
             w.pack(side=LEFT, padx=2)
             entry["label"] = w
-            w = tk.Entry(f, textvariable=entry["input"],
-                         bg='white', width=10)
+            w = ttk.Entry(f, textvariable=entry["input"], width=10)
             w.pack(side=LEFT, padx=2, pady=2)
             entry["entry"] = w
             if label == "NA":
@@ -90,8 +89,7 @@ class displayProbDialog(SBDialog):
         w = tk.Label(master, text="A specified probability")
         w.pack(side=LEFT, padx=2)
         self.P = tk.StringVar(value="")
-        w = tk.Entry(master, textvariable=self.P,
-                     bg='white', width=10)
+        w = ttk.Entry(master, textvariable=self.P, width=10)
         w.pack(side=LEFT, padx=2, pady=2)
 
         master = ttk.Frame(f)
@@ -99,8 +97,7 @@ class displayProbDialog(SBDialog):
         w = tk.Label(master, text="A specified x value (overriding)")
         w.pack(side=LEFT, padx=2)
         self.X = tk.StringVar(value="")
-        w = tk.Entry(master, textvariable=self.X,
-                     bg='white', width=10)
+        w = ttk.Entry(master, textvariable=self.X, width=10)
         w.pack(side=LEFT, padx=2, pady=2)
 
         self.plot_out = tk.BooleanVar(value=True)

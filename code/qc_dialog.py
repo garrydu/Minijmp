@@ -49,8 +49,7 @@ class GRR_Nested_Dialog(Dialogs):
         self.hist_std = tk.StringVar(value="")
         w = tk.Label(f, text="Historical Process(total) Std Dev")
         w.pack(side=LEFT, fill=X, padx=2, pady=2)
-        w = tk.Entry(f, textvariable=self.hist_std,
-                     bg='white', width=10)
+        w = ttk.Entry(f, textvariable=self.hist_std, width=10)
         w.pack(side=LEFT, padx=2, pady=2)
 
         return
@@ -151,15 +150,13 @@ class GRRDialog(Dialogs):
         self.spec_gap = tk.StringVar(value="")
         w = tk.Label(slave, text="USL - LSL")
         w.pack(side=LEFT, fill=X, padx=2, pady=2)
-        w = tk.Entry(slave, textvariable=self.spec_gap,
-                     bg='white', width=15)
+        w = ttk.Entry(slave, textvariable=self.spec_gap, width=15)
         w.pack(side=LEFT, padx=2, pady=2)
 
         self.hist_std = tk.StringVar(value="")
         w = tk.Label(slave, text="Historical SD")
         w.pack(side=LEFT, fill=X, padx=2, pady=2)
-        w = tk.Entry(slave, textvariable=self.hist_std,
-                     bg='white', width=15)
+        w = ttk.Entry(slave, textvariable=self.hist_std, width=15)
         w.pack(side=LEFT, padx=2, pady=2)
 
         #  s1 = "Use historical standard deviation to estimate process variation."
@@ -177,8 +174,7 @@ class GRRDialog(Dialogs):
         master.pack(side=TOP, fill=BOTH, padx=2)
         w = tk.Label(master, text="Y Label")
         w.pack(side=LEFT, fill=X, padx=2)
-        w = tk.Entry(master, textvariable=self.ylabel,
-                     bg='white', width=15)
+        w = ttk.Entry(master, textvariable=self.ylabel, width=15)
         w.pack(side=LEFT, padx=2, pady=2)
 
         self.add_alpha(m)
@@ -282,18 +278,15 @@ class CpkDialog(Dialogs):
         self.usl = tk.DoubleVar(value=0)
         w = tk.Label(master, text="LSL")
         w.pack(side=LEFT, fill=X, padx=2)
-        w = tk.Entry(master, textvariable=self.lsl,
-                     bg='white', width=10)
+        w = ttk.Entry(master, textvariable=self.lsl, width=10)
         w.pack(side=LEFT, padx=2, pady=2)
         w = tk.Label(master, text="Target")
         w.pack(side=LEFT, fill=X, padx=2)
-        w = tk.Entry(master, textvariable=self.target,
-                     bg='white', width=10)
+        w = ttk.Entry(master, textvariable=self.target, width=10)
         w.pack(side=LEFT, padx=2, pady=2)
         w = tk.Label(master, text="USL")
         w.pack(side=LEFT, fill=X, padx=2)
-        w = tk.Entry(master, textvariable=self.usl,
-                     bg='white', width=10)
+        w = ttk.Entry(master, textvariable=self.usl, width=10)
         w.pack(side=LEFT, padx=2, pady=2)
 
         self.show_within = tk.BooleanVar(value=False)
@@ -310,8 +303,7 @@ class CpkDialog(Dialogs):
         master.pack(side=TOP, fill=BOTH, padx=2)
         w = tk.Label(master, text="X Label")
         w.pack(side=LEFT, fill=X, padx=2)
-        w = tk.Entry(master, textvariable=self.xlabel,
-                     bg='white', width=15)
+        w = ttk.Entry(master, textvariable=self.xlabel, width=15)
         w.pack(side=LEFT, padx=2, pady=2)
         w = tk.Checkbutton(master, text='Show Spec Limits',
                            variable=self.show_spec)
@@ -379,18 +371,15 @@ class CpkSubDialog(Dialogs):
         self.usl = tk.DoubleVar(value=0)
         w = tk.Label(master, text="LSL")
         w.pack(side=LEFT, fill=X, padx=2)
-        w = tk.Entry(master, textvariable=self.lsl,
-                     bg='white', width=10)
+        w = ttk.Entry(master, textvariable=self.lsl, width=10)
         w.pack(side=LEFT, padx=2, pady=2)
         w = tk.Label(master, text="Target")
         w.pack(side=LEFT, fill=X, padx=2)
-        w = tk.Entry(master, textvariable=self.target,
-                     bg='white', width=10)
+        w = ttk.Entry(master, textvariable=self.target, width=10)
         w.pack(side=LEFT, padx=2, pady=2)
         w = tk.Label(master, text="USL")
         w.pack(side=LEFT, fill=X, padx=2)
-        w = tk.Entry(master, textvariable=self.usl,
-                     bg='white', width=10)
+        w = ttk.Entry(master, textvariable=self.usl, width=10)
         w.pack(side=LEFT, padx=2, pady=2)
 
         f = tk.LabelFrame(m, text='Subgroup')
@@ -417,8 +406,7 @@ class CpkSubDialog(Dialogs):
         self.subsize = tk.DoubleVar(value=2)
         w = tk.Label(f, text="Subgroup Size")
         w.pack(side=LEFT, fill=X, padx=2)
-        w = tk.Entry(f, textvariable=self.subsize,
-                     bg='white', width=5)
+        w = ttk.Entry(f, textvariable=self.subsize, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
 
         f = tk.LabelFrame(m, text='Within-Subgroup Variation')
@@ -444,8 +432,7 @@ class CpkSubDialog(Dialogs):
         master.pack(side=TOP, fill=BOTH, padx=2)
         w = tk.Label(master, text="X Label")
         w.pack(side=LEFT, fill=X, padx=2)
-        w = tk.Entry(master, textvariable=self.xlabel,
-                     bg='white', width=15)
+        w = ttk.Entry(master, textvariable=self.xlabel, width=15)
         w.pack(side=LEFT, padx=2, pady=2)
         w = tk.Checkbutton(master, text='Show Spec Limits',
                            variable=self.show_spec)
@@ -553,18 +540,15 @@ class TIDialog(Dialogs):
         self.sample_n = tk.StringVar(value="")
         w = tk.Label(master, text="N")
         w.pack(side=LEFT, fill=X, padx=2)
-        w = tk.Entry(master, textvariable=self.sample_n,
-                     bg='white', width=5)
+        w = ttk.Entry(master, textvariable=self.sample_n, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
         w = tk.Label(master, text="SD")
         w.pack(side=LEFT, fill=X, padx=2)
-        w = tk.Entry(master, textvariable=self.sample_std,
-                     bg='white', width=5)
+        w = ttk.Entry(master, textvariable=self.sample_std, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
         w = tk.Label(master, text="Mean")
         w.pack(side=LEFT, fill=X, padx=2)
-        w = tk.Entry(master, textvariable=self.sample_mean,
-                     bg='white', width=5)
+        w = ttk.Entry(master, textvariable=self.sample_mean, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
 
         #  w = tk.Label(
@@ -582,8 +566,7 @@ class TIDialog(Dialogs):
         self.prop = tk.DoubleVar(value=0.9)
         w = tk.Label(master, text="Specify Proportion to cover")
         w.pack(side=LEFT, fill=X, padx=2)
-        w = tk.Entry(master, textvariable=self.prop,
-                     bg='white', width=5)
+        w = ttk.Entry(master, textvariable=self.prop, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
 
         self.add_alpha(m)

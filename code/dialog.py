@@ -10,6 +10,8 @@ import textwrap
 #  import pandas as pd
 ############### Own Modules ############
 from utilities import is_void, get_number
+from pandastable_local import util
+from dialog_tooltips import attach_tooltips
 
 
 class findRepDialog(FindReplaceDialog):
@@ -81,6 +83,7 @@ class Dialogs(BaseDialog):
         self.add_window_help(m)
         self.createWidgets(m)
         self.buttonsFrame()
+        attach_tooltips(self.main, title)  # texts from tooltips.json
         apply_dialog_theme(self.main)
         return
 
@@ -248,6 +251,7 @@ class superEasyListbox(EasyListbox):
                          width=width, height=height,
                          yscrollcommand=yscrollcommand,
                          selectmode=EXTENDED, exportselection=0)
+        util.listbox_command_click(self)  # Cmd-click to toggle on macOS
         self.bind("<<ListboxSelect>>", self.triggerListItemSelected)
         try:
             style = dialog_style(self.winfo_toplevel())

@@ -26,13 +26,11 @@ class IMRDialog(Dialogs):
 
         w = tk.Label(f, text="Process Mean")
         w.pack(side=LEFT, fill=X, padx=2)
-        w = tk.Entry(f, textvariable=self.mean,
-                     bg='white', width=15)
+        w = ttk.Entry(f, textvariable=self.mean, width=15)
         w.pack(side=LEFT, padx=2, pady=2)
         w = tk.Label(f, text="Process SD")
         w.pack(side=LEFT, fill=X, padx=2)
-        w = tk.Entry(f, textvariable=self.sigma,
-                     bg='white', width=15)
+        w = ttk.Entry(f, textvariable=self.sigma, width=15)
         w.pack(side=LEFT, padx=2, pady=2)
 
         f = tk.LabelFrame(m, text='Misc.')
@@ -66,8 +64,7 @@ class IMRDialog(Dialogs):
         self.mr_range = tk.IntVar(value=2)
         w = tk.Label(f, text="Moving Range")
         w.pack(side=LEFT, fill=X, padx=2)
-        w = tk.Entry(f, textvariable=self.mr_range,
-                     bg='white', width=5)
+        w = ttk.Entry(f, textvariable=self.mr_range, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
 
         return
@@ -92,18 +89,15 @@ class IMRDialog(Dialogs):
         w = tk.Label(master, text="Y positions (sep by ,)")
         w.pack(side=LEFT, fill=X, padx=2)
         if label1 is None:
-            w = tk.Entry(master, textvariable=self.y2ref,
-                         bg='white', width=13)
+            w = ttk.Entry(master, textvariable=self.y2ref, width=13)
         else:
-            w = tk.Entry(master, textvariable=self.y1ref,
-                         bg='white', width=13)
+            w = ttk.Entry(master, textvariable=self.y1ref, width=13)
         w.pack(side=LEFT, padx=2, pady=2)
         if label2 is None or label1 is None:
             return
         w = tk.Label(master, text="Y pos for chart 2")
         w.pack(side=LEFT, fill=X, padx=2)
-        w = tk.Entry(master, textvariable=self.y2ref,
-                     bg='white', width=13)
+        w = ttk.Entry(master, textvariable=self.y2ref, width=13)
         w.pack(side=LEFT, padx=2, pady=2)
         return
 
@@ -116,18 +110,15 @@ class IMRDialog(Dialogs):
         w = tk.Label(master, text="Y Label")
         w.pack(side=LEFT, fill=X, padx=2)
         if label1 is None:
-            w = tk.Entry(master, textvariable=self.y2label,
-                         bg='white', width=15)
+            w = ttk.Entry(master, textvariable=self.y2label, width=15)
         else:
-            w = tk.Entry(master, textvariable=self.y1label,
-                         bg='white', width=15)
+            w = ttk.Entry(master, textvariable=self.y1label, width=15)
         w.pack(side=LEFT, padx=2, pady=2)
         if label2 is None or label1 is None:
             return
         w = tk.Label(master, text="Y Label for chart 2")
         w.pack(side=LEFT, fill=X, padx=2)
-        w = tk.Entry(master, textvariable=self.y2label,
-                     bg='white', width=15)
+        w = ttk.Entry(master, textvariable=self.y2label, width=15)
         w.pack(side=LEFT, padx=2, pady=2)
         return
 
@@ -142,8 +133,7 @@ class IMRDialog(Dialogs):
         slave.pack(side=TOP, fill=X)
         w = tk.Label(slave, text="X Label")
         w.pack(side=LEFT, fill=X, padx=2)
-        w = tk.Entry(slave, textvariable=self.xlabel,
-                     bg='white', width=15)
+        w = ttk.Entry(slave, textvariable=self.xlabel, width=15)
         w.pack(side=LEFT, padx=2, pady=2)
 
         w = tk.Label(slave, text="Axes Label Col.")
@@ -157,8 +147,7 @@ class IMRDialog(Dialogs):
         #  slave.pack(side=TOP)
         w = tk.Label(slave, text="Max Axes Labels")
         w.pack(side=LEFT, fill=X, padx=2)
-        w = tk.Entry(slave, textvariable=self.max_x_labels,
-                     bg='white', width=15)
+        w = ttk.Entry(slave, textvariable=self.max_x_labels, width=15)
         w.pack(side=LEFT, padx=2, pady=2)
         return
 
@@ -299,8 +288,7 @@ class XBRDialog(IMRDialog):
         self.gid = tk.StringVar(value="")
         w = tk.Label(ff, text="Size")
         w.pack(side=LEFT, fill=X, padx=2)
-        w = tk.Entry(ff, textvariable=self.gsize,
-                     bg='white', width=5)
+        w = ttk.Entry(ff, textvariable=self.gsize, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
         w = tk.Label(ff, text="ID Col.")
         w.pack(side=LEFT, fill=X, padx=2)
@@ -402,8 +390,7 @@ class NPDialog(IMRDialog):
         self.N = tk.IntVar(value=200)
         w = tk.Label(f, text="n Trials")
         w.pack(side=LEFT, fill=X, padx=2)
-        w = tk.Entry(f, textvariable=self.N,
-                     bg='white', width=10)
+        w = ttk.Entry(f, textvariable=self.N, width=10)
         w.pack(side=LEFT, padx=2, pady=2)
 
         self.plot_type = "NP"

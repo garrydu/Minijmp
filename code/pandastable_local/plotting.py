@@ -166,18 +166,18 @@ class PlotViewer(Frame):
         side = LEFT
         #add button toolbar
         addButton(bf, 'Plot Selected', self.replot, images.plot(),
-                  'plot current data', side=side, compound="left", width=16)
+                  tipgroup='Plot Viewer', side=side, compound="left", width=16)
         addButton(bf, 'Apply Options', self.updatePlot, images.refresh(),
-                  'refresh plot with current options', side=side,
+                  tipgroup='Plot Viewer', side=side,
                    width=20)
         addButton(bf, 'Zoom Out', lambda: self.zoom(False), images.zoom_out(),
-                  'zoom out', side=side)
+                  tipgroup='Plot Viewer', side=side)
         addButton(bf, 'Zoom In', self.zoom, images.zoom_in(),
-                  'zoom in', side=side)
+                  tipgroup='Plot Viewer', side=side)
         addButton(bf, 'Clear', self.clear, images.plot_clear(),
-                  'clear plot', side=side)
+                  tipgroup='Plot Viewer', side=side)
         addButton(bf, 'Save', self.savePlot, images.save(),
-                  'save plot', side=side)
+                  tipgroup='Plot Viewer', side=side)
 
         #dicts to store global options, can be saved with projects
         self.globalvars = {}
@@ -197,7 +197,7 @@ class PlotViewer(Frame):
                 util.trace_write(v, partial(self.setGlobalOption, n))
             b.pack(side=LEFT,padx=2)
         addButton(bf, 'Hide', self.toggle_options, images.prefs(),
-                  'show/hide plot options', side=RIGHT)
+                  tipgroup='Plot Viewer', side=RIGHT)
         self.addWidgets()
 
         #def onpick(event):
@@ -212,7 +212,9 @@ class PlotViewer(Frame):
     def addWidgets(self):
         """Add option widgets to control panel"""
 
-        self.nb = Notebook(self.ctrlfr, height=210)
+        # No fixed height: the tabs get the height their options need (a
+        # fixed 210 cut off the bottom rows).
+        self.nb = Notebook(self.ctrlfr)
         if self.showoptions == 1:
             self.nb.pack(side=TOP,fill=BOTH,expand=0)
 
@@ -236,6 +238,18 @@ class PlotViewer(Frame):
         self.mplopts3d.updateFromDict()
         w6 = self.animateopts.showDialog(self.nb)
         self.nb.add(w6, text='Animate', sticky='news')
+        self.fitOptionsWidth()
+        return
+
+    def fitOptionsWidth(self):
+        """Make the window at least as wide as the widest options tab, so
+        the option groups on the right are not squeezed or cut off."""
+
+        if self.parent is not None:
+            return  # embedded in another window, which sets the size
+        self.main.update_idletasks()
+        need = max(self.nb.winfo_reqwidth(), self.ctrlfr.winfo_reqwidth())
+        self.main.minsize(need, 0)  # Tk widens the window to this
         return
 
     def setGlobalOption(self, name='', *args):
@@ -1405,13 +1419,23 @@ class TkOptions(object):
         return
 
     def setWidgetStyles(self):
+        """The ttk widgets follow the theme by themselves. Only the classic
+        tk text box needs colors; forcing black text on every widget (as
+        before) hid the text in dark mode."""
 
-        style = Style()
-        bg = style.lookup('TLabel.label', 'background')
+        from .dialogs import dialog_style, text_widget_colors
+        style = None
         for i in self.widgets:
+            w = self.widgets[i]
+            if w.winfo_class() != 'Text':
+                continue
+            if style is None:
+                style = dialog_style(w.winfo_toplevel())
             try:
-                self.widgets[i].configure(fg='black', bg=bg)
-            except:
+                w.configure(highlightthickness=1,
+                            highlightbackground='gray50',
+                            **text_widget_colors(style))
+            except TclError:
                 pass
         return
 
@@ -1931,9 +1955,9 @@ class ExtraOptions(TkOptions):
                          textvariable=v,width=14)
         w.pack(side=TOP,pady=2)
         addButton(frame, 'Apply', self.apply, None,
-                  'apply', side=TOP, compound="left", width=20, padding=2)
+                  tipgroup='Plot Viewer: Other Options', side=TOP, compound="left", width=20, padding=2)
         addButton(frame, 'Reset', self.reset, None,
-                  'reset', side=TOP, compound="left", width=20, padding=2)
+                  tipgroup='Plot Viewer: Other Options', side=TOP, compound="left", width=20, padding=2)
         frame.pack(side=LEFT,fill='y')
         return main
 
@@ -2002,9 +2026,9 @@ class AnimateOptions(TkOptions):
         main = self.main
         frame = LabelFrame(main, text='Run')
         addButton(frame, 'START', self.start, None,
-                  'apply', side=TOP, compound="left", width=20, padding=2)
+                  tipgroup='Plot Viewer: Animate', side=TOP, compound="left", width=20, padding=2)
         addButton(frame, 'STOP', self.stop, None,
-                  'reset', side=TOP, compound="left", width=20, padding=2)
+                  tipgroup='Plot Viewer: Animate', side=TOP, compound="left", width=20, padding=2)
         frame.pack(side=LEFT,fill='y')
         return main
 
