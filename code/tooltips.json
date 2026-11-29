@@ -144,6 +144,18 @@
     "tooltip": "Seaborn color palette for the hue groups; the strip previews it. Ignored when no grouping column is set."
    }
   ],
+  "Apply Constant": [
+   {
+    "section": "",
+    "label": "Constant:",
+    "tooltip": "Value to apply with arithmetic operations."
+   },
+   {
+    "section": "",
+    "label": "Use Selected",
+    "tooltip": "Apply to selected data only."
+   }
+  ],
   "Apply Function": [
    {
     "section": "",
@@ -1509,6 +1521,38 @@
     "tooltip": "Seaborn color palette for the hue groups; the strip previews it. Ignored when no grouping column is set."
    }
   ],
+  "Fill Column": [
+   {
+    "section": "",
+    "label": "Low",
+    "tooltip": "Start value if filling with data."
+   },
+   {
+    "section": "",
+    "label": "High",
+    "tooltip": "End value if filling with data."
+   },
+   {
+    "section": "",
+    "label": "Random Noise",
+    "tooltip": "Create random noise data in the ranges."
+   },
+   {
+    "section": "",
+    "label": "Distribution",
+    "tooltip": "Sampling distribution for noise."
+   },
+   {
+    "section": "",
+    "label": "Mean",
+    "tooltip": "Mean/scale of distribution."
+   },
+   {
+    "section": "",
+    "label": "Std",
+    "tooltip": "Std dev./shape of distribution."
+   }
+  ],
   "Find duplicates": [
    {
     "section": "",
@@ -1903,6 +1947,23 @@
     "tooltip": "Significance level for the CI/PI bands, the density ellipse and the CIs in the reports. 0.05 = 95% level."
    }
   ],
+  "Melt": [
+   {
+    "section": "",
+    "label": "ID vars:",
+    "tooltip": "Column(s) to use as identifier variables."
+   },
+   {
+    "section": "",
+    "label": "Value vars:",
+    "tooltip": "Column(s) to unpivot."
+   },
+   {
+    "section": "",
+    "label": "var name:",
+    "tooltip": "Name of variable column."
+   }
+  ],
   "Multi Column Correlation": [
    {
     "section": "Variables",
@@ -1997,6 +2058,73 @@
     "section": "Optional Input",
     "label": "Historical Process(total) Std Dev",
     "tooltip": "Known total process SD. If not smaller than the GRR SD, part-to-part variation is derived from it. Leave empty to skip."
+   }
+  ],
+  "New Column": [
+   {
+    "section": "",
+    "label": "Linear Low",
+    "tooltip": "Start value of the linear fill."
+   },
+   {
+    "section": "",
+    "label": "Linear High",
+    "tooltip": "End value of the linear fill."
+   },
+   {
+    "section": "",
+    "label": "Add Random Noise to Linear",
+    "tooltip": "Add random numbers to the linear fill above."
+   },
+   {
+    "section": "",
+    "label": "Fill Random Numbers",
+    "tooltip": "Fill with random numbers only (no linear fill)."
+   },
+   {
+    "section": "",
+    "label": "Distribution",
+    "tooltip": "Distribution of the random numbers."
+   },
+   {
+    "section": "",
+    "label": "Mean",
+    "tooltip": "Mean of the normal distribution."
+   },
+   {
+    "section": "",
+    "label": "Std Dev",
+    "tooltip": "Standard deviation of the normal distribution (greater than 0)."
+   },
+   {
+    "section": "",
+    "label": "Shape",
+    "tooltip": "Shape k of the gamma distribution (greater than 0)."
+   },
+   {
+    "section": "",
+    "label": "Scale",
+    "tooltip": "Scale of the distribution: theta for gamma, s for logistic (greater than 0)."
+   },
+   {
+    "section": "",
+    "label": "Low",
+    "tooltip": "Lowest value: uniform numbers go from Low to High; random integers from Low to High, both included."
+   },
+   {
+    "section": "",
+    "label": "High",
+    "tooltip": "Highest value of the uniform distribution."
+   },
+   {
+    "section": "",
+    "label": "High (included)",
+    "tooltip": "Highest whole number that can be drawn; it is included."
+   },
+   {
+    "section": "",
+    "label": "Location",
+    "tooltip": "Location (center) of the logistic distribution."
    }
   ],
   "Normal Dist TI": [
@@ -2352,6 +2480,28 @@
     "tooltip": "Significance level; CIs are (1 - alpha) x 100%, e.g. 0.05 gives 95%. Default 0.05."
    }
   ],
+  "Pivot": [
+   {
+    "section": "",
+    "label": "Index:",
+    "tooltip": "A unique index to reshape on."
+   },
+   {
+    "section": "",
+    "label": "Columns:",
+    "tooltip": "Column with variables."
+   },
+   {
+    "section": "",
+    "label": "Values:",
+    "tooltip": "Selecting no values uses all remaining cols."
+   },
+   {
+    "section": "",
+    "label": "Agg Function:",
+    "tooltip": "Function to aggregate on."
+   }
+  ],
   "Process Capability": [
    {
     "section": "Input Column",
@@ -2466,6 +2616,23 @@
     "section": "Summarized counts (overriding)",
     "label": "Counts",
     "tooltip": "Column with the observed count for each level. Used only when Levels is also set; overrides raw data."
+   }
+  ],
+  "Resample": [
+   {
+    "section": "",
+    "label": "Frequency:",
+    "tooltip": "Unit of time e.g. M for months."
+   },
+   {
+    "section": "",
+    "label": "Periods",
+    "tooltip": "How often to group e.g. every 2 months."
+   },
+   {
+    "section": "",
+    "label": "Function",
+    "tooltip": "Function to apply."
    }
   ],
   "Residual Plots": [
@@ -2860,6 +3027,357 @@
     "section": "Options",
     "label": "With Interaction",
     "tooltip": "Include the A x B interaction term in the model. Uncheck for a main-effects-only model. On by default."
+   }
+  ],
+  "Window Function": [
+   {
+    "section": "",
+    "label": "Window function:",
+    "tooltip": "Summary function for windowing."
+   },
+   {
+    "section": "",
+    "label": "Window type:",
+    "tooltip": "Window type."
+   },
+   {
+    "section": "",
+    "label": "Window size:",
+    "tooltip": "Window size."
+   },
+   {
+    "section": "",
+    "label": "New column suffix:",
+    "tooltip": "Suffix for new column."
+   },
+   {
+    "section": "",
+    "label": "In place:",
+    "tooltip": "Replace column."
+   }
+  ]
+ },
+ "toolbars": {
+  "Plot Viewer": [
+   {
+    "label": "Save",
+    "tooltip": "Save plot."
+   },
+   {
+    "label": "Plot Selected",
+    "tooltip": "Plot current data."
+   },
+   {
+    "label": "Apply Options",
+    "tooltip": "Refresh plot with current options."
+   },
+   {
+    "label": "Zoom Out",
+    "tooltip": "Zoom out."
+   },
+   {
+    "label": "Zoom In",
+    "tooltip": "Zoom in."
+   },
+   {
+    "label": "Clear",
+    "tooltip": "Clear plot."
+   },
+   {
+    "label": "Hide",
+    "tooltip": "Show/hide plot options."
+   }
+  ],
+  "Output Window": [
+   {
+    "label": "Clear",
+    "tooltip": "Clear content."
+   },
+   {
+    "label": "Save",
+    "tooltip": "Save content."
+   }
+  ],
+  "Function Bar": [
+   {
+    "label": "apply",
+    "tooltip": "Apply."
+   },
+   {
+    "label": "preset",
+    "tooltip": "Preset function."
+   },
+   {
+    "label": "clear",
+    "tooltip": "Clear stored functions."
+   },
+   {
+    "label": "close",
+    "tooltip": "Close."
+   }
+  ],
+  "Main Toolbar": [
+   {
+    "label": "Load table",
+    "tooltip": "Load table."
+   },
+   {
+    "label": "Save",
+    "tooltip": "Save."
+   },
+   {
+    "label": "Import",
+    "tooltip": "Import csv."
+   },
+   {
+    "label": "Load excel",
+    "tooltip": "Load excel file."
+   },
+   {
+    "label": "Copy",
+    "tooltip": "Copy table to clipboard."
+   },
+   {
+    "label": "Paste",
+    "tooltip": "Paste table."
+   },
+   {
+    "label": "Plot",
+    "tooltip": "Plot selected."
+   },
+   {
+    "label": "Transpose",
+    "tooltip": "Transpose."
+   },
+   {
+    "label": "Aggregate",
+    "tooltip": "Aggregate."
+   },
+   {
+    "label": "Pivot",
+    "tooltip": "Pivot."
+   },
+   {
+    "label": "Melt",
+    "tooltip": "Melt."
+   },
+   {
+    "label": "Merge",
+    "tooltip": "Merge, concat or join."
+   },
+   {
+    "label": "Table from selection",
+    "tooltip": "Sub-table from selection."
+   },
+   {
+    "label": "Query",
+    "tooltip": "Filter table."
+   },
+   {
+    "label": "Evaluate function",
+    "tooltip": "Calculate."
+   },
+   {
+    "label": "Stats models",
+    "tooltip": "Model fitting."
+   },
+   {
+    "label": "Clear",
+    "tooltip": "Clear table."
+   }
+  ],
+  "Sub-table Toolbar": [
+   {
+    "label": "Load table",
+    "tooltip": "Load table."
+   },
+   {
+    "label": "Import",
+    "tooltip": "Import csv."
+   },
+   {
+    "label": "Plot",
+    "tooltip": "Plot selected."
+   },
+   {
+    "label": "Transpose",
+    "tooltip": "Transpose."
+   },
+   {
+    "label": "Copy",
+    "tooltip": "Copy to clipboard."
+   },
+   {
+    "label": "Paste",
+    "tooltip": "Paste table."
+   },
+   {
+    "label": "Clear",
+    "tooltip": "Clear table."
+   },
+   {
+    "label": "Close",
+    "tooltip": "Close."
+   }
+  ],
+  "Table Status Bar": [
+   {
+    "label": "Contract Cols",
+    "tooltip": "Contract columns."
+   },
+   {
+    "label": "Expand Cols",
+    "tooltip": "Expand columns."
+   },
+   {
+    "label": "Zoom Out",
+    "tooltip": "Zoom out."
+   },
+   {
+    "label": "Zoom In",
+    "tooltip": "Zoom in."
+   }
+  ],
+  "Plot Viewer: Other Options": [
+   {
+    "label": "Apply",
+    "tooltip": "Apply."
+   },
+   {
+    "label": "Reset",
+    "tooltip": "Reset."
+   }
+  ],
+  "Plot Viewer: Animate": [
+   {
+    "label": "START",
+    "tooltip": "Start the animation."
+   },
+   {
+    "label": "STOP",
+    "tooltip": "Stop the animation."
+   }
+  ],
+  "Find/Replace": [
+   {
+    "label": "Find All",
+    "tooltip": "Highlight every cell that matches the search text exactly."
+   },
+   {
+    "label": "Replace All",
+    "tooltip": "Replace every cell that matches the search text with the replacement text."
+   },
+   {
+    "label": "Clear",
+    "tooltip": "Remove the highlighting of found cells."
+   },
+   {
+    "label": "Close",
+    "tooltip": "Close the find/replace bar."
+   }
+  ],
+  "Filter Bar": [
+   {
+    "label": "find",
+    "tooltip": "Apply filters."
+   },
+   {
+    "label": "add manual filter",
+    "tooltip": "Add manual filter."
+   },
+   {
+    "label": "close",
+    "tooltip": "Close."
+   }
+  ]
+ },
+ "options": {
+  "Text Import": [
+   {
+    "label": "delimiter",
+    "tooltip": "Character that separates the columns in the file."
+   },
+   {
+    "label": "header",
+    "tooltip": "Row number (from 0) that holds the column names."
+   },
+   {
+    "label": "decimal",
+    "tooltip": "Decimal point symbol."
+   },
+   {
+    "label": "comment",
+    "tooltip": "Comment symbol."
+   },
+   {
+    "label": "skipinitialspace",
+    "tooltip": "Skip spaces that follow a delimiter."
+   },
+   {
+    "label": "skiprows",
+    "tooltip": "Rows to skip."
+   },
+   {
+    "label": "skip_blank_lines",
+    "tooltip": "Do not use blank lines."
+   },
+   {
+    "label": "numbers_as_string",
+    "tooltip": "Import numbers as string."
+   },
+   {
+    "label": "parse_dates",
+    "tooltip": "Try to parse date/time columns."
+   },
+   {
+    "label": "time format",
+    "tooltip": "Date/time format."
+   },
+   {
+    "label": "encoding",
+    "tooltip": "File encoding."
+   },
+   {
+    "label": "rowsperfile",
+    "tooltip": "Read only this many rows. Empty reads the whole file."
+   },
+   {
+    "label": "names",
+    "tooltip": "Column names to use, separated by commas. Empty takes them from the header row."
+   }
+  ],
+  "Merge/Join/Concat": [
+   {
+    "label": "left_on",
+    "tooltip": "Column of the first table to match rows on."
+   },
+   {
+    "label": "right_on",
+    "tooltip": "Column of the second table to match rows on."
+   },
+   {
+    "label": "how",
+    "tooltip": "How to merge."
+   },
+   {
+    "label": "join",
+    "tooltip": "How to join."
+   },
+   {
+    "label": "ignore_index",
+    "tooltip": "Do not use the index values on the concatenation axis."
+   },
+   {
+    "label": "suffix1",
+    "tooltip": "Added to names that occur in both tables, for the columns of the first table."
+   },
+   {
+    "label": "suffix2",
+    "tooltip": "Added to names that occur in both tables, for the columns of the second table."
+   },
+   {
+    "label": "verify_integrity",
+    "tooltip": "Stop with an error if the combined table would have repeated row labels."
    }
   ]
  }

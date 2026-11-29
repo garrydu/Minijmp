@@ -228,16 +228,6 @@ class MTable(Table):
                 'combobox',
                 'string',
                 'string'),
-            tooltips=(
-                'start value of the linear fill',
-                'end value of the linear fill',
-                'add random numbers to the linear fill above',
-                'fill with random numbers only (no linear fill)',
-                'distribution of the random numbers',
-                'normal: mean; gamma: shape; uniform and random integer: '
-                'low; logistic: location',
-                'normal: std dev; gamma: scale; uniform and random integer: '
-                'high (included); logistic: scale'),
             parent=self.parentframe)
         if d.result is None:
             return
@@ -599,9 +589,6 @@ class MTable(Table):
             types=(
                 'combobox',
                 'combobox'),
-            tooltips=(
-                'The data to be splitted into seperated columns',
-                'Categorical data to group the data'),
             parent=self.parentframe)
         if d.result is None:
             return
@@ -791,11 +778,6 @@ class MTable(Table):
                 'checkbutton',
                 'combobox',
                 'checkbutton'),
-            tooltips=(
-                '',
-                '',
-                '', '', '',
-                ''),
             parent=self.parentframe)
         if d.result is None:
             return
@@ -855,11 +837,6 @@ class MTable(Table):
                 'checkbutton',
                 'combobox',
                 'checkbutton'),
-            tooltips=(
-                '',
-                '',
-                '', '', '',
-                ''),
             parent=self.parentframe)
         if d.result is None:
             return

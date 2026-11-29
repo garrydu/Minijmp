@@ -76,6 +76,36 @@ from . import util, images
 # Set by the application (dialog_tooltips.py) to a function(window, title)
 # that gives the controls of a window their hover tooltips.
 TOOLTIP_HOOK = None
+
+# All hover tooltip texts live in one file, code/tooltips.json:
+#   "shared", "dialogs": controls of dialog windows (see dialog_tooltips.py)
+#   "toolbars": {group: [{"label": button name, "tooltip": text}]}
+#   "options":  {group: [{"label": option name, "tooltip": text}]}
+TOOLTIP_FILE = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+    'tooltips.json')
+_tooltip_data = None
+
+
+def tooltip_data():
+    """The tooltips file as a dict (empty if it is missing or broken)."""
+    global _tooltip_data
+    if _tooltip_data is None:
+        import json
+        try:
+            with open(TOOLTIP_FILE, encoding='utf-8') as f:
+                _tooltip_data = json.load(f)
+        except (OSError, ValueError):
+            _tooltip_data = {}
+    return _tooltip_data
+
+
+def tooltip_text(kind, group, label):
+    """Text for label in group of kind ('toolbars' or 'options'), or None."""
+    for e in tooltip_data().get(kind, {}).get(group, []):
+        if e['label'] == label:
+            return e['tooltip']
+    return None
 import tkinter as tk
 
 def setGeometry(win, width=None):
@@ -169,9 +199,11 @@ def _labeled_scale(parent, label, from_, to, interval, var):
 
 
 def dialogFromOptions(parent, opts, groups=None, callback=None,
-                        sticky='news',  layout='horizontal'):
+                        sticky='news',  layout='horizontal', tipgroup=None):
     """Auto create tk vars and widgets for corresponding options and
-       and return the enclosing frame"""
+       and return the enclosing frame. With tipgroup, each option widget
+       gets the text for its option name in that group of "options" in
+       tooltips.json as its tooltip."""
 
     tkvars = {}
     widgets = {}
@@ -239,8 +271,6 @@ def dialogFromOptions(parent, opts, groups=None, callback=None,
                          textvariable=v,width=w,
                          validatecommand=callback,validate='key')
                 w.set(opt['default'])
-                if 'tooltip' in opt:
-                    ToolTip.createToolTip(w, opt['tooltip'])
             elif opt['type'] == 'spinbox':
                 if 'label' in opt:
                    label=opt['label']
@@ -292,13 +322,20 @@ def dialogFromOptions(parent, opts, groups=None, callback=None,
             if w != None:
                 w.pack(fill=BOTH,expand=1,pady=1)
                 widgets[i] = w
+                text = (tooltip_text('options', tipgroup, i)
+                        if tipgroup is not None else None)
+                text = text or opt.get('tooltip')
+                if text:
+                    ToolTip.createToolTip(w, text)
             row+=1
 
     return dialog, tkvars, widgets
 
 def addButton(frame, name, callback, img=None, tooltip=None,
-              side=TOP, compound=None, width=None, padding=1):
-    """Add a button with image, toolip to a tkinter frame"""
+              side=TOP, compound=None, width=None, padding=1, tipgroup=None):
+    """Add a button with image, toolip to a tkinter frame. With tipgroup
+    the tooltip is the text for name in that group of "toolbars" in
+    tooltips.json."""
 
     #style = ttk.Style()
     #style.configure('TButton', padding=1)
@@ -309,6 +346,8 @@ def addButton(frame, name, callback, img=None, tooltip=None,
                          image=img, compound=compound, padding=padding)
     b.image = img
     b.pack(side=side,fill=X,padx=padding)
+    if tipgroup is not None:
+        tooltip = tooltip_text('toolbars', tipgroup, name) or tooltip
     if tooltip != None:
         ToolTip.createToolTip(b, tooltip)
     return
@@ -683,40 +722,28 @@ class ImportDialog(Frame):
                 'other':['rowsperfile']}
         grps = OrderedDict(sorted(grps.items()))
         opts = self.opts = {'delimiter':{'type':'combobox','default':',',
-                        'items':delimiters, 'tooltip':'seperator'},
-                     'header':{'type':'entry','default':0,'label':'header',
-                               'tooltip':'position of column header'},
+                        'items':delimiters},
+                     'header':{'type':'entry','default':0,'label':'header'},
                      #'index_col':{'type':'entry','default':'','label':'index col',
                      #            'tooltip':''},
-                     'decimal':{'type':'combobox','default':'.','items':['.',','],
-                                'tooltip':'decimal point symbol'},
-                     'comment':{'type':'entry','default':'#','label':'comment',
-                                'tooltip':'comment symbol'},
-                     'skipinitialspace':{'type':'checkbutton','default':0,'label':'skip initial space',
-                                'tooltip':'skip initial space'},
-                     'skiprows':{'type':'entry','default':0,'label':'skiprows',
-                                'tooltip':'rows to skip'},
-                     'skip_blank_lines':  {'type':'checkbutton','default':0,'label':'skip blank lines',
-                                'tooltip':'do not use blank lines'},
-                     'numbers_as_string':  {'type':'checkbutton','default':0,'label':'numbers as string',
-                                'tooltip':'import numbers as string'},
-                     'parse_dates':  {'type':'checkbutton','default':1,'label':'parse dates',
-                                'tooltip':'try to parse date/time columns'},
-                     'time format': {'type':'combobox','default':'','items':timeformats,
-                                'tooltip':'date/time format'},
-                     'encoding':{'type':'combobox','default':'utf-8','items':encodings,
-                                'tooltip':'file encoding'},
+                     'decimal':{'type':'combobox','default':'.','items':['.',',']},
+                     'comment':{'type':'entry','default':'#','label':'comment'},
+                     'skipinitialspace':{'type':'checkbutton','default':0,'label':'skip initial space'},
+                     'skiprows':{'type':'entry','default':0,'label':'skiprows'},
+                     'skip_blank_lines':  {'type':'checkbutton','default':0,'label':'skip blank lines'},
+                     'numbers_as_string':  {'type':'checkbutton','default':0,'label':'numbers as string'},
+                     'parse_dates':  {'type':'checkbutton','default':1,'label':'parse dates'},
+                     'time format': {'type':'combobox','default':'','items':timeformats},
+                     'encoding':{'type':'combobox','default':'utf-8','items':encodings},
                      #'prefix':{'type':'entry','default':None,'label':'prefix',
                      #           'tooltip':''}
-                     'rowsperfile':{'type':'entry','default':'','label':'rows per file',
-                                'tooltip':'rows to read'},
-                     'names':{'type':'entry','default':'','label':'column names',
-                                'tooltip':'col labels'},
-                     }
+                     'rowsperfile':{'type':'entry','default':'','label':'rows per file'},
+                     'names':{'type':'entry','default':'','label':'column names'}}
         bf = Frame(self.main)
         bf.pack(side=LEFT,fill=BOTH)
         optsframe, self.tkvars, w = dialogFromOptions(bf, opts, grps,
-                                    sticky='nwe', layout='vertical')
+                                    sticky='nwe', layout='vertical',
+                                    tipgroup='Text Import')
 
         self.m = PanedWindow(self.main, orient=VERTICAL)
         self.m.pack(side=LEFT,fill=BOTH,expand=1)
@@ -857,22 +884,21 @@ class CombineDialog(Frame):
         cols1 = list(df1.columns)
         cols2 = list(df2.columns)
         opts = self.opts = {'left_on':{'type':'listbox','default':'',
-                            'items':cols1, 'tooltip':'left column'},
+                            'items':cols1},
                             'right_on':{'type':'listbox','default':'',
-                            'items':cols2, 'tooltip':'right column'},
+                            'items':cols2},
                             #'left_index':{'type':'checkbutton','default':0,'label':'use left index'},
                             #'right_index':{'type':'checkbutton','default':0,'label':'use right index'},
                             'suffix1':{'type':'entry','default':'_1','label':'left suffix'},
                             'suffix2':{'type':'entry','default':'_2','label':'right suffix'},
                             'how':{'type':'combobox','default':'inner',
-                            'items':how, 'tooltip':'how to merge'},
+                            'items':how},
                             'join':{'type':'combobox','default':'inner',
-                            'items':['inner','outer'], 'tooltip':'how to join'},
-                            'ignore_index':{'type':'checkbutton','default':0,'label':'ignore index',
-                                'tooltip':'do not use the index values on the concatenation axis'},
-                            'verify_integrity':{'type':'checkbutton','default':0,'label':'check duplicates'},
-                             }
-        optsframe, self.tkvars, w = dialogFromOptions(wf, opts, grps, sticky='new')
+                            'items':['inner','outer']},
+                            'ignore_index':{'type':'checkbutton','default':0,'label':'ignore index'},
+                            'verify_integrity':{'type':'checkbutton','default':0,'label':'check duplicates'}}
+        optsframe, self.tkvars, w = dialogFromOptions(wf, opts, grps, sticky='new',
+                                                       tipgroup='Merge/Join/Concat')
         optsframe.pack(side=TOP,fill=BOTH)
 
         bf = Frame(wf)
@@ -1097,7 +1123,6 @@ class AggregateDialog(BaseDialog):
         w = Checkbutton(f,text='map columns to functions',
                          variable=self.mapcolfuncs)
         w.pack(padx=2,pady=2)
-        ToolTip.createToolTip(w, 'do 1-1 mapping of cols to functions')
         self.keepcols = BooleanVar()
         self.keepcols.set(False)
         w = Checkbutton(f,text='set grouping column as index',
@@ -1407,10 +1432,10 @@ class FindReplaceDialog(Frame):
         f = Frame(sf)
         f.pack(side=TOP, fill=BOTH, padx=2, pady=2)
         #  addButton(f, 'Find Next', self.findNext, None, None, side=LEFT)
-        addButton(f, 'Find All', self.findAll, None, None, side=LEFT)
-        addButton(f, 'Replace All', self.replace, None, None, side=LEFT)
-        addButton(f, 'Clear', self.clear, None, None, side=LEFT)
-        addButton(f, 'Close', self.close, None, None, side=LEFT)
+        addButton(f, 'Find All', self.findAll, None, tipgroup='Find/Replace', side=LEFT)
+        addButton(f, 'Replace All', self.replace, None, tipgroup='Find/Replace', side=LEFT)
+        addButton(f, 'Clear', self.clear, None, tipgroup='Find/Replace', side=LEFT)
+        addButton(f, 'Close', self.close, None, tipgroup='Find/Replace', side=LEFT)
         f = Frame(sf)
         f.pack(side=TOP, fill=BOTH, padx=2, pady=2)
         self.casevar = BooleanVar()
@@ -1538,10 +1563,10 @@ class QueryDialog(Frame):
         self.fbar.pack(side=TOP,fill=BOTH,expand=1,padx=2,pady=2)
         f = Frame(qf)
         f.pack(side=TOP, fill=BOTH, padx=2, pady=2)
-        addButton(f, 'find', self.query, images.filtering(), 'apply filters', side=LEFT)
+        addButton(f, 'find', self.query, images.filtering(), tipgroup='Filter Bar', side=LEFT)
         addButton(f, 'add manual filter', self.addFilter, images.add(),
-                  'add manual filter', side=LEFT)
-        addButton(f, 'close', self.close, images.cross(), 'close', side=LEFT)
+                  tipgroup='Filter Bar', side=LEFT)
+        addButton(f, 'close', self.close, images.cross(), tipgroup='Filter Bar', side=LEFT)
         self.applyqueryvar = BooleanVar()
         self.applyqueryvar.set(True)
         c = Checkbutton(f, text='show filtered only', variable=self.applyqueryvar,

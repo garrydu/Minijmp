@@ -1,6 +1,8 @@
-"""Hover tooltips for the controls of the analysis dialogs.
+"""Hover tooltips for the controls of the dialog windows.
 
-The texts live in tooltips.json next to this file:
+All tooltip texts of the program live in tooltips.json next to this file
+(toolbar buttons and option lists too, see pandastable_local/dialogs.py).
+The dialog part:
     {"shared": [{"section": ..., "label": ..., "tooltip": ...}, ...],
      "dialogs": {"<window title>": [{"section", "label", "tooltip"}, ...]}}
 A control is found by the text of the label next to it (or its own text,
@@ -8,13 +10,7 @@ for check boxes and buttons) and by the titles of the frames around it
 ("section", outer to inner, joined by " / "). Entries for a dialog win
 over shared ones, so a dialog can say something more specific.
 """
-import json
-import os
-
-from pandastable_local.dialogs import ToolTip
-
-TOOLTIP_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                            'tooltips.json')
+from pandastable_local.dialogs import ToolTip, tooltip_data
 
 # Widget classes that take input and get a tooltip
 CONTROLS = ('TEntry', 'Entry', 'TCombobox', 'Listbox', 'TCheckbutton',
@@ -32,11 +28,7 @@ def load_tooltips():
     global _cache
     if _cache is None:
         _cache = {}
-        try:
-            with open(TOOLTIP_FILE, encoding='utf-8') as f:
-                data = json.load(f)
-        except (OSError, ValueError):
-            data = {}
+        data = tooltip_data()  # code/tooltips.json, read once
         _cache[None] = {(e['section'], e['label']): e['tooltip']
                         for e in data.get('shared', [])}
         for title, entries in data.get('dialogs', {}).items():

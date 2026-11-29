@@ -66,9 +66,9 @@ class txt_viewer(plot_viewer):
         bf.pack(side=TOP, fill=BOTH)
         side = LEFT
         addButton(bf, 'Clear', self.clear, images.plot_clear(),
-                  'clear content', side=side)
+                  tipgroup='Output Window', side=side)
         addButton(bf, 'Save', self.save, images.save(),
-                  'save content', side=side)
+                  tipgroup='Output Window', side=side)
 
         return
 

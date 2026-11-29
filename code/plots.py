@@ -64,7 +64,7 @@ class plot_viewer(PlotViewer):
 
         side = LEFT
         addButton(bf, 'Save', self.savePlot, images.save(),
-                  'save plot', side=side)
+                  tipgroup='Plot Viewer', side=side)
 
         # dicts to store global options, can be saved with projects
         self.globalvars = {}
