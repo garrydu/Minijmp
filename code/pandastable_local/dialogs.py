@@ -21,6 +21,7 @@
 
 from __future__ import absolute_import, division, print_function
 import sys,os,types
+import math
 import platform
 from datetime import datetime
 try:
@@ -128,6 +129,41 @@ def pickColor(parent, oldcolor):
         return None
     return str(newcolor)
 
+def _labeled_scale(parent, label, from_, to, interval, var):
+    """A native (ttk) slider with its name and current value above it,
+    in place of the classic tk Scale, whose colors did not follow the
+    light/dark mode. Dragging snaps the value to steps of interval; a
+    value set by the program (e.g. a saved setting of 83 with steps of 5)
+    is kept as it is, as the tk Scale did."""
+
+    from tkinter.ttk import Scale as TScale
+    box = Frame(parent)
+    top = Frame(box)
+    top.pack(side=TOP, fill=X)
+    Label(top, text=label).pack(side=LEFT)
+    shown = StringVar()
+    Label(top, textvariable=shown).pack(side=RIGHT)
+    digits = max(0, -int(math.floor(math.log10(interval)))) if interval < 1 else 0
+
+    def show(*args):
+        try:
+            shown.set('%g' % round(float(var.get()), max(digits, 3)))
+        except (TclError, ValueError):
+            pass
+
+    def dragged(value):
+        x = float(value)
+        s = round(round((x - from_) / interval) * interval + from_, digits)
+        if s != x:
+            var.set(s)
+
+    util.trace_write(var, show)
+    TScale(box, from_=from_, to=to, orient='horizontal', variable=var,
+           command=dragged).pack(side=TOP, fill=X)
+    show()
+    return box
+
+
 def dialogFromOptions(parent, opts, groups=None, callback=None,
                         sticky='news',  layout='horizontal'):
     """Auto create tk vars and widgets for corresponding options and
@@ -176,7 +212,7 @@ def dialogFromOptions(parent, opts, groups=None, callback=None,
                 v.set(opts[i]['default'])
                 w = Entry(frame,textvariable=v, width=w, command=callback)
             elif opt['type'] == 'scrolledtext':
-                w = ScrolledText(frame, width=20, wrap=WORD)
+                w = ScrolledText(frame, width=20, height=8, wrap=WORD)
                 tkvars[i] = None
             elif opt['type'] == 'checkbutton':
                 tkvars[i] = v = IntVar()
@@ -236,11 +272,8 @@ def dialogFromOptions(parent, opts, groups=None, callback=None,
                 fr,to=opt['range']
                 tkvars[i] = v = DoubleVar()
                 v.set(opts[i]['default'])
-                w = Scale(frame,label=opt['label'],
-                         from_=fr,to=to,
-                         orient='horizontal',
-                         resolution=opt['interval'],
-                         variable=v)
+                w = _labeled_scale(frame, opt['label'], fr, to,
+                                   opt['interval'], v)
             elif opt['type'] == 'colorchooser':
                 tkvars[i] = v = StringVar()
                 clr = opts[i]['default']
