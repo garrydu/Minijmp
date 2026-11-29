@@ -46,6 +46,57 @@ def _patch_report_callback_exception():
 _patch_report_callback_exception()
 
 
+class FillDataDialog(MultipleValDialog):
+    """Fill With Data. Rows: 0 Linear Low, 1 Linear High, 2 Add Random
+    Noise, 3 Fill Random Numbers, 4 Distribution, 5 and 6 the two
+    distribution numbers. Boxes that the ticked options do not use are
+    grayed out, and the two distribution boxes are named (and get
+    default values) for the chosen distribution."""
+
+    # distribution: ((name of box 5, name of box 6), (default 5, default 6))
+    PARAMS = {
+        'normal': (('Mean', 'Std Dev'), (0.0, 1.0)),
+        'gamma': (('Shape', 'Scale'), (2.0, 1.0)),
+        'uniform': (('Low', 'High'), (0.0, 1.0)),
+        'random integer': (('Low', 'High (included)'), (1, 10)),
+        'logistic': (('Location', 'Scale'), (0.0, 1.0)),
+    }
+
+    def body(self, master):
+        first = super().body(master)
+        self._labels = [master.grid_slaves(row=i, column=0)[0]
+                        for i in range(len(self.labels))]
+        self._dist = self.vrs[4].get()
+        for i in (2, 3, 4):
+            util.trace_write(self.vrs[i], lambda *a: self._update())
+        self._update()
+        return first
+
+    @staticmethod
+    def _enable(widget, on):
+        widget.state(['!disabled'] if on else ['disabled'])
+
+    def _update(self):
+        noise, random = self.vrs[2].get(), self.vrs[3].get()
+        dist = self.vrs[4].get()
+        if dist in self.PARAMS and dist != self._dist:
+            # A new distribution: its own box names and starting values
+            self._dist = dist
+            names, values = self.PARAMS[dist]
+            for i, name, value in zip((5, 6), names, values):
+                self._labels[i].configure(text=name)
+                self.vrs[i].set(value)
+        # The linear fill is not used when filling random numbers only
+        for i in (0, 1, 2):
+            self._enable(self.entries[i], not random)
+            self._enable(self._labels[i], not random)
+        use_dist = bool(random or noise)
+        for i in (4, 5, 6):
+            self._enable(self.entries[i], use_dist)
+            self._enable(self._labels[i], use_dist)
+        return
+
+
 class MTable(Table):
     def doExport(self, filename=None):
         """Do a simple export of the cell contents to csv"""
@@ -149,8 +200,9 @@ class MTable(Table):
     def fillColumn(self):
         """Fill a column with a data range"""
 
-        dists = ['normal', 'gamma', 'uniform', 'random integer', 'logistic']
-        d = MultipleValDialog(
+        dists = list(FillDataDialog.PARAMS)
+        p1, p2 = FillDataDialog.PARAMS[dists[0]][1]
+        d = FillDataDialog(
             title='New Column',
             initialvalues=(
                 0,
@@ -158,40 +210,42 @@ class MTable(Table):
                 False,
                 False,
                 dists,
-                1.0,
-                1.0),
+                p1,
+                p2),
             labels=(
                 'Linear Low',
                 'Linear High',
                 'Add Random Noise to Linear',
                 'Fill Random Numbers',
                 'Distribution',
-                'Mean',
-                'Std'),
+                FillDataDialog.PARAMS[dists[0]][0][0],
+                FillDataDialog.PARAMS[dists[0]][0][1]),
             types=(
                 'string',
                 'string',
                 'checkbutton',
                 'checkbutton',
                 'combobox',
-                'float',
-                'float'),
+                'string',
+                'string'),
             tooltips=(
-                'start value if filling with data',
-                'end value if filling with data',
-                'add random noise upon the linear filling above',
-                'create random noise data in the ranges',
-                'sampling distribution for noise',
-                'mean/scale of distribution',
-                'std dev./shape of distribution'),
+                'start value of the linear fill',
+                'end value of the linear fill',
+                'add random numbers to the linear fill above',
+                'fill with random numbers only (no linear fill)',
+                'distribution of the random numbers',
+                'normal: mean; gamma: shape; uniform and random integer: '
+                'low; logistic: location',
+                'normal: std dev; gamma: scale; uniform and random integer: '
+                'high (included); logistic: scale'),
             parent=self.parentframe)
         if d.result is None:
             return
         low, high, add_random, random, dist, param1, param2 = d.results
         use_dist = bool(random) or bool(add_random)
-        need_range = (not random) or (
-            use_dist and dist in ('uniform', 'random integer', 'logistic'))
-        need_params = use_dist and dist in ('normal', 'gamma')
+        need_range = not random  # the linear fill
+        need_params = use_dist
+        name1, name2 = FillDataDialog.PARAMS.get(dist, (('', ''),))[0]
 
         def number(label, text):
             """The field as a number, or None after telling the user."""
@@ -210,9 +264,16 @@ class MTable(Table):
             if low is None or high is None:
                 return
         if need_params:
-            param1 = number('Mean', param1)
-            param2 = number('Std', param2) if param1 is not None else None
+            param1 = number(name1, param1)
+            param2 = number(name2, param2) if param1 is not None else None
             if param1 is None or param2 is None:
+                return
+            if dist == 'random integer' and not (
+                    param1.is_integer() and param2.is_integer()):
+                messagebox.showwarning(
+                    "Fill With Data", "Random integer: Low and High must be "
+                    "whole numbers.\n\nThe column was not changed.",
+                    parent=self.parentframe)
                 return
 
         df = self.model.df
@@ -226,12 +287,12 @@ class MTable(Table):
                 elif dist == 'gamma':
                     data = np.random.gamma(param1, param2, n)
                 elif dist == 'uniform':
-                    data = np.random.uniform(low, high, n)
+                    data = np.random.uniform(param1, param2, n)
                 elif dist == 'random integer':
                     # Low to High inclusive, as in JMP and Minitab
-                    data = np.random.randint(int(low), int(high) + 1, n)
+                    data = np.random.randint(int(param1), int(param2) + 1, n)
                 else:  # logistic
-                    data = np.random.logistic(low, high, n)
+                    data = np.random.logistic(param1, param2, n)
         except ValueError as e:
             messagebox.showwarning(
                 "Fill With Data", "Cannot draw %s numbers with these "
