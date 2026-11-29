@@ -71,6 +71,7 @@ import numpy as np
 import pandas as pd
 from .data import TableModel
 from . import util, images
+import tkinter as tk
 
 def setGeometry(win, width=None):
     """Set window geometry to center of screen"""
@@ -550,24 +551,42 @@ class ToolTip(object):
         if self.tipwindow or not self.text:
             return
 
-        x, y, cx, cy = self.widget.bbox("insert")
-        x = x + event.x
-        x = x + self.widget.winfo_rootx() + 25
-        y = y + cy + self.widget.winfo_rooty() + 10
+        if util.checkOS() == 'darwin':
+            # macOS system colors follow light/dark mode by themselves.
+            # No border: macOS rounds the window corners and draws its own
+            # edge, and a square border cut by the rounding looks pointed.
+            bg, fg, border = ('systemWindowBackgroundColor',
+                              'systemTextColor', 0)
+        else:
+            bg, fg, border = '#ffffe0', 'black', 1
         self.tipwindow = tw = Toplevel(self.widget)
         tw.wm_overrideredirect(1)
-        tw.wm_geometry("+%d+%d" % (x, y))
         try:
-            # For Mac OS
+            # For Mac OS with Tk 8 (Tk 9 has no such command)
             tw.tk.call("::tk::unsupported::MacWindowStyle",
                        "style", tw._w,
                        "help", "noActivates")
         except TclError:
             pass
-        label = Label(tw, text=self.text, justify=LEFT,
-                      background="#ffffe0", relief=SOLID, borderwidth=1,
-                      font=("tahoma", "8", "normal"), foreground='black')
-        label.pack(ipadx=1)
+        tw.configure(background=bg)
+        # The padding keeps the text clear of macOS's rounded window corners.
+        label = tk.Label(tw, text=self.text, justify=LEFT,
+                         background=bg, foreground=fg,
+                         highlightthickness=border,
+                         highlightbackground='gray50',
+                         font='TkDefaultFont', padx=10, pady=3)
+        label.pack()
+        # Below the widget, not over it (that hid the button and made the
+        # tip flicker); above it when there is no room below.
+        tw.update_idletasks()
+        w, h = tw.winfo_reqwidth(), tw.winfo_reqheight()
+        wx, wy = self.widget.winfo_rootx(), self.widget.winfo_rooty()
+        x = wx + min(event.x if event else 0, self.widget.winfo_width() // 2)
+        y = wy + self.widget.winfo_height() + 4
+        if y + h > tw.winfo_screenheight():
+            y = wy - h - 4
+        x = max(0, min(x, tw.winfo_screenwidth() - w))
+        tw.wm_geometry("+%d+%d" % (x, y))
 
     def hidetip(self, event=None):
         """Hide tooltip"""
