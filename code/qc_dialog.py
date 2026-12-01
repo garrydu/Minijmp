@@ -337,9 +337,9 @@ class CpkDialog(Dialogs):
 
         cpk_plot(
             data,
-            lsl,
-            tgt,
-            usl,
+            lsl=lsl,
+            target=tgt,
+            usl=usl,
             print_out=True,
             print_port=self.app.print,
             xlabel=self.xlabel.get() if self.xlabel.get() != "" else self.xvar.get(),
@@ -507,9 +507,9 @@ class CpkSubDialog(Dialogs):
         try:
             cpk_plot(
                 data,
-                lsl,
-                tgt,
-                usl,
+                lsl=lsl,
+                target=tgt,
+                usl=usl,
                 print_out=True,
                 print_port=self.app.print,
                 xlabel=self.xlabel.get() if self.xlabel.get() != "" else self.xvar.get(),

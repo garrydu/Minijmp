@@ -1258,8 +1258,13 @@
    },
    {
     "section": "Distribution",
-    "label": "Scale",
-    "tooltip": "LogNormal shape s: standard deviation of log(X), with log-mean 0 (passed to scipy as the shape, not a scale)."
+    "label": "Scale mu",
+    "tooltip": "LogNormal Scale mu: mean of ln(X), as in JMP. Leave empty for 0. The median of X is exp(mu)."
+   },
+   {
+    "section": "Distribution",
+    "label": "Shape sigma",
+    "tooltip": "LogNormal Shape sigma: standard deviation of ln(X), as in JMP (greater than 0)."
    },
    {
     "section": "Distribution",
@@ -1320,8 +1325,13 @@
    },
    {
     "section": "Distribution 1",
-    "label": "Scale",
-    "tooltip": "LogNormal shape s: standard deviation of log(X), with log-mean 0 (passed to scipy as the shape, not a scale)."
+    "label": "Scale mu",
+    "tooltip": "LogNormal Scale mu: mean of ln(X), as in JMP. Leave empty for 0. The median of X is exp(mu)."
+   },
+   {
+    "section": "Distribution 1",
+    "label": "Shape sigma",
+    "tooltip": "LogNormal Shape sigma: standard deviation of ln(X), as in JMP (greater than 0)."
    },
    {
     "section": "Distribution 1",
@@ -1350,8 +1360,13 @@
    },
    {
     "section": "Distribution 2",
-    "label": "Scale",
-    "tooltip": "LogNormal shape s: standard deviation of log(X), with log-mean 0 (passed to scipy as the shape, not a scale)."
+    "label": "Scale mu",
+    "tooltip": "LogNormal Scale mu: mean of ln(X), as in JMP. Leave empty for 0. The median of X is exp(mu)."
+   },
+   {
+    "section": "Distribution 2",
+    "label": "Shape sigma",
+    "tooltip": "LogNormal Shape sigma: standard deviation of ln(X), as in JMP (greater than 0)."
    },
    {
     "section": "Distribution 2",
@@ -1818,7 +1833,7 @@
    },
    {
     "section": "Orthogonal Regression",
-    "label": "Error varaince ratio (y/x)",
+    "label": "Error variance ratio (y/x)",
     "tooltip": "Ratio of Y to X measurement error variance for orthogonal (Deming) regression. 1 = equal errors (default)."
    },
    {
@@ -1907,7 +1922,7 @@
    },
    {
     "section": "Plot Setting",
-    "label": "Margin (0.1=10%% of data range)",
+    "label": "Margin (0.1=10% of data range)",
     "tooltip": "Padding around each scatter panel as a fraction of the data range. 0.1 = 10%."
    },
    {
@@ -2329,7 +2344,7 @@
    },
    {
     "section": "Orthogonal Regression",
-    "label": "Error varaince ratio (y/x)",
+    "label": "Error variance ratio (y/x)",
     "tooltip": "Ratio of Y to X measurement error variance for orthogonal (Deming) regression. 1 = equal errors (default)."
    },
    {
