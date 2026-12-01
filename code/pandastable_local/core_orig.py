@@ -1681,18 +1681,15 @@ class Table(Canvas):
             initialvalues=(
                 funcs,
                 '',
-                False,
-                '_x'),
+                False),
             labels=(
                 'Function:',
                 'New column name:',
-                'In place:',
-                'New column suffix:'),
+                'In place:'),
             types=(
                 'combobox',
                 'string',
-                'checkbutton',
-                'string'),
+                'checkbutton'),
             parent=self.parentframe)
         if d.result is None:
             return
@@ -1700,24 +1697,26 @@ class Table(Canvas):
         funcname = d.results[0]
         newcol = d.results[1]
         inplace = d.results[2]
-        suffix = d.results[3]
 
         func = getattr(np, funcname)
+        pairwise = funcname in ['subtract', 'divide', 'mod', 'remainder',
+                                'convolve']
         if newcol == '':
-            if len(cols) > 3:
-                s = ' %s cols' % len(cols)
+            if pairwise:
+                newcol = cols[0] + ' ' + funcname + ' ' + cols[1]
+            elif len(cols) > 3:
+                newcol = funcname + ' %s cols' % len(cols)
             else:
-                s = '(%s)' % (','.join(cols))[:20]
-            newcol = funcname + s
+                newcol = funcname + '(%s)' % (','.join(cols))[:20]
 
-        if funcname in ['subtract', 'divide', 'mod', 'remainder', 'convolve']:
-            newcol = cols[0] + ' ' + funcname + ' ' + cols[1]
+        if pairwise:
             df[newcol] = df[cols[0]].combine(df[cols[1]], func=func)
         else:
             if inplace:
                 newcol = cols[0]
             df[newcol] = df[cols].apply(func, 1)
-        if not inplace:
+        # Pairwise functions always write a new column, even with In place.
+        if not inplace or pairwise:
             self.placeColumn(newcol, cols[-1])
         else:
             self.redraw()

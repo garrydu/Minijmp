@@ -2,7 +2,7 @@ import seaborn as sb
 #  import numpy as np
 from matplotlib import pyplot as plt
 ########## Own Modules ###########
-from utilities import add_Y_refs, hash_combined
+from utilities import add_Y_refs, hash_combined, set_axis_range
 
 
 def interval_plot(xlabel=None, y_max=None, y_min=None,
@@ -63,6 +63,7 @@ def count_plot(xlabel=None, y_max=None, y_min=None, grid=False,
 
 
 def dot_plot(xlabel=None, y_max=None, y_min=None, grid=False,
+             x_max=None, x_min=None,
              palette=None,
              ax_margin=0.1, ax=None, ylabel=None,
              show_y_ref_label=False,
@@ -73,10 +74,9 @@ def dot_plot(xlabel=None, y_max=None, y_min=None, grid=False,
 
     sb.scatterplot(ax=ax, zorder=3,
                    palette=palette, **kwargs)
-    if y_max is not None:
-        ax.set_ylim(top=y_max)
-    if y_min is not None:
-        ax.set_ylim(bottom=y_min)
+    # Margin pads the Auto ends of both axes; typed Min / Max win.
+    set_axis_range(ax, ax_margin, x_min, x_max, axis='x')
+    set_axis_range(ax, ax_margin, y_min, y_max, axis='y')
     if xlabel is not None:
         ax.set_xlabel(xlabel)
     if ylabel is not None:
@@ -88,6 +88,7 @@ def dot_plot(xlabel=None, y_max=None, y_min=None, grid=False,
 
 
 def line_plot(xlabel=None, y_max=None, y_min=None, grid=False,
+              x_max=None, x_min=None,
               palette=None,
               ax_margin=0.1, ax=None, ylabel=None,
               show_y_ref_label=False,
@@ -98,10 +99,9 @@ def line_plot(xlabel=None, y_max=None, y_min=None, grid=False,
 
     sb.lineplot(ax=ax, zorder=3,
                 palette=palette, **kwargs)
-    if y_max is not None:
-        ax.set_ylim(top=y_max)
-    if y_min is not None:
-        ax.set_ylim(bottom=y_min)
+    # Margin pads the Auto ends of both axes; typed Min / Max win.
+    set_axis_range(ax, ax_margin, x_min, x_max, axis='x')
+    set_axis_range(ax, ax_margin, y_min, y_max, axis='y')
     if xlabel is not None:
         ax.set_xlabel(xlabel)
     if ylabel is not None:

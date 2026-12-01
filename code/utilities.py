@@ -592,6 +592,37 @@ def defaultNewColName(cols):
     return colLetters(n)
 
 
+def set_axis_range(ax, margin=None, lo=None, hi=None, axis='x'):
+    """Set the axis limits of a finished plot.
+
+    An Auto end (lo or hi is None) is placed `margin` x the range of
+    everything drawn (ax.dataLim: points, lines, CI bands, bars, bins)
+    outside it, as Histogram + Distribution Fit and the fit plots do.
+    A number in lo / hi always wins. Without a usable margin or range the
+    Auto ends are left to matplotlib.
+    """
+    if axis == 'x':
+        d0, d1 = ax.dataLim.intervalx
+        setter = ax.set_xlim
+    else:
+        d0, d1 = ax.dataLim.intervaly
+        setter = ax.set_ylim
+    try:
+        margin = float(margin)
+    except (TypeError, ValueError):
+        margin = None
+    if margin is not None and margin >= 0 and np.isfinite([d0, d1]).all() \
+            and d1 > d0:
+        pad = (d1 - d0) * margin
+        if lo is None:
+            lo = d0 - pad
+        if hi is None:
+            hi = d1 + pad
+    if lo is not None or hi is not None:
+        setter(lo, hi)
+    return
+
+
 if __name__ == "__main__":
     pearson_correlation([1, 2, 3], [2, 3, 1])
     print(count_2factors(["F", "M", "F", "F", "M", "M"],

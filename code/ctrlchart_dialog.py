@@ -404,6 +404,13 @@ class NPDialog(IMRDialog):
         self.chart_two_only = False
         return
 
+    def ctrl_chart_setting(self, m):
+        # The attribute charts (NP, P, C, U) take their center line and
+        # limits from the binomial / Poisson model of the data, so the
+        # Process Mean / SD, Pooled SD and All SD lines controls of the
+        # variable charts would do nothing here and are not shown.
+        return
+
     def get_axs(self):
         pf = self.app.showPlotViewer()
         fig = pf.fig
