@@ -57,27 +57,28 @@ class Mean1SampleDialog(Dialogs):
         return
 
     def apply(self):
-        if len(self.xvar.get()) > 0:
-            x = number_list(self.df[self.xvar.get()],
-                            col_name=self.xvar.get(),
-                            print_out=True, print_port=self.app.print)
-        else:
-            x = None
-
         mean = get_number(self.sample_mean)
         std = get_number(self.sample_std)
         n = get_number(self.sample_n)
         u0 = get_number(self.u0)
         alpha = get_number(self.alpha)
+        summarized = None not in (mean, std, n)
 
-        if mean is None or std is None or n is None:
-            if x is None:
-                return
-            mean = std = n = None
-        else:
-            x = []
         if u0 is None:
+            self.error(msg="Hypothesized Mean is empty or not a number.")
             return
+        if not summarized and len(self.xvar.get()) == 0:
+            self.error(msg="Select a sample column, or fill in all of "
+                       "N, Std Dev and Mean under Summarized Data.")
+            return
+
+        if summarized:
+            x = []
+        else:
+            x = number_list(self.df[self.xvar.get()],
+                            col_name=self.xvar.get(),
+                            print_out=True, print_port=self.app.print)
+            mean = std = n = None
         t_test_1sample(x, u0, print_out=True,
                        sample_mean=mean, sample_n=n,
                        sample_std=std, alpha=alpha,
@@ -127,26 +128,30 @@ class Mean1SampleZDialog(Dialogs):
         return
 
     def apply(self):
-        if len(self.xvar.get()) > 0:
-            x = number_list(self.df[self.xvar.get()],
-                            col_name=self.xvar.get(),
-                            print_out=True, print_port=self.app.print)
-        else:
-            x = None
-
         mean = get_number(self.sample_mean)
         n = get_number(self.sample_n)
         u0 = get_number(self.u0)
         s0 = get_number(self.s0)
+        summarized = None not in (mean, n)
 
-        if mean is None or n is None:
-            if x is None:
-                return
-            mean = n = None
-        else:
-            x = []
-        if u0 is None or s0 is None:
+        if u0 is None:
+            self.error(msg="Hypothesized Mean is empty or not a number.")
             return
+        if s0 is None:
+            self.error(msg="Known Std Dev is empty or not a number.")
+            return
+        if not summarized and len(self.xvar.get()) == 0:
+            self.error(msg="Select a sample column, or fill in both "
+                       "N and Mean under Summarized Data.")
+            return
+
+        if summarized:
+            x = []
+        else:
+            x = number_list(self.df[self.xvar.get()],
+                            col_name=self.xvar.get(),
+                            print_out=True, print_port=self.app.print)
+            mean = n = None
         alpha = get_number(self.alpha)
         z_test_1sample(x, u0, s0, print_out=True,
                        sample_mean=mean, sample_n=n,
@@ -190,26 +195,27 @@ class Var1SampleDialog(Dialogs):
         return
 
     def apply(self):
-        if len(self.xvar.get()) > 0:
-            x = number_list(self.df[self.xvar.get()],
-                            col_name=self.xvar.get(),
-                            print_out=True, print_port=self.app.print)
-        else:
-            x = None
-
         std = get_number(self.sample_std)
         n = get_number(self.sample_n)
         s0 = get_number(self.s0)
         alpha = get_number(self.alpha)
+        summarized = None not in (std, n)
 
-        if std is None or n is None:
-            if x is None:
-                return
-            std = n = None
-        else:
-            x = None
         if s0 is None:
+            self.error(msg="Hypothesized Std Dev is empty or not a number.")
             return
+        if not summarized and len(self.xvar.get()) == 0:
+            self.error(msg="Select a sample column, or fill in both "
+                       "N and Std Dev under Summarized Data.")
+            return
+
+        if summarized:
+            x = None
+        else:
+            x = number_list(self.df[self.xvar.get()],
+                            col_name=self.xvar.get(),
+                            print_out=True, print_port=self.app.print)
+            std = n = None
         var_1sample(data=x, s0=s0, print_out=True,
                     sample_n=n, sample_std=std, alpha=alpha,
                     print_port=self.app.print)

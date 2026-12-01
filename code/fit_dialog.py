@@ -8,7 +8,7 @@ from prettytable import PrettyTable as PT
 from linear_plot import fit_plot, multi_fit
 from dialog import Dialogs, addListBox
 from Residual import linear_fit_resid_test
-from utilities import number_2lists, number_2Dlist
+from utilities import number_2lists, number_2Dlist, pearson_correlation
 from nonpara_cor import spearman, kendall, hoeffding
 
 
@@ -238,6 +238,12 @@ class CorrelationDialog(LinearFitDialog):
             red_ellipse = self.red_ellipse.get()
             ellipse = self.ellipse.get()
             print_out = True
+            # fit_plot prints the Pearson report only while drawing an
+            # ellipse, so print it here when neither ellipse box is ticked.
+            if not (ellipse or red_ellipse):
+                pearson_correlation(x, y, alpha=self.alpha.get(),
+                                    print_out=True,
+                                    print_port=self.app.print)
         if self.cor_s.get():
             spearman(x, y, print_out=True, print_port=self.app.print)
         if self.cor_k.get():
