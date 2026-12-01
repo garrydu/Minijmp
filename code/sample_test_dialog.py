@@ -355,6 +355,17 @@ class PairedTDialog(Dialogs):
         return
 
     def apply(self):
+        # An empty box means the default difference of 0; anything else must
+        # be a number.
+        if self.d0.get().strip() == "":
+            u0 = 0.0
+        else:
+            u0 = get_number(self.d0)
+            if u0 is None:
+                self.error(msg="Hypothesized mean of the differences must "
+                           "be a number.")
+                return
+
         if len(self.xvar.get()) > 0 and len(self.yvar.get()) > 0:
             x, y = number_2lists(self.df[self.xvar.get()], self.df[self.yvar.get()],
                                  col_name2=self.yvar.get(),
@@ -377,7 +388,6 @@ class PairedTDialog(Dialogs):
         #      y = None
 
         alpha = get_number(self.alpha)
-        u0 = get_number(self.d0)
 
         paired_t_test(l1=x, l2=y, print_out=True,
                       alpha=alpha, u0=u0,

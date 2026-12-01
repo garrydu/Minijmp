@@ -292,7 +292,9 @@ class multiBoxDialog(singleBoxDialog):
         w = tk.Checkbutton(master, text='Seperate',
                            variable=self.swarm_dodge)
         w.pack(side=LEFT, padx=2, pady=2)
-        self.swarm_size = tk.DoubleVar(value=5)
+        # StringVar, not DoubleVar: get_box_settings falls back to 5 when the
+        # text is not a positive number (DoubleVar.get() would raise).
+        self.swarm_size = tk.StringVar(value="5")
         w = tk.Label(master, text="Size")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.swarm_size, width=15)
