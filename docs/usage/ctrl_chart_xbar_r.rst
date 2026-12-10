@@ -1,27 +1,29 @@
 Control Chart X Bar/R
-==================
+=====================
 
-A control chart Xbar/R, also known as the X-bar and R chart, is a statistical process control tool used to monitor processes where data is collected in subgroups. The X-bar chart monitors the mean of the subgroups, while the R chart monitors the range within each subgroup.
+An Xbar/R control chart, also known as the X-bar and R chart, is a statistical process control tool used to monitor processes where data is collected in subgroups. The X-bar chart monitors the mean of the subgroups, while the R chart monitors the range within each subgroup.
 
-Different from the control chart I/MR, which is designed for situations where data is collected one observation at a time, the Xbar/R chart requires data to be collected in subgroups. The subgroup can be a set of samples collected in a short period of time, a production batch or lot. The subgroup size should be at least 2, and the subgroup size is recommended to be consistent across all subgroups.
+Unlike the I/MR control chart, which is designed for data collected one observation at a time, the Xbar/R chart requires data to be collected in subgroups. A subgroup can be a set of samples collected within a short period of time, a production batch, or a lot. The subgroup size should be at least 2, and it is recommended to keep the subgroup size consistent across all subgroups.
 
 To perform the study, choose Quality > Control Chart X Bar/R:
 
 .. image:: images/ctrl_chart_xbar_r.png
    :align: center
+   :scale: 67%
 
 - **Input Column**
 
   - **Values**: The column containing the process measurements to control. The values should be numerical, continuous, and in chronological order.
-  - **Grouping By**: Need to specify how to group the data into subgroups. The grouping can be done by a column containing subgroup identifiers, or by specifying a fixed subgroup size.
-    - **Size**: Specify the number of observations in each subgroup. 
+  - **Grouping By**: Specify how to group the data into subgroups, either by a fixed subgroup size or by a column containing subgroup identifiers.
+
+    - **Size**: Specify the number of observations in each subgroup.
     - **ID Col.**: Select a column containing subgroup identifiers. The values in the column should be categorical.
 
-- **X axis setting**: 
+- **X Axis Settings**:
 
   - **X Label**: The label for the x-axis. By default, the label is the name of the measurement data column.
   - **Axis Label Column**: By default, the x-axis ticks will be labeled with the numerical order of the data points. To specify custom labels (for example, production time), select the column containing the information. The label column should have the same number of data points as the measurement column.
-  - **Max Axes Labels**: When there are a large number of data points, use this setting to customize how many x-axis tick labels should be displayed. 
+  - **Max Axes Labels**: When there is a large number of data points, use this setting to limit how many x-axis tick labels are displayed.
 
 - **Y Axis Settings**: Customize y-axis labels. The first setting is for the top chart. The second setting is for the bottom chart.
 - **Y Ref Lines**: Additional reference lines to be displayed on the charts. The first setting is for the top chart. The second setting is for the bottom chart. Separate multiple values by commas.
@@ -35,11 +37,11 @@ To perform the study, choose Quality > Control Chart X Bar/R:
 - **All SD Lines**: By default, only limit lines of ±3 sigma will be displayed. Use this option to display 1 sigma and 2 sigma limits as well.
 
 
-Please refer to the help page of `Control Chart I/MR <https://minijmp.readthedocs.io/en/latest/usage/ctrl_chart_imr.html>`_ about chart interpretation. 
+For chart interpretation, please refer to the `Control Chart I/MR <https://minijmp.readthedocs.io/en/latest/usage/ctrl_chart_imr.html>`_ help page.
 
-Though the Xbar/R chart is using grouped data, the rules for interpreting the chart are the same as those for individual data. The control limits are calculated based on the subgroup means and ranges, and the same rules for detecting out-of-control conditions apply. Since the distribution of the subgroup means and ranges are still assumed to be normal, the same rules for detecting out-of-control conditions apply. It is wrong to consider a certain trigger condition is less possible with grouped data than with individual data, for example 7 consecutive points trending up or trending down. In fully random data, the probability of 7 consecutive points trending up or down is the same for both individual data and subgroup means.
+Although the Xbar/R chart uses grouped data, the rules for interpreting it are the same as those for individual data. The control limits are calculated from the subgroup means and ranges, and because the subgroup means and ranges are still assumed to be normally distributed, the same rules for detecting out-of-control conditions apply. It is a mistake to assume that a trigger condition, such as 7 consecutive points trending up or down, is less likely with grouped data than with individual data. In fully random data, the probability of 7 consecutive points trending up or down is the same for individual data and for subgroup means.
 
-The subgropuing size is recommended to be consistent across all subgroups. If the subgroup size is not consistent, the control limits will be calculated based on the size of each subgroup, and the control limits will be different for each subgroup. If a certain subgroup has only one valid data point, the range of that subgroup will be ignored. 
+It is recommended to keep the subgroup size consistent across all subgroups. If the subgroup size varies, the control limits are calculated from the size of each subgroup, so they differ from subgroup to subgroup. If a subgroup has only one valid data point, its range is ignored.
 
 .. image:: images/ctrl_chart_xbar_r2.png
    :align: center
