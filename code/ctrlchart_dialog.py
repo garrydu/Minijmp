@@ -387,11 +387,22 @@ class NPDialog(IMRDialog):
             f, values=self.cols, textvariable=self.xvar,
             width=14)
         w.pack(side=LEFT, padx=2)
-        self.N = tk.IntVar(value=200)
-        w = tk.Label(f, text="n Trials")
+        # Sample size: one number for every subgroup, or a column with
+        # each subgroup's own size (the column wins when chosen).
+        ff = tk.LabelFrame(f, text='n Trials')
+        ff.pack(side=RIGHT, fill=X, padx=2)
+        self.N = tk.StringVar(value="200")
+        self.Ncol = tk.StringVar(value="")
+        w = tk.Label(ff, text="Size")
         w.pack(side=LEFT, fill=X, padx=2)
-        w = ttk.Entry(f, textvariable=self.N, width=10)
+        w = ttk.Entry(ff, textvariable=self.N, width=6)
         w.pack(side=LEFT, padx=2, pady=2)
+        w = tk.Label(ff, text="Size Col.")
+        w.pack(side=LEFT, fill=X, padx=2)
+        w = ttk.Combobox(
+            ff, values=self.cols, textvariable=self.Ncol,
+            width=14)
+        w.pack(side=LEFT, padx=2)
 
         self.plot_type = "NP"
         return
@@ -418,26 +429,49 @@ class NPDialog(IMRDialog):
         return fig, pf.ax, None
 
     def get_data(self):
-        xlabels = None
-        if self.xlabelID.get() == "":
-            data = number_list(self.df[self.xvar.get()])
-            xlabels = list(range(1, len(data) + 1))
+        xcol = self.xvar.get()
+        if xcol not in list(self.df):
+            self.error("Choose the Y, n Defective column.")
+            return
+        ncol = self.Ncol.get()
+        if ncol != "":
+            if ncol not in list(self.df):
+                self.error("Can't find the Size Col. in the table.")
+                return
+            # each subgroup has its own sample size
+            nvals = self.df[ncol]
         else:
-            ids = self.df[self.xlabelID.get()]
-            x = self.df[self.xvar.get()]
-            [x, ids] = filter_voids([x, ids])
-            data, xlabels = [], []
-            for i, j in zip(x, ids):
-                if is_number(i):
-                    data.append(float(i))
-                    xlabels.append(j)
+            n = get_number(self.N)
+            if n is None or n <= 0:
+                self.error("n Trials Size must be a number above 0, "
+                           "or choose a Size Col.")
+                return
+            nvals = [n] * len(self.df)
+        cols = [self.df[xcol], nvals]
+        if self.xlabelID.get() != "":
+            cols.append(self.df[self.xlabelID.get()])
+        cols = filter_voids(cols)
+        data, n_list, xlabels = [], [], []
+        for row in zip(*cols):
+            if is_number(row[0]) and is_number(row[1]) \
+                    and float(row[1]) > 0:
+                data.append(float(row[0]) / float(row[1]))
+                n_list.append(float(row[1]))
+                if len(row) > 2:
+                    xlabels.append(row[2])
+        if not data:
+            self.error("No valid rows to plot.")
+            return
+        if len(cols) == 2:
+            xlabels = list(range(1, len(data) + 1))
         fig, ax, _ = self.get_axs()
-        n = float(self.N.get())
-        defect_rate = [i / n for i in data]
-        return defect_rate, xlabels, fig, ax, n
+        return data, xlabels, fig, ax, n_list
 
     def apply(self):
-        data, xlabels, fig, ax, n = self.get_data()
+        res = self.get_data()
+        if res is None:
+            return
+        data, xlabels, fig, ax, n = res
         NP = ("NP" == self.plot_type)
         if self.y1label.get() == "":
             if NP:
@@ -470,54 +504,12 @@ class NPDialog(IMRDialog):
 
 
 class PDialog(NPDialog):
+    # Same inputs as NP (Y column, n Trials Size / Size Col.); NPDialog
+    # get_data already returns proportions and each subgroup's n.
     def input_data(self, m):
-        f = tk.LabelFrame(m, text='Input Column')
-        f.pack(side=TOP, fill=BOTH, padx=2)
-        self.xvar = tk.StringVar(value="")
-        w = tk.Label(f, text="Y, n Defective")
-        w.pack(side=LEFT, fill=X, padx=2)
-        w = ttk.Combobox(
-            f, values=self.cols, textvariable=self.xvar,
-            width=14)
-        w.pack(side=LEFT, padx=2)
-        self.N = tk.StringVar(value="")
-        w = tk.Label(f, text="n Trials")
-        w.pack(side=LEFT, fill=X, padx=2)
-        w = ttk.Combobox(
-            f, values=self.cols, textvariable=self.N,
-            width=14)
-        w.pack(side=LEFT, padx=2)
-
+        super().input_data(m)
         self.plot_type = "P"
         return
-
-    def get_data(self):
-        xlabels = None
-        if self.xlabelID.get() == "":
-            #  data = number_list(self.df[self.xvar.get()])
-            x = self.df[self.xvar.get()]
-            n = self.df[self.N.get()]
-            [x, n] = filter_voids([x, n])
-            n_list, data = [], []
-            for i, k in zip(x, n):
-                if is_number(i) and is_number(k):
-                    data.append(float(i) / float(k))
-                    n_list.append(float(k))
-            xlabels = list(range(1, len(data) + 1))
-        else:
-            ids = self.df[self.xlabelID.get()]
-            x = self.df[self.xvar.get()]
-            n = self.df[self.N.get()]
-            [x, ids, n] = filter_voids([x, ids, n])
-            n_list, data, xlabels = [], [], []
-            for i, j, k in zip(x, ids, n):
-                if is_number(i) and is_number(k):
-                    data.append(float(i) / float(k))
-                    xlabels.append(j)
-                    n_list.append(float(k))
-
-        fig, ax, _ = self.get_axs()
-        return data, xlabels, fig, ax, n_list
 
 
 class CDialog(NPDialog):

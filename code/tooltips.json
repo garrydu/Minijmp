@@ -685,9 +685,14 @@
     "tooltip": "Column with the number of defective items in each subgroup."
    },
    {
-    "section": "Input Column",
-    "label": "n Trials",
-    "tooltip": "Number of items inspected in every subgroup (constant sample size, whole number; default 200)."
+    "section": "Input Column / n Trials",
+    "label": "Size",
+    "tooltip": "Number of items inspected in every subgroup (constant sample size; default 200). Not used when a Size Col. is chosen."
+   },
+   {
+    "section": "Input Column / n Trials",
+    "label": "Size Col.",
+    "tooltip": "Column with the number of items inspected in each subgroup, for unequal sample sizes; the center line and limits then step with n. Leave empty to use Size."
    },
    {
     "section": "X axis setting (optional)",
@@ -722,9 +727,14 @@
     "tooltip": "Column with the number of defective items in each subgroup."
    },
    {
-    "section": "Input Column",
-    "label": "n Trials",
-    "tooltip": "Column with the number of items inspected in each subgroup (sample size may vary by row)."
+    "section": "Input Column / n Trials",
+    "label": "Size",
+    "tooltip": "Number of items inspected in every subgroup (constant sample size; default 200). Not used when a Size Col. is chosen."
+   },
+   {
+    "section": "Input Column / n Trials",
+    "label": "Size Col.",
+    "tooltip": "Column with the number of items inspected in each subgroup, for unequal sample sizes; the limits then step with n. Leave empty to use Size."
    },
    {
     "section": "X axis setting (optional)",

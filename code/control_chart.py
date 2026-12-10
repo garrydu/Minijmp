@@ -380,11 +380,18 @@ def p_np_plot(p=None, n=1,
     ucl_list = [p_bar + 3 * (p_bar * (1 - p_bar) / i)**.5 for i in nlist]
     lcl_list = [max(0, p_bar - 3 * (p_bar * (1 - p_bar) / i)**.5)
                 for i in nlist]
+    p_mean = p_bar
+    equal_n = len(set(nlist)) <= 1
+    center_list = [p_bar] * len(nlist)
     if NP:
-        p_bar *= nlist[0]
-        ucl_list = np.array(ucl_list) * nlist[0]
-        lcl_list = np.array(lcl_list) * nlist[0]
-        p = np.array(p) * nlist[0]
+        # Each subgroup is scaled by its own n, so with unequal sample
+        # sizes the center line steps too (n_i * p-bar), as in Minitab.
+        nl = np.array(nlist, dtype=float)
+        center_list = p_bar * nl
+        ucl_list = np.array(ucl_list) * nl
+        lcl_list = np.array(lcl_list) * nl
+        p = np.array(p) * nl
+        p_bar = center_list[0] if equal_n else float(np.mean(center_list))
 
     xs = [-.5]
     for _ in range(len(p)):
@@ -407,7 +414,15 @@ def p_np_plot(p=None, n=1,
 
     if bar1 is not None:
         p_bar = bar1
-    ax.axhline(p_bar, color='blue')
+        ax.axhline(p_bar, color='blue')
+    elif NP and not equal_n:
+        center_ys = []
+        for c in center_list:
+            center_ys.append(c)
+            center_ys.append(c)
+        ax.plot(xs, center_ys, color='blue')
+    else:
+        ax.axhline(p_bar, color='blue')
 
     if ucl1 is not None:
         ax.axhline(ucl1, color='red', linestyle='dashed')
@@ -440,9 +455,18 @@ def p_np_plot(p=None, n=1,
         print = print_port
         print("\n---- Control Chart ----")
         print(ylabel)
-        print("mean = %.4f" % (p_bar))
-        if NP:
-            print("UCL = %.3f   LCL=%.3f" % (ucl_list[0], lcl_list[0]))
+        if NP and not equal_n:
+            print("p-bar = %.4f" % (p_mean))
+            print("mean of n*p-bar = %.4f" % (p_bar))
+            print("Center line and limits vary with the sample size.")
+        else:
+            print("mean = %.4f" % (p_bar))
+            if equal_n:  # one straight pair of limits
+                fmt = "UCL = %.3f   LCL=%.3f" if NP else \
+                    "UCL = %.4f   LCL=%.4f"
+                print(fmt % (ucl_list[0], lcl_list[0]))
+            else:
+                print("Limits vary with the sample size.")
 
     return
 
