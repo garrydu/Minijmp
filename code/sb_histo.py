@@ -1,6 +1,7 @@
 import seaborn as sb
 import numpy as np
 from matplotlib import pyplot as plt
+from utilities import set_axis_range
 
 
 def add_fig_legend_best_loc(ax, fig):
@@ -24,14 +25,9 @@ def histo_xy(xlabel=None, x_max=None, x_min=None, grid=False,
     if ax is None:
         fig, ax = plt.subplots()
     sb.histplot(ax=ax, zorder=2, **kwargs)
-    if y_max is not None:
-        ax.set_ylim(top=y_max)
-    if y_min is not None:
-        ax.set_ylim(bottom=y_min)
-    if x_max is not None:
-        ax.set_xlim(right=x_max)
-    if x_min is not None:
-        ax.set_xlim(left=x_min)
+    # Margin pads the Auto ends of both axes; typed Min / Max win.
+    set_axis_range(ax, ax_margin, x_min, x_max, axis='x')
+    set_axis_range(ax, ax_margin, y_min, y_max, axis='y')
     if ylabel is not None:
         ax.set_ylabel(ylabel)
     if xlabel is not None:
@@ -47,10 +43,9 @@ def histo_full(xlabel=None, x_max=None, x_min=None, grid=False,
     if ax is None:
         fig, ax = plt.subplots()
     sb.histplot(ax=ax, zorder=2, **kwargs)
-    if x_max is not None:
-        ax.set_xlim(right=x_max)
-    if x_min is not None:
-        ax.set_xlim(left=x_min)
+    # Margin pads the Auto ends of the X axis (the count axis keeps
+    # starting at 0); typed Min / Max win.
+    set_axis_range(ax, ax_margin, x_min, x_max, axis='x')
     if xlabel is not None:
         ax.set_xlabel(xlabel)
     if grid:

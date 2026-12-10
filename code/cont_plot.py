@@ -111,6 +111,11 @@ def cont_dist(dist=None, pvalue=None, x=None, print_out=True, plot_out=False,
 
     dist_s = dist.lower()[:3]
 
+    # LogNormal follows JMP: Scale mu = mean of ln(X), Shape sigma = SD of
+    # ln(X). An empty Scale mu means 0 (the only value before it was added).
+    if dist.lower()[:4] == "logn" and kwargs.get("Scale mu") is None:
+        kwargs["Scale mu"] = 0.0
+
     if print_out:
         print = print_port
         print("\n---- " + dist + " ----")
@@ -129,7 +134,9 @@ def cont_dist(dist=None, pvalue=None, x=None, print_out=True, plot_out=False,
         return process(stats.f(kwargs["Numerator degrees of freedom"], kwargs["Denominator degrees of freedom"]),
                        pvalue, x, print_out, print_port, ax, color)
     if dist.lower()[:4] == "logn":
-        return process(stats.lognorm(kwargs["Scale"]),
+        # scipy: shape s = sigma of ln(X), scale = exp(mu of ln(X))
+        return process(stats.lognorm(kwargs["Shape sigma"],
+                                     scale=np.exp(kwargs["Scale mu"])),
                        pvalue, x, print_out, print_port, ax, color)
     if dist_s == "t":
         return process(stats.t(kwargs["Degrees of freedom"]),

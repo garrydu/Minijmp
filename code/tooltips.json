@@ -136,7 +136,7 @@
    {
     "section": "Plot Setting",
     "label": "Margin",
-    "tooltip": "Axis padding fraction. Not used by this plot; set X/Y Min and Max to change the range."
+    "tooltip": "Space added around the data on Auto X and Y axes, as a fraction of the data range (0.1 = 10%). A typed Min or Max wins."
    },
    {
     "section": "Color Palettes",
@@ -171,11 +171,6 @@
     "section": "",
     "label": "In place:",
     "tooltip": "Write the result over the first selected column instead of adding a new column."
-   },
-   {
-    "section": "",
-    "label": "New column suffix:",
-    "tooltip": "Not used at present; the new column is named by \"New column name\"."
    }
   ],
   "Box Plot": [
@@ -505,26 +500,6 @@
     "section": "Y ref lines (optional)",
     "label": "Y positions (sep by ,)",
     "tooltip": "Values for gray reference lines on the chart, separated by commas. Leave empty for none."
-   },
-   {
-    "section": "Known Historical Parameters (optional)",
-    "label": "Process Mean",
-    "tooltip": "Not used by this attribute chart; the center line always comes from the data."
-   },
-   {
-    "section": "Known Historical Parameters (optional)",
-    "label": "Process SD",
-    "tooltip": "Not used by this attribute chart; limits come from the binomial/Poisson model of the data."
-   },
-   {
-    "section": "Misc.",
-    "label": "Pooled SD",
-    "tooltip": "Not used by this chart; disabled."
-   },
-   {
-    "section": "Misc.",
-    "label": "All SD lines",
-    "tooltip": "Not used by this attribute chart; zone lines are drawn only on I, MR and X-bar charts."
    }
   ],
   "Control Chart I": [
@@ -738,26 +713,6 @@
     "section": "Y ref lines (optional)",
     "label": "Y positions (sep by ,)",
     "tooltip": "Values for gray reference lines on the chart, separated by commas. Leave empty for none."
-   },
-   {
-    "section": "Known Historical Parameters (optional)",
-    "label": "Process Mean",
-    "tooltip": "Not used by this attribute chart; the center line always comes from the data."
-   },
-   {
-    "section": "Known Historical Parameters (optional)",
-    "label": "Process SD",
-    "tooltip": "Not used by this attribute chart; limits come from the binomial/Poisson model of the data."
-   },
-   {
-    "section": "Misc.",
-    "label": "Pooled SD",
-    "tooltip": "Not used by this chart; disabled."
-   },
-   {
-    "section": "Misc.",
-    "label": "All SD lines",
-    "tooltip": "Not used by this attribute chart; zone lines are drawn only on I, MR and X-bar charts."
    }
   ],
   "Control Chart P": [
@@ -795,26 +750,6 @@
     "section": "Y ref lines (optional)",
     "label": "Y positions (sep by ,)",
     "tooltip": "Values for gray reference lines on the chart, separated by commas. Leave empty for none."
-   },
-   {
-    "section": "Known Historical Parameters (optional)",
-    "label": "Process Mean",
-    "tooltip": "Not used by this attribute chart; the center line always comes from the data."
-   },
-   {
-    "section": "Known Historical Parameters (optional)",
-    "label": "Process SD",
-    "tooltip": "Not used by this attribute chart; limits come from the binomial/Poisson model of the data."
-   },
-   {
-    "section": "Misc.",
-    "label": "Pooled SD",
-    "tooltip": "Not used by this chart; disabled."
-   },
-   {
-    "section": "Misc.",
-    "label": "All SD lines",
-    "tooltip": "Not used by this attribute chart; zone lines are drawn only on I, MR and X-bar charts."
    }
   ],
   "Control Chart U": [
@@ -852,26 +787,6 @@
     "section": "Y ref lines (optional)",
     "label": "Y positions (sep by ,)",
     "tooltip": "Values for gray reference lines on the chart, separated by commas. Leave empty for none."
-   },
-   {
-    "section": "Known Historical Parameters (optional)",
-    "label": "Process Mean",
-    "tooltip": "Not used by this attribute chart; the center line always comes from the data."
-   },
-   {
-    "section": "Known Historical Parameters (optional)",
-    "label": "Process SD",
-    "tooltip": "Not used by this attribute chart; limits come from the binomial/Poisson model of the data."
-   },
-   {
-    "section": "Misc.",
-    "label": "Pooled SD",
-    "tooltip": "Not used by this chart; disabled."
-   },
-   {
-    "section": "Misc.",
-    "label": "All SD lines",
-    "tooltip": "Not used by this attribute chart; zone lines are drawn only on I, MR and X-bar charts."
    }
   ],
   "Control Chart X Bar/R": [
@@ -1343,8 +1258,13 @@
    },
    {
     "section": "Distribution",
-    "label": "Scale",
-    "tooltip": "LogNormal shape s: standard deviation of log(X), with log-mean 0 (passed to scipy as the shape, not a scale)."
+    "label": "Scale mu",
+    "tooltip": "LogNormal Scale mu: mean of ln(X), as in JMP. Leave empty for 0. The median of X is exp(mu)."
+   },
+   {
+    "section": "Distribution",
+    "label": "Shape sigma",
+    "tooltip": "LogNormal Shape sigma: standard deviation of ln(X), as in JMP (greater than 0)."
    },
    {
     "section": "Distribution",
@@ -1405,8 +1325,13 @@
    },
    {
     "section": "Distribution 1",
-    "label": "Scale",
-    "tooltip": "LogNormal shape s: standard deviation of log(X), with log-mean 0 (passed to scipy as the shape, not a scale)."
+    "label": "Scale mu",
+    "tooltip": "LogNormal Scale mu: mean of ln(X), as in JMP. Leave empty for 0. The median of X is exp(mu)."
+   },
+   {
+    "section": "Distribution 1",
+    "label": "Shape sigma",
+    "tooltip": "LogNormal Shape sigma: standard deviation of ln(X), as in JMP (greater than 0)."
    },
    {
     "section": "Distribution 1",
@@ -1435,8 +1360,13 @@
    },
    {
     "section": "Distribution 2",
-    "label": "Scale",
-    "tooltip": "LogNormal shape s: standard deviation of log(X), with log-mean 0 (passed to scipy as the shape, not a scale)."
+    "label": "Scale mu",
+    "tooltip": "LogNormal Scale mu: mean of ln(X), as in JMP. Leave empty for 0. The median of X is exp(mu)."
+   },
+   {
+    "section": "Distribution 2",
+    "label": "Shape sigma",
+    "tooltip": "LogNormal Shape sigma: standard deviation of ln(X), as in JMP (greater than 0)."
    },
    {
     "section": "Distribution 2",
@@ -1478,12 +1408,12 @@
    {
     "section": "X Axis",
     "label": "Min",
-    "tooltip": "X axis minimum. Currently not applied to dot plots; the axis always fits the data."
+    "tooltip": "Left end of the X axis. Leave Auto (or any non-number) for the data range plus the margin."
    },
    {
     "section": "X Axis",
     "label": "Max",
-    "tooltip": "X axis maximum. Currently not applied to dot plots; the axis always fits the data."
+    "tooltip": "Right end of the X axis. Leave Auto (or any non-number) for the data range plus the margin."
    },
    {
     "section": "Y Axis",
@@ -1503,7 +1433,7 @@
    {
     "section": "Plot Setting",
     "label": "Margin",
-    "tooltip": "Axis padding fraction. Not used by this plot; set X/Y Min and Max to change the range."
+    "tooltip": "Space added around the data on Auto X and Y axes, as a fraction of the data range (0.1 = 10%). A typed Min or Max wins."
    },
    {
     "section": "Horizontal ref lines (optional)",
@@ -1770,7 +1700,7 @@
    {
     "section": "Plot Setting",
     "label": "Margin",
-    "tooltip": "Axis padding fraction. Not used by this plot; set X/Y Min and Max to change the range."
+    "tooltip": "Space added on each side of the Auto X axis, as a fraction of the data range (0.1 = 10%). A typed X Min or Max wins."
    },
    {
     "section": "Color Palettes",
@@ -1807,12 +1737,12 @@
    {
     "section": "X Axis",
     "label": "Min",
-    "tooltip": "X axis minimum. Currently not applied to line plots; the axis always fits the data."
+    "tooltip": "Left end of the X axis. Leave Auto (or any non-number) for the data range plus the margin."
    },
    {
     "section": "X Axis",
     "label": "Max",
-    "tooltip": "X axis maximum. Currently not applied to line plots; the axis always fits the data."
+    "tooltip": "Right end of the X axis. Leave Auto (or any non-number) for the data range plus the margin."
    },
    {
     "section": "Y Axis",
@@ -1832,7 +1762,7 @@
    {
     "section": "Plot Setting",
     "label": "Margin",
-    "tooltip": "Axis padding fraction. Not used by this plot; set X/Y Min and Max to change the range."
+    "tooltip": "Space added around the data on Auto X and Y axes, as a fraction of the data range (0.1 = 10%). A typed Min or Max wins."
    },
    {
     "section": "Horizontal ref lines (optional)",
@@ -1903,7 +1833,7 @@
    },
    {
     "section": "Orthogonal Regression",
-    "label": "Error varaince ratio (y/x)",
+    "label": "Error variance ratio (y/x)",
     "tooltip": "Ratio of Y to X measurement error variance for orthogonal (Deming) regression. 1 = equal errors (default)."
    },
    {
@@ -1992,7 +1922,7 @@
    },
    {
     "section": "Plot Setting",
-    "label": "Margin (0.1=10%% of data range)",
+    "label": "Margin (0.1=10% of data range)",
     "tooltip": "Padding around each scatter panel as a fraction of the data range. 0.1 = 10%."
    },
    {
@@ -2023,7 +1953,7 @@
    {
     "section": "Plot Setting / Pearson's Correlation Only",
     "label": "Alpha",
-    "tooltip": "Sets the ellipse coverage: (1-alpha) probability. 0.05 = 95%. Used only with Pearson and an ellipse option."
+    "tooltip": "Sets the ellipse coverage: (1-alpha) probability. 0.05 = 95%. The printed r and p-value tables do not depend on alpha."
    }
   ],
   "Mutli-sample Std Dev Test": [
@@ -2414,7 +2344,7 @@
    },
    {
     "section": "Orthogonal Regression",
-    "label": "Error varaince ratio (y/x)",
+    "label": "Error variance ratio (y/x)",
     "tooltip": "Ratio of Y to X measurement error variance for orthogonal (Deming) regression. 1 = equal errors (default)."
    },
    {

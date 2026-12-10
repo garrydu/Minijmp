@@ -337,9 +337,9 @@ class CpkDialog(Dialogs):
 
         cpk_plot(
             data,
-            lsl,
-            tgt,
-            usl,
+            lsl=lsl,
+            target=tgt,
+            usl=usl,
             print_out=True,
             print_port=self.app.print,
             xlabel=self.xlabel.get() if self.xlabel.get() != "" else self.xvar.get(),
@@ -493,6 +493,10 @@ class CpkSubDialog(Dialogs):
         lsl, tgt, usl = self.lsl.get(), self.target.get(), self.usl.get()
         if lsl < tgt < usl:
             pass
+        elif tgt == 0 and lsl < usl:
+            # Same fallback as Process Capability (CpkDialog).
+            self.error("Missing target spec. Use the average of LSL and USL instead.")
+            tgt = (lsl + usl) / 2
         else:
             self.error("Spec limits input error.")
             return
@@ -503,9 +507,9 @@ class CpkSubDialog(Dialogs):
         try:
             cpk_plot(
                 data,
-                lsl,
-                tgt,
-                usl,
+                lsl=lsl,
+                target=tgt,
+                usl=usl,
                 print_out=True,
                 print_port=self.app.print,
                 xlabel=self.xlabel.get() if self.xlabel.get() != "" else self.xvar.get(),

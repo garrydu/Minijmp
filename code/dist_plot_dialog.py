@@ -74,7 +74,7 @@ class displayProbDialog(SBDialog):
         self.dist_entries = [["Mean", "Standard deviation"],
                              ["Degrees of freedom"],
                              ["Numerator degrees of freedom", "Denominator degrees of freedom"],
-                             ["Scale"],
+                             ["Scale mu", "Shape sigma"],
                              ["Degrees of freedom"],
                              ["Number of trials", "Event probability"], ["Mean"]]
         f = tk.LabelFrame(m, text='Distribution')
@@ -137,7 +137,7 @@ class displayProb2xDialog(SBDialog):
         self.dist_entries = [["Mean", "Standard deviation"],
                              ["Degrees of freedom"],
                              ["Numerator degrees of freedom", "Denominator degrees of freedom"],
-                             ["Scale"],
+                             ["Scale mu", "Shape sigma"],
                              ["Degrees of freedom"],
                              ["Number of trials", "Event probability"], ["Mean"]]
         f = tk.LabelFrame(m, text='Distribution 1')

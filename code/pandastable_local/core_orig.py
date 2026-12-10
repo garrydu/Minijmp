@@ -1681,18 +1681,15 @@ class Table(Canvas):
             initialvalues=(
                 funcs,
                 '',
-                False,
-                '_x'),
+                False),
             labels=(
                 'Function:',
                 'New column name:',
-                'In place:',
-                'New column suffix:'),
+                'In place:'),
             types=(
                 'combobox',
                 'string',
-                'checkbutton',
-                'string'),
+                'checkbutton'),
             parent=self.parentframe)
         if d.result is None:
             return
@@ -1700,24 +1697,26 @@ class Table(Canvas):
         funcname = d.results[0]
         newcol = d.results[1]
         inplace = d.results[2]
-        suffix = d.results[3]
 
         func = getattr(np, funcname)
+        pairwise = funcname in ['subtract', 'divide', 'mod', 'remainder',
+                                'convolve']
         if newcol == '':
-            if len(cols) > 3:
-                s = ' %s cols' % len(cols)
+            if pairwise:
+                newcol = cols[0] + ' ' + funcname + ' ' + cols[1]
+            elif len(cols) > 3:
+                newcol = funcname + ' %s cols' % len(cols)
             else:
-                s = '(%s)' % (','.join(cols))[:20]
-            newcol = funcname + s
+                newcol = funcname + '(%s)' % (','.join(cols))[:20]
 
-        if funcname in ['subtract', 'divide', 'mod', 'remainder', 'convolve']:
-            newcol = cols[0] + ' ' + funcname + ' ' + cols[1]
+        if pairwise:
             df[newcol] = df[cols[0]].combine(df[cols[1]], func=func)
         else:
             if inplace:
                 newcol = cols[0]
             df[newcol] = df[cols].apply(func, 1)
-        if not inplace:
+        # Pairwise functions always write a new column, even with In place.
+        if not inplace or pairwise:
             self.placeColumn(newcol, cols[-1])
         else:
             self.redraw()
@@ -2015,9 +2014,22 @@ class Table(Canvas):
         else:
             errors = 'ignore'
 
+        # A typed column name always wins. Otherwise a single column is
+        # overwritten only when "In place" is ticked; if not, the result
+        # goes to a new column with a name that does not clash.
+        overwrite = len(cols) == 1 and newname == '' and inplace
+        if len(cols) == 1 and newname == '' and not inplace:
+            if temp.dtype == 'datetime64[ns]':
+                base = prop
+            else:
+                base = colname + '_datetime'
+            colname = base
+            i = 1
+            while colname in df.columns:
+                colname = '%s_%d' % (base, i)
+                i += 1
+
         if len(cols) == 1 and temp.dtype == 'datetime64[ns]':
-            if newname == '':
-                colname = prop
             df[colname] = getattr(temp.dt, prop)
         else:
             try:
@@ -2027,7 +2039,7 @@ class Table(Canvas):
                 messagebox.showwarning("Convert error", e,
                                        parent=self.parentframe)
                 return
-        if inplace == False or len(cols) > 1:
+        if not overwrite and colname != cols[-1]:
             self.placeColumn(colname, cols[-1])
 
         self.redraw()
@@ -3153,7 +3165,10 @@ class Table(Canvas):
                     r'[\$\£\€,)]', '', regex=True).replace(
                     '[(]', '-', regex=True)
             if removetext == 1:
-                x = x.replace(r'[^\d.]+', '', regex=True)
+                # Keep a minus sign only when it directly precedes a number,
+                # so "-5 kg" -> "-5" but "N-A 5" -> "5".
+                x = x.replace(r'-(?![\d.])', '', regex=True)
+                x = x.replace(r'[^\d.\-]+', '', regex=True)
             self.model.df[c] = pd.to_numeric(
                 x, errors='coerce').astype(convtype)
 

@@ -304,6 +304,7 @@ def fit_lognorm(data,
     abl = ABL(rv, data, 2)
     a2, p = goodness_of_fit(rv, data, "Lognormal")
     if print_out:
+        # JMP names: Scale mu = mean of ln(X), Shape sigma = SD of ln(X)
         print_table("Lognormal", ("Scale mu", "Shape sigma"),
                     (ln(s), a), abl, a2, p, print_port=print_port)
     return {"fits": (s, a), "ABL": abl, "rv": rv}

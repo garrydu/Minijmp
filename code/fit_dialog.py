@@ -8,7 +8,7 @@ from prettytable import PrettyTable as PT
 from linear_plot import fit_plot, multi_fit
 from dialog import Dialogs, addListBox
 from Residual import linear_fit_resid_test
-from utilities import number_2lists, number_2Dlist
+from utilities import number_2lists, number_2Dlist, pearson_correlation
 from nonpara_cor import spearman, kendall, hoeffding
 
 
@@ -82,7 +82,7 @@ class LinearFitDialog(Dialogs):
         w.pack(side=LEFT, padx=2, pady=2)
         slave = tk.Frame(master)
         slave.pack(side=TOP, fill=BOTH)
-        w = tk.Label(slave, text="Error varaince ratio (y/x)")
+        w = tk.Label(slave, text="Error variance ratio (y/x)")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(slave, textvariable=self.ortho_ratio, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
@@ -238,6 +238,12 @@ class CorrelationDialog(LinearFitDialog):
             red_ellipse = self.red_ellipse.get()
             ellipse = self.ellipse.get()
             print_out = True
+            # fit_plot prints the Pearson report only while drawing an
+            # ellipse, so print it here when neither ellipse box is ticked.
+            if not (ellipse or red_ellipse):
+                pearson_correlation(x, y, alpha=self.alpha.get(),
+                                    print_out=True,
+                                    print_port=self.app.print)
         if self.cor_s.get():
             spearman(x, y, print_out=True, print_port=self.app.print)
         if self.cor_k.get():
@@ -354,7 +360,7 @@ class MCorDialog(Dialogs):
         master.pack(side=TOP, fill=BOTH, padx=2)
         slave = tk.Frame(master)
         slave.pack(side=TOP, fill=BOTH, padx=2)
-        w = tk.Label(slave, text="Margin (0.1=10%% of data range)")
+        w = tk.Label(slave, text="Margin (0.1=10% of data range)")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(slave, textvariable=self.ax_margin, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
