@@ -95,6 +95,9 @@ class Dialogs(BaseDialog):
         if len(txt) == 0:
             return
         txt = txt + " [Click HELP for more info.]"
+        # 400 px is the narrowest the text wraps at; when the controls make
+        # the window wider, the label is stretched (fill) and the text is
+        # rewrapped to the label's actual width, so it uses the full window.
         w = ttk.Label(
             f,
             anchor="w",
@@ -102,6 +105,12 @@ class Dialogs(BaseDialog):
             wraplength=400,
             text=txt)
         w.pack(side=TOP, fill=BOTH, padx=3, pady=3)
+
+        def rewrap(event):
+            width = max(400, event.width - 4)  # keep off the label's edge
+            if int(str(w.cget('wraplength')) or 0) != width:
+                w.configure(wraplength=width)
+        w.bind('<Configure>', rewrap)
         return
 
     def help(self):

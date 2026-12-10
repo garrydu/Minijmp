@@ -120,5 +120,13 @@
 "Control Chart MR": {
         "link":"https://minijmp.readthedocs.io/en/latest/usage/ctrl_chart_mr.html",
         "window":"An MR control chart is a process control tool designed for situations where data is collected one observation at a time, without traditional subgrouping. It uses a moving window to group neighboring data points into pseudo subgroups. To use the chart, select the 'value' as the process measurement to be controlled, and specify the moving range to determine how many neighboring points are included in each pseudo subgroup."
+},
+"Control Chart X Bar/R": {
+        "link":"https://minijmp.readthedocs.io/en/latest/usage/ctrl_chart_xbar_r.html",
+        "window":"An Xbar/R control chart is a process control tool designed for situations where data is collected in subgroups. The Xbar chart monitors the mean of the subgroups, while the R chart monitors the range within each subgroup. To use the chart, select the 'value' as the process measurement to be controlled, and specify the subgroup size to determine how many observations are included in each subgroup."
+},
+"Control Chart X Bar/S": {
+        "link":"https://minijmp.readthedocs.io/en/latest/usage/ctrl_chart_xbar_s.html",
+        "window":"An Xbar/S control chart is a process control tool designed for situations where data is collected in subgroups. The Xbar chart monitors the mean of the subgroups, while the S chart monitors the standard deviation within each subgroup. To use the chart, select the 'value' as the process measurement to be controlled, and specify the subgroup size to determine how many observations are included in each subgroup."
 }
 }
