@@ -33,6 +33,7 @@ To perform the study, choose Quality > Control Chart I/MR
 
 - **All SD Lines**: By default, only limit lines of ±3 sigma will be displayed. Use this option to display 1 sigma and 2 sigma limits as well.
 
+The I/MR control chart aligns with JMP 19 and Minitab 22.
 
 For valid control chart results, ensure your data meets these criteria: use continuous data (not counts of defectives/defects, which require attribute control charts like P Chart or U Chart), maintain chronological order with oldest data at the top, collect observations at equally spaced time intervals appropriate for detecting process changes, use individual observations rather than subgroups (use Xbar-R or Xbar-S charts for subgrouped data), ensure the data is moderately normal, and verify that observations are not correlated with each other.
 

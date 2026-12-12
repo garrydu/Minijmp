@@ -818,7 +818,7 @@
    {
     "section": "Input Column / Grouping By",
     "label": "ID Col.",
-    "tooltip": "Column with the subgroup ID of each row, used when Size is empty. Subgroups are sorted by ID; blank IDs are skipped."
+    "tooltip": "Column with the subgroup ID of each row, used when Size is empty. Subgroups are plotted in the order their IDs first appear; rows with the same ID form one subgroup even if not next to each other; blank IDs are skipped."
    },
    {
     "section": "X axis setting (optional)",
@@ -890,7 +890,7 @@
    {
     "section": "Input Column / Grouping By",
     "label": "ID Col.",
-    "tooltip": "Column with the subgroup ID of each row, used when Size is empty. Subgroups are sorted by ID; blank IDs are skipped."
+    "tooltip": "Column with the subgroup ID of each row, used when Size is empty. Subgroups are plotted in the order their IDs first appear; rows with the same ID form one subgroup even if not next to each other; blank IDs are skipped."
    },
    {
     "section": "X axis setting (optional)",

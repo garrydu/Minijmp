@@ -333,10 +333,10 @@ class XBRDialog(IMRDialog):
             # even when some of its values are invalid.
             rows = [(g, v) for g, v in zip(self.df[gid], self.df[xid])
                     if not is_void(g)]
-            try:
-                keys = sorted(set(g for g, _ in rows))
-            except TypeError:  # mixed number / text IDs
-                keys = sorted(set(g for g, _ in rows), key=str)
+            # Subgroups are plotted in the order their IDs first appear in
+            # the table, as in JMP and Minitab. Sorting the IDs put text
+            # like "May 11" before "May 2".
+            keys = list(dict.fromkeys(g for g, _ in rows))
             data = [valid(v for g, v in rows if g == key) for key in keys]
         else:
             gsize = int(gsize)

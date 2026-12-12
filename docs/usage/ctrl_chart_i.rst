@@ -30,4 +30,6 @@ To perform the study, choose Quality > Control Chart I
 
 - **All SD Lines**: By default, only limit lines of ±3 sigma will be displayed. Use this option to display 1 sigma and 2 sigma limits as well.
 
+The I control chart aligns with JMP 19 and Minitab 22.
+
 Please refer to the help page of `Control Chart I/MR <https://minijmp.readthedocs.io/en/latest/usage/ctrl_chart_imr.html>`_ about chart interpretation. 

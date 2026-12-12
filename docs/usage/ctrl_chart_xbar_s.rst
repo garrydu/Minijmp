@@ -36,6 +36,7 @@ To perform the study, choose Quality > Control Chart X Bar/S:
 - **Pooled SD**: By default, the study will calculate the standard deviation for each subgroup and use the average of the subgroup standard deviations to calculate control limits. Use this option to calculate a single standard deviation from all data points and use it to calculate control limits.
 - **All SD Lines**: By default, only limit lines of ±3 sigma will be displayed. Use this option to display 1 sigma and 2 sigma limits as well.
 
+The Xbar/S control chart aligns with JMP 19 and Minitab 22.
 
 For chart interpretation, please refer to the `Control Chart X Bar/R <https://minijmp.readthedocs.io/en/latest/usage/ctrl_chart_xbar_r.html>`_ help page.
 
