@@ -616,6 +616,10 @@ class MultipleValDialog(Dialog):
 
 class ToolTip(object):
     """Tooltip class for tkinter widgets"""
+    # The tip shows only after the mouse rests on the widget this long,
+    # so moving across a dialog doesn't pop tips up everywhere.
+    DELAY_MS = 1000
+
     def __init__(self, widget):
         self.widget = widget
         self.tipwindow = None
@@ -623,18 +627,54 @@ class ToolTip(object):
         self.x = self.y = 0
 
     def showtip(self, text, event=None):
-        "Display text in tooltip window"
+        "Display text in tooltip window after DELAY_MS"
 
         self.text = text
         if self.tipwindow or not self.text:
             return
+        self._cancel()
+        # keep only what is needed; the event isn't valid later
+        self.x = event.x if event is not None else 0
+        self.id = self.widget.after(self.DELAY_MS, self._show)
+
+    def _cancel(self):
+        if self.id is not None:
+            try:
+                self.widget.after_cancel(self.id)
+            except TclError:
+                pass
+            self.id = None
+
+    def _dark_mode(self):
+        """True when macOS shows the app in dark mode: the system window
+        background is then dark."""
+        try:
+            r, g, b = self.widget.winfo_rgb('systemWindowBackgroundColor')
+        except TclError:
+            return False
+        return (0.299 * r + 0.587 * g + 0.114 * b) / 65535 < 0.5
+
+    def _show(self):
+        self.id = None
+        if self.tipwindow or not self.text:
+            return
+        try:
+            if not self.widget.winfo_exists():
+                return
+        except TclError:
+            return
 
         if util.checkOS() == 'darwin':
-            # macOS system colors follow light/dark mode by themselves.
+            # Colors set apart from the window: pale yellow in light mode,
+            # a gray lighter than the window in dark mode (raised things
+            # are lighter in dark mode). The mode is checked on every
+            # show, so a switch takes effect on the next tip.
             # No border: macOS rounds the window corners and draws its own
             # edge, and a square border cut by the rounding looks pointed.
-            bg, fg, border = ('systemWindowBackgroundColor',
-                              'systemTextColor', 0)
+            if self._dark_mode():
+                bg, fg, border = '#4a4a4a', '#f0f0f0', 0
+            else:
+                bg, fg, border = '#fff8dc', '#1a1a1a', 0
         else:
             bg, fg, border = '#ffffe0', 'black', 1
         self.tipwindow = tw = Toplevel(self.widget)
@@ -659,7 +699,7 @@ class ToolTip(object):
         tw.update_idletasks()
         w, h = tw.winfo_reqwidth(), tw.winfo_reqheight()
         wx, wy = self.widget.winfo_rootx(), self.widget.winfo_rooty()
-        x = wx + min(event.x if event else 0, self.widget.winfo_width() // 2)
+        x = wx + min(self.x, self.widget.winfo_width() // 2)
         y = wy + self.widget.winfo_height() + 4
         if y + h > tw.winfo_screenheight():
             y = wy - h - 4
@@ -667,8 +707,9 @@ class ToolTip(object):
         tw.wm_geometry("+%d+%d" % (x, y))
 
     def hidetip(self, event=None):
-        """Hide tooltip"""
+        """Hide tooltip, or stop one that is waiting to show"""
 
+        self._cancel()
         tw = self.tipwindow
         self.tipwindow = None
         if tw:
