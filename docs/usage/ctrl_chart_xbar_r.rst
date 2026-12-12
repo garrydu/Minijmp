@@ -9,6 +9,7 @@ To perform the study, choose Quality > Control Chart X Bar/R:
 
 .. image:: images/ctrl_chart_xbar_r.png
    :align: center
+   :scale: 50 %
 
 - **Input Column**
 
@@ -45,3 +46,4 @@ It is recommended to keep the subgroup size consistent across all subgroups. If 
 
 .. image:: images/ctrl_chart_xbar_r2.png
    :align: center
+   :scale: 50 %
