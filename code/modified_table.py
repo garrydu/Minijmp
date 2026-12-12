@@ -480,6 +480,81 @@ class MTable(Table):
         other systems."""
         super().doBindings()
         self.bind('<Shift-Button-1>', self.handle_left_shift_click)
+        self.bind_scrolling(self)
+        return
+
+    def show(self, callback=None):
+        super().show(callback)
+        # scrolling over the row / column headers moves the table too
+        for w in (self.rowheader, self.colheader, self.rowindexheader):
+            self.bind_scrolling(w)
+        return
+
+    def bind_scrolling(self, widget):
+        """Mouse wheel and trackpad scrolling. Tk 9 on macOS sends
+        two-finger trackpad swipes as <TouchpadScroll>, not <MouseWheel>,
+        and pandastable only bound the wheel (and only deltas of exactly
+        +-120), so the trackpad did not scroll the table."""
+        widget.bind('<MouseWheel>', self.mouse_wheel)
+        widget.bind('<Shift-MouseWheel>', self.mouse_wheel_x)
+        widget.bind('<Button-4>', self.mouse_wheel)  # X11, Tk 8.6
+        widget.bind('<Button-5>', self.mouse_wheel)
+        widget.bind('<Shift-Button-4>', self.mouse_wheel_x)
+        widget.bind('<Shift-Button-5>', self.mouse_wheel_x)
+        try:
+            widget.bind('<TouchpadScroll>', self.touchpad_scroll)
+        except tkinter.TclError:  # Tk 8.6 has no such event
+            pass
+        return
+
+    def _wheel_steps(self, event):
+        """Wheel notches, positive = towards the end of the table."""
+        if event.num == 4:
+            return -1
+        if event.num == 5:
+            return 1
+        d = event.delta
+        # Windows and Tk 9 give multiples of 120 a notch; Tk 8.6 on macOS
+        # gives small numbers
+        return -d / 120 if abs(d) >= 120 else -d
+
+    def mouse_wheel(self, event):
+        self.scroll_pixels(0, self._wheel_steps(event) * 3 * self.rowheight)
+        return 'break'
+
+    def mouse_wheel_x(self, event):
+        self.scroll_pixels(self._wheel_steps(event) * 40, 0)
+        return 'break'
+
+    def touchpad_scroll(self, event):
+        dx, dy = self.tk.call('tk::PreciseScrollDeltas', event.delta)
+        # fingers moving down / right pull the content down / right
+        self.scroll_pixels(-dx, -dy)
+        return 'break'
+
+    def scroll_pixels(self, dx, dy):
+        """Move the view of the table and its headers by dx, dy pixels
+        (positive = right / down), stopping at the edges."""
+        try:
+            x0, y0, x1, y1 = [float(v) for v in
+                              str(self.cget('scrollregion')).split()]
+        except ValueError:
+            return
+
+        def moved(view, delta, size):
+            first, last = view
+            if size <= 0 or delta == 0:
+                return None
+            new = min(max(0.0, first + delta / size),
+                      max(0.0, 1.0 - (last - first)))
+            return None if new == first else new
+
+        new = moved(self.yview(), dy, y1 - y0)
+        if new is not None:
+            self.set_yviews('moveto', new)
+        new = moved(self.xview(), dx, x1 - x0)
+        if new is not None:
+            self.set_xviews('moveto', new)
         return
 
     def handle_left_release(self, event):
