@@ -9,7 +9,7 @@ To perform the study, choose Quality > Control Chart X Bar/S:
 
 .. image:: images/ctrl_chart_xbar_s.png
    :align: center
-   :scale: 67%
+  ..  :scale: 67%
 
 - **Input Column**
 
