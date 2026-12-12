@@ -377,6 +377,12 @@ class XBSDialog(XBRDialog):
 
 
 class NPDialog(IMRDialog):
+    # The sample-size boxes: frame title, default Size, and whether
+    # get_data returns count / n (NP, P) or the raw count (U).
+    n_title = "n Trials"
+    n_default = "200"
+    per_n = True
+
     def input_data(self, m):
         f = tk.LabelFrame(m, text='Input Column')
         f.pack(side=TOP, fill=BOTH, padx=2)
@@ -389,9 +395,9 @@ class NPDialog(IMRDialog):
         w.pack(side=LEFT, padx=2)
         # Sample size: one number for every subgroup, or a column with
         # each subgroup's own size (the column wins when chosen).
-        ff = tk.LabelFrame(f, text='n Trials')
+        ff = tk.LabelFrame(f, text=self.n_title)
         ff.pack(side=RIGHT, fill=X, padx=2)
-        self.N = tk.StringVar(value="200")
+        self.N = tk.StringVar(value=self.n_default)
         self.Ncol = tk.StringVar(value="")
         w = tk.Label(ff, text="Size")
         w.pack(side=LEFT, fill=X, padx=2)
@@ -443,7 +449,7 @@ class NPDialog(IMRDialog):
         else:
             n = get_number(self.N)
             if n is None or n <= 0:
-                self.error("n Trials Size must be a number above 0, "
+                self.error(self.n_title + ": Size must be a number above 0, "
                            "or choose a Size Col.")
                 return
             nvals = [n] * len(self.df)
@@ -455,7 +461,8 @@ class NPDialog(IMRDialog):
         for row in zip(*cols):
             if is_number(row[0]) and is_number(row[1]) \
                     and float(row[1]) > 0:
-                data.append(float(row[0]) / float(row[1]))
+                data.append(float(row[0]) / float(row[1]) if self.per_n
+                            else float(row[0]))
                 n_list.append(float(row[1]))
                 if len(row) > 2:
                     xlabels.append(row[2])
@@ -544,7 +551,10 @@ class CDialog(NPDialog):
         return data, xlabels, fig, ax, 1
 
     def apply(self):
-        data, xlabels, fig, ax, n = self.get_data()
+        res = self.get_data()
+        if res is None:
+            return
+        data, xlabels, fig, ax, n = res
         C = ("C" == self.plot_type)
         if self.y1label.get() == "":
             if C:
@@ -577,51 +587,14 @@ class CDialog(NPDialog):
 
 
 class UDialog(CDialog):
-    def input_data(self, m):
-        f = tk.LabelFrame(m, text='Input Column')
-        f.pack(side=TOP, fill=BOTH, padx=2)
-        self.xvar = tk.StringVar(value="")
-        w = tk.Label(f, text="Y, n Defective")
-        w.pack(side=LEFT, fill=X, padx=2)
-        w = ttk.Combobox(
-            f, values=self.cols, textvariable=self.xvar,
-            width=14)
-        w.pack(side=LEFT, padx=2)
-        self.N = tk.StringVar(value="")
-        w = tk.Label(f, text="Unit Size")
-        w.pack(side=LEFT, fill=X, padx=2)
-        w = ttk.Combobox(
-            f, values=self.cols, textvariable=self.N,
-            width=14)
-        w.pack(side=LEFT, padx=2)
+    # Same Size / Size Col. boxes as NP; get_data returns the raw counts
+    # with each subgroup's unit size, and cu_plot divides by it.
+    n_title = "Unit Size"
+    n_default = "1"
+    per_n = False
+    get_data = NPDialog.get_data
 
+    def input_data(self, m):
+        NPDialog.input_data(self, m)
         self.plot_type = "U"
         return
-
-    def get_data(self):
-        xlabels = None
-        if self.xlabelID.get() == "":
-            #  data = number_list(self.df[self.xvar.get()])
-            x = self.df[self.xvar.get()]
-            n = self.df[self.N.get()]
-            [x, n] = filter_voids([x, n])
-            n_list, data = [], []
-            for i, k in zip(x, n):
-                if is_number(i) and is_number(k):
-                    data.append(float(i))  # raw count; cu_plot divides by n
-                    n_list.append(float(k))
-            xlabels = list(range(1, len(data) + 1))
-        else:
-            ids = self.df[self.xlabelID.get()]
-            x = self.df[self.xvar.get()]
-            n = self.df[self.N.get()]
-            [x, ids, n] = filter_voids([x, ids, n])
-            n_list, data, xlabels = [], [], []
-            for i, j, k in zip(x, ids, n):
-                if is_number(i) and is_number(k):
-                    data.append(float(i))
-                    xlabels.append(j)
-                    n_list.append(float(k))
-
-        fig, ax, _ = self.get_axs()
-        return data, xlabels, fig, ax, n_list

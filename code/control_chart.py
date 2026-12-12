@@ -543,7 +543,9 @@ def cu_plot(c=None, n=1,
         print("\n---- Control Chart ----")
         print(ylabel)
         print("mean = %.4f" % (c_bar))
-        if C:
+        if len(set(nlist)) <= 1:  # one straight pair of limits
             print("UCL = %.3f   LCL=%.3f" % (ucl_list[0], lcl_list[0]))
+        else:
+            print("Limits vary with the sample size.")
 
     return

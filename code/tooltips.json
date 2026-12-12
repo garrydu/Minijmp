@@ -769,9 +769,14 @@
     "tooltip": "Column with the number of defects counted in each subgroup."
    },
    {
-    "section": "Input Column",
-    "label": "Unit Size",
-    "tooltip": "Column with the number of units inspected in each subgroup; defects per unit = count / unit size."
+    "section": "Input Column / Unit Size",
+    "label": "Size",
+    "tooltip": "Number of units inspected in every subgroup (constant unit size; default 1); defects per unit = count / size. Not used when a Size Col. is chosen."
+   },
+   {
+    "section": "Input Column / Unit Size",
+    "label": "Size Col.",
+    "tooltip": "Column with the number of units inspected in each subgroup, for unequal sizes; the limits then step with the size. Leave empty to use Size."
    },
    {
     "section": "X axis setting (optional)",
