@@ -17,24 +17,24 @@ from sbplot_dialog import SBDialog
 class Anova2WayDialog(Dialogs):
     def createWidgets(self, m):
 
-        f = tk.LabelFrame(m, text='Factors')
+        f = ttk.LabelFrame(m, text='Factors')
         f.pack(side=TOP, fill=BOTH, padx=2)
         self.xvar = tk.StringVar(value="")
         self.yvar = tk.StringVar(value="")
-        w = tk.Label(f, text="A")
+        w = ttk.Label(f, text="A")
         w.pack(side=LEFT, fill=X, padx=2, pady=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.xvar,
             width=14)
         w.pack(side=LEFT, padx=2, pady=2)
-        w = tk.Label(f, text="B")
+        w = ttk.Label(f, text="B")
         w.pack(side=LEFT, fill=X, padx=2, pady=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.yvar,
             width=14)
         w.pack(side=LEFT, padx=2, pady=2)
 
-        f = tk.LabelFrame(m, text='Response')
+        f = ttk.LabelFrame(m, text='Response')
         f.pack(side=TOP, fill=BOTH, padx=2, pady=2)
         self.zvar = tk.StringVar(value="")
         w = ttk.Combobox(
@@ -42,10 +42,10 @@ class Anova2WayDialog(Dialogs):
             width=14)
         w.pack(side=LEFT, padx=2, pady=2)
 
-        f = tk.LabelFrame(m, text='Options')
+        f = ttk.LabelFrame(m, text='Options')
         f.pack(side=TOP, fill=BOTH, padx=2, pady=2)
         self.inter = tk.BooleanVar(value=True)
-        w = tk.Checkbutton(f, text="With Interaction",
+        w = ttk.Checkbutton(f, text="With Interaction",
                            variable=self.inter)
         w.pack(side=LEFT, padx=2, pady=2)
         return
@@ -69,7 +69,7 @@ class Anova2WayDialog(Dialogs):
 
 class Anova1WayDialog_old(Dialogs):
     def createWidgets(self, m):
-        f = tk.LabelFrame(m, text='Variables')
+        f = ttk.LabelFrame(m, text='Variables')
         f.pack(side=TOP, fill=BOTH, padx=2)
         w, self.grpvar = addListBox(
             f, values=self.cols, width=20, label='columns')
@@ -114,26 +114,26 @@ class Anova1WayDialog(Dialogs):
     make_working_df = SBDialog.make_working_df
 
     def createWidgets(self, m):
-        f = tk.LabelFrame(m, text='Stacked Data')
+        f = ttk.LabelFrame(m, text='Stacked Data')
         f.pack(side=TOP, fill=BOTH, padx=2)
         self.xvar = tk.StringVar(value="")
-        w = tk.Label(f, text="Data Col.")
+        w = ttk.Label(f, text="Data Col.")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.xvar,
             width=14)
         w.pack(side=LEFT, padx=2)
         self.grouping = tk.StringVar(value="")
-        w = tk.Label(f, text="Group Col.")
+        w = ttk.Label(f, text="Group Col.")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.grouping,
             width=14)
         w.pack(side=LEFT, padx=2)
 
-        f = tk.LabelFrame(m, text='Data in separated columns')
+        f = ttk.LabelFrame(m, text='Data in separated columns')
         f.pack(side=TOP, fill=BOTH, padx=2)
-        w = tk.Label(f, text="Overriding selections above" + "\nESC to deselect.")  # ,
+        w = ttk.Label(f, text="Overriding selections above" + "\nESC to deselect.")  # ,
         w.pack(side=LEFT, fill=X, padx=10)
         f.pack(side=TOP, fill=BOTH, padx=2)
         w, self.grpvar = addListBox(
@@ -142,29 +142,29 @@ class Anova1WayDialog(Dialogs):
 
         self.add_alpha(m)
 
-        master = tk.LabelFrame(m, text='Mean Comparison')
+        master = ttk.LabelFrame(m, text='Mean Comparison')
         master.pack(side=TOP, fill=BOTH, padx=2)
         self.comp_mean = tk.BooleanVar(value=False)
-        w = tk.Checkbutton(master, text="Each Pair, Student's t",
+        w = ttk.Checkbutton(master, text="Each Pair, Student's t",
                            variable=self.comp_mean)
         w.pack(side=LEFT, padx=2, pady=2)
 
-        plot_setting = tk.LabelFrame(m, text='Interval Plot Setting')
+        plot_setting = ttk.LabelFrame(m, text='Interval Plot Setting')
         plot_setting.pack(side=TOP, fill=BOTH, padx=2, pady=2)
-        master = tk.Frame(plot_setting)
+        master = ttk.Frame(plot_setting)
         master.pack(side=TOP, fill=BOTH, padx=2)
         self.show_plot = tk.BooleanVar(value=True)
-        w = tk.Checkbutton(master, text="Show Plot",
+        w = ttk.Checkbutton(master, text="Show Plot",
                            variable=self.show_plot)
         w.pack(side=LEFT, padx=2, pady=2)
         self.show_grid = tk.BooleanVar(value=False)
-        w = tk.Checkbutton(master, text="Show Grid",
+        w = ttk.Checkbutton(master, text="Show Grid",
                            variable=self.show_grid)
         w.pack(side=LEFT, padx=2, pady=2)
 
-        master = tk.LabelFrame(plot_setting, text='X Axis')
+        master = ttk.LabelFrame(plot_setting, text='X Axis')
         master.pack(side=TOP, fill=BOTH, padx=2)
-        w = tk.Label(master, text="Label")
+        w = ttk.Label(master, text="Label")
         self.xlabel = tk.StringVar(value="")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.xlabel, width=15)
@@ -262,7 +262,7 @@ class Anova1WayDialog(Dialogs):
 
 class TtestDialog(Dialogs):
     def createWidgets(self, m):
-        f = tk.LabelFrame(m, text='Variables')
+        f = ttk.LabelFrame(m, text='Variables')
         f.pack(side=TOP, fill=BOTH, padx=2)
         w, self.grpvar = addListBox(
             f, values=self.cols, width=20, label='columns')

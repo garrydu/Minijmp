@@ -15,39 +15,39 @@ from grr_plot import grr_plot
 
 class GRR_Nested_Dialog(Dialogs):
     def createWidgets(self, m):
-        ff = tk.LabelFrame(m, text='Input Columns')
+        ff = ttk.LabelFrame(m, text='Input Columns')
         ff.pack(side=TOP, fill=BOTH, padx=2, pady=2)
-        f = tk.Frame(ff)
+        f = ttk.Frame(ff)
         f.pack(side=TOP, fill=BOTH, padx=2, pady=2)
         self.xvar = tk.StringVar(value="")
         self.yvar = tk.StringVar(value="")
-        w = tk.Label(f, text="Measurement")
+        w = ttk.Label(f, text="Measurement")
         w.pack(side=LEFT, fill=X, padx=2, pady=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.xvar,
             width=14)
         w.pack(side=LEFT, padx=2, pady=2)
-        w = tk.Label(f, text="Part #")
+        w = ttk.Label(f, text="Part #")
         w.pack(side=LEFT, fill=X, padx=2, pady=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.yvar,
             width=14)
         w.pack(side=LEFT, padx=2, pady=2)
 
-        f = tk.Frame(ff)
+        f = ttk.Frame(ff)
         f.pack(side=TOP, fill=BOTH, padx=2, pady=2)
         self.ovar = tk.StringVar(value="")
-        w = tk.Label(f, text="Operators")
+        w = ttk.Label(f, text="Operators")
         w.pack(side=LEFT, fill=X, padx=2, pady=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.ovar,
             width=14)
         w.pack(side=LEFT, padx=2, pady=2)
 
-        f = tk.LabelFrame(m, text='Optional Input')
+        f = ttk.LabelFrame(m, text='Optional Input')
         f.pack(side=TOP, fill=BOTH, padx=2, pady=2)
         self.hist_std = tk.StringVar(value="")
-        w = tk.Label(f, text="Historical Process(total) Std Dev")
+        w = ttk.Label(f, text="Historical Process(total) Std Dev")
         w.pack(side=LEFT, fill=X, padx=2, pady=2)
         w = ttk.Entry(f, textvariable=self.hist_std, width=10)
         w.pack(side=LEFT, padx=2, pady=2)
@@ -90,37 +90,37 @@ class GRR_Nested_Dialog(Dialogs):
 
 class GRRDialog(Dialogs):
     def createWidgets(self, m):
-        f = tk.LabelFrame(m, text='Input Columns')
+        f = ttk.LabelFrame(m, text='Input Columns')
         f.pack(side=TOP, fill=BOTH, padx=2, pady=2)
         self.xvar = tk.StringVar(value="")
         self.yvar = tk.StringVar(value="")
-        w = tk.Label(f, text="Measurement")
+        w = ttk.Label(f, text="Measurement")
         w.pack(side=LEFT, fill=X, padx=2, pady=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.xvar,
             width=14)
         w.pack(side=LEFT, padx=2, pady=2)
-        w = tk.Label(f, text="Part #")
+        w = ttk.Label(f, text="Part #")
         w.pack(side=LEFT, fill=X, padx=2, pady=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.yvar,
             width=14)
         w.pack(side=LEFT, padx=2, pady=2)
 
-        f = tk.LabelFrame(m, text='Optional Input')
+        f = ttk.LabelFrame(m, text='Optional Input')
         f.pack(side=TOP, fill=BOTH, padx=2, pady=2)
         self.ovar = tk.StringVar(value="")
-        w = tk.Label(f, text="Operators")
+        w = ttk.Label(f, text="Operators")
         w.pack(side=LEFT, fill=X, padx=2, pady=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.ovar,
             width=14)
         w.pack(side=LEFT, padx=2, pady=2)
 
-        f = tk.LabelFrame(m, text='Algo Setting')
+        f = ttk.LabelFrame(m, text='Algo Setting')
         f.pack(side=TOP, fill=BOTH, padx=2, pady=2)
         self.mvar = tk.StringVar(value="AIAG (ANOVA)")
-        w = tk.Label(f, text="Method")
+        w = ttk.Label(f, text="Method")
         w.pack(side=LEFT, fill=X, padx=2, pady=2)
         w = ttk.Combobox(
             f,
@@ -133,7 +133,7 @@ class GRRDialog(Dialogs):
         w.pack(side=LEFT, padx=2, pady=2)
 
         self.inter = tk.StringVar(value="Auto")
-        w = tk.Label(f, text='Operator x Part Interaction')
+        w = ttk.Label(f, text='Operator x Part Interaction')
         w.pack(side=LEFT, padx=2, pady=2)
         w = ttk.Combobox(
             f,
@@ -142,19 +142,19 @@ class GRRDialog(Dialogs):
             width=5)
         w.pack(side=LEFT, padx=2, pady=2)
 
-        f = tk.LabelFrame(m, text='AIAG and Xbar/R setting (optional)')
+        f = ttk.LabelFrame(m, text='AIAG and Xbar/R setting (optional)')
         f.pack(side=TOP, fill=BOTH, padx=2, pady=2)
-        slave = tk.Frame(f)
+        slave = ttk.Frame(f)
         slave.pack(side=TOP, fill=BOTH, padx=0, pady=2)
 
         self.spec_gap = tk.StringVar(value="")
-        w = tk.Label(slave, text="USL - LSL")
+        w = ttk.Label(slave, text="USL - LSL")
         w.pack(side=LEFT, fill=X, padx=2, pady=2)
         w = ttk.Entry(slave, textvariable=self.spec_gap, width=15)
         w.pack(side=LEFT, padx=2, pady=2)
 
         self.hist_std = tk.StringVar(value="")
-        w = tk.Label(slave, text="Historical SD")
+        w = ttk.Label(slave, text="Historical SD")
         w.pack(side=LEFT, fill=X, padx=2, pady=2)
         w = ttk.Entry(slave, textvariable=self.hist_std, width=15)
         w.pack(side=LEFT, padx=2, pady=2)
@@ -170,9 +170,9 @@ class GRRDialog(Dialogs):
         #  w.pack(side=LEFT, padx=10, pady=2)
 
         self.ylabel = tk.StringVar(value="")
-        master = tk.LabelFrame(m, text='Plot Setting')
+        master = ttk.LabelFrame(m, text='Plot Setting')
         master.pack(side=TOP, fill=BOTH, padx=2)
-        w = tk.Label(master, text="Y Label")
+        w = ttk.Label(master, text="Y Label")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.ylabel, width=15)
         w.pack(side=LEFT, padx=2, pady=2)
@@ -261,36 +261,36 @@ class GRRDialog(Dialogs):
 
 class CpkDialog(Dialogs):
     def createWidgets(self, m):
-        f = tk.LabelFrame(m, text='Input Column')
+        f = ttk.LabelFrame(m, text='Input Column')
         f.pack(side=TOP, fill=BOTH, padx=2)
         self.xvar = tk.StringVar(value="")
-        w = tk.Label(f, text="Measurement")
+        w = ttk.Label(f, text="Measurement")
         w.pack(side=LEFT, fill=X, padx=2, pady=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.xvar,
             width=14)
         w.pack(side=LEFT, padx=2, pady=2)
 
-        master = tk.LabelFrame(m, text='Enter Spec Limits')
+        master = ttk.LabelFrame(m, text='Enter Spec Limits')
         master.pack(side=TOP, fill=BOTH, padx=2)
         self.target = tk.DoubleVar(value=0)
         self.lsl = tk.DoubleVar(value=0)
         self.usl = tk.DoubleVar(value=0)
-        w = tk.Label(master, text="LSL")
+        w = ttk.Label(master, text="LSL")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.lsl, width=10)
         w.pack(side=LEFT, padx=2, pady=2)
-        w = tk.Label(master, text="Target")
+        w = ttk.Label(master, text="Target")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.target, width=10)
         w.pack(side=LEFT, padx=2, pady=2)
-        w = tk.Label(master, text="USL")
+        w = ttk.Label(master, text="USL")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.usl, width=10)
         w.pack(side=LEFT, padx=2, pady=2)
 
         self.show_within = tk.BooleanVar(value=False)
-        w = tk.Checkbutton(
+        w = ttk.Checkbutton(
             m,
             text='Show within sigma of moving average of neighbor observations.',
             variable=self.show_within)
@@ -299,16 +299,16 @@ class CpkDialog(Dialogs):
         self.xlabel = tk.StringVar(value="")
         self.show_legend = tk.BooleanVar(value=True)
         self.show_spec = tk.BooleanVar(value=True)
-        master = tk.LabelFrame(m, text='Plot Setting')
+        master = ttk.LabelFrame(m, text='Plot Setting')
         master.pack(side=TOP, fill=BOTH, padx=2)
-        w = tk.Label(master, text="X Label")
+        w = ttk.Label(master, text="X Label")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.xlabel, width=15)
         w.pack(side=LEFT, padx=2, pady=2)
-        w = tk.Checkbutton(master, text='Show Spec Limits',
+        w = ttk.Checkbutton(master, text='Show Spec Limits',
                            variable=self.show_spec)
         w.pack(side=LEFT, padx=2, pady=2)
-        w = tk.Checkbutton(master, text='Show Legend',
+        w = ttk.Checkbutton(master, text='Show Legend',
                            variable=self.show_legend)
         w.pack(side=LEFT, padx=2, pady=2)
 
@@ -354,38 +354,38 @@ class CpkDialog(Dialogs):
 
 class CpkSubDialog(Dialogs):
     def createWidgets(self, m):
-        f = tk.LabelFrame(m, text='Input Column')
+        f = ttk.LabelFrame(m, text='Input Column')
         f.pack(side=TOP, fill=BOTH, padx=2)
         self.xvar = tk.StringVar(value="")
-        w = tk.Label(f, text="Measurement")
+        w = ttk.Label(f, text="Measurement")
         w.pack(side=LEFT, fill=X, padx=2, pady=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.xvar,
             width=14)
         w.pack(side=LEFT, padx=2, pady=2)
 
-        master = tk.LabelFrame(m, text='Enter Spec Limits')
+        master = ttk.LabelFrame(m, text='Enter Spec Limits')
         master.pack(side=TOP, fill=BOTH, padx=2)
         self.target = tk.DoubleVar(value=0)
         self.lsl = tk.DoubleVar(value=0)
         self.usl = tk.DoubleVar(value=0)
-        w = tk.Label(master, text="LSL")
+        w = ttk.Label(master, text="LSL")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.lsl, width=10)
         w.pack(side=LEFT, padx=2, pady=2)
-        w = tk.Label(master, text="Target")
+        w = ttk.Label(master, text="Target")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.target, width=10)
         w.pack(side=LEFT, padx=2, pady=2)
-        w = tk.Label(master, text="USL")
+        w = ttk.Label(master, text="USL")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.usl, width=10)
         w.pack(side=LEFT, padx=2, pady=2)
 
-        f = tk.LabelFrame(m, text='Subgroup')
+        f = ttk.LabelFrame(m, text='Subgroup')
         f.pack(side=TOP, fill=BOTH, padx=2)
         self.mvar = tk.StringVar(value="Use Subgrp Size")
-        w = tk.Label(f, text="Option")
+        w = ttk.Label(f, text="Option")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Combobox(
             f,
@@ -397,22 +397,22 @@ class CpkSubDialog(Dialogs):
             width=14)
         w.pack(side=LEFT, padx=2)
         self.subid = tk.StringVar(value="")
-        w = tk.Label(f, text="ID Col.")
+        w = ttk.Label(f, text="ID Col.")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.subid,
             width=14)
         w.pack(side=LEFT, padx=2)
         self.subsize = tk.DoubleVar(value=2)
-        w = tk.Label(f, text="Subgroup Size")
+        w = ttk.Label(f, text="Subgroup Size")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(f, textvariable=self.subsize, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
 
-        f = tk.LabelFrame(m, text='Within-Subgroup Variation')
+        f = ttk.LabelFrame(m, text='Within-Subgroup Variation')
         f.pack(side=TOP, fill=BOTH, padx=2)
         self.subm = tk.StringVar(value="Unbiased Std Dev")
-        w = tk.Label(f, text="Method")
+        w = ttk.Label(f, text="Method")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Combobox(
             f,
@@ -428,19 +428,19 @@ class CpkSubDialog(Dialogs):
         self.show_legend = tk.BooleanVar(value=True)
         self.show_spec = tk.BooleanVar(value=True)
         self.show_within = tk.BooleanVar(value=True)
-        master = tk.LabelFrame(m, text='Plot Setting')
+        master = ttk.LabelFrame(m, text='Plot Setting')
         master.pack(side=TOP, fill=BOTH, padx=2)
-        w = tk.Label(master, text="X Label")
+        w = ttk.Label(master, text="X Label")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.xlabel, width=15)
         w.pack(side=LEFT, padx=2, pady=2)
-        w = tk.Checkbutton(master, text='Show Spec Limits',
+        w = ttk.Checkbutton(master, text='Show Spec Limits',
                            variable=self.show_spec)
         w.pack(side=LEFT, padx=2, pady=2)
-        #  w = tk.Checkbutton(master, text='Show Within',
+        #  w = ttk.Checkbutton(master, text='Show Within',
         #                     variable=self.show_within)
         #  w.pack(side=LEFT, padx=2, pady=2)
-        w = tk.Checkbutton(master, text='Show Legend',
+        w = ttk.Checkbutton(master, text='Show Legend',
                            variable=self.show_legend)
         w.pack(side=LEFT, padx=2, pady=2)
 
@@ -529,7 +529,7 @@ class CpkSubDialog(Dialogs):
 
 class TIDialog(Dialogs):
     def createWidgets(self, m):
-        f = tk.LabelFrame(m, text='Sample Values')
+        f = ttk.LabelFrame(m, text='Sample Values')
         f.pack(side=TOP, fill=BOTH, padx=2)
         self.xvar = tk.StringVar(value="")
         w = ttk.Combobox(
@@ -537,25 +537,25 @@ class TIDialog(Dialogs):
             width=14)
         w.pack(side=LEFT, padx=2)
 
-        master = tk.LabelFrame(m, text='Summarized Data (Overriding)')
+        master = ttk.LabelFrame(m, text='Summarized Data (Overriding)')
         master.pack(side=TOP, fill=BOTH, padx=2)
         self.sample_mean = tk.StringVar(value="")
         self.sample_std = tk.StringVar(value="")
         self.sample_n = tk.StringVar(value="")
-        w = tk.Label(master, text="N")
+        w = ttk.Label(master, text="N")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.sample_n, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
-        w = tk.Label(master, text="SD")
+        w = ttk.Label(master, text="SD")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.sample_std, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
-        w = tk.Label(master, text="Mean")
+        w = ttk.Label(master, text="Mean")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.sample_mean, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
 
-        #  w = tk.Label(
+        #  w = ttk.Label(
         #      m,
         #      anchor="e",
         #      justify=LEFT,
@@ -565,10 +565,10 @@ class TIDialog(Dialogs):
         #      " Normal Distribution.")
         #  w.pack(side=TOP, fill=BOTH, padx=2)
 
-        master = tk.LabelFrame(m, text='Proportion Setting')
+        master = ttk.LabelFrame(m, text='Proportion Setting')
         master.pack(side=TOP, fill=BOTH, padx=2)
         self.prop = tk.DoubleVar(value=0.9)
-        w = tk.Label(master, text="Specify Proportion to cover")
+        w = ttk.Label(master, text="Specify Proportion to cover")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.prop, width=5)
         w.pack(side=LEFT, padx=2, pady=2)

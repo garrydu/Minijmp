@@ -16,17 +16,17 @@ class LinearFitDialog(Dialogs):
     def createWidgets(self, m):
         """Create a set of grp-agg-func options together"""
         master = self.main
-        f = tk.LabelFrame(m, text='X Y Values')
+        f = ttk.LabelFrame(m, text='X Y Values')
         f.pack(side=TOP, fill=BOTH, padx=2)
         self.xvar = tk.StringVar(value="")
         self.yvar = tk.StringVar(value="")
-        w = tk.Label(f, text="X")
+        w = ttk.Label(f, text="X")
         w.pack(side=LEFT, fill=X, padx=2, pady=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.xvar,
             width=14)
         w.pack(side=LEFT, padx=2, pady=2)
-        w = tk.Label(f, text="Y")
+        w = ttk.Label(f, text="Y")
         w.pack(side=LEFT, fill=X, padx=2, pady=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.yvar,
@@ -46,43 +46,43 @@ class LinearFitDialog(Dialogs):
         ####### extension #######
         self.update_vars()
 
-        master = tk.LabelFrame(m, text='Scatter Plot')
+        master = ttk.LabelFrame(m, text='Scatter Plot')
         master.pack(side=TOP, fill=BOTH, padx=2)
-        w = tk.Checkbutton(master, text='Scatter Dots',
+        w = ttk.Checkbutton(master, text='Scatter Dots',
                            variable=self.scatter)
         w.pack(side=LEFT, padx=2, pady=2)
-        w = tk.Checkbutton(master, text='Correlation Ellipse',
+        w = ttk.Checkbutton(master, text='Correlation Ellipse',
                            variable=self.ellipse)
         w.pack(side=LEFT, padx=2, pady=2)
-        w = tk.Checkbutton(master, text='Ellipse Outline',
+        w = ttk.Checkbutton(master, text='Ellipse Outline',
                            variable=self.red_ellipse)
         w.pack(side=LEFT, padx=2, pady=2)
 
-        master = tk.LabelFrame(m, text='Linear Regression')
+        master = ttk.LabelFrame(m, text='Linear Regression')
         master.pack(side=TOP, fill=BOTH, padx=2)
-        w = tk.Checkbutton(master, text='Show Fit',
+        w = ttk.Checkbutton(master, text='Show Fit',
                            variable=self.linear)
         w.pack(side=LEFT, padx=2, pady=2)
-        w = tk.Checkbutton(master, text='Confidence Interval',
+        w = ttk.Checkbutton(master, text='Confidence Interval',
                            variable=self.show_CI)
         w.pack(side=LEFT, padx=2, pady=2)
-        w = tk.Checkbutton(master, text='Prediction Interval',
+        w = ttk.Checkbutton(master, text='Prediction Interval',
                            variable=self.show_PI)
         w.pack(side=LEFT, padx=2, pady=2)
 
-        master = tk.LabelFrame(m, text='Orthogonal Regression')
+        master = ttk.LabelFrame(m, text='Orthogonal Regression')
         master.pack(side=TOP, fill=BOTH, padx=2)
-        slave = tk.Frame(master)
+        slave = ttk.Frame(master)
         slave.pack(side=TOP, fill=BOTH)
-        w = tk.Checkbutton(slave, text='Show Fit',
+        w = ttk.Checkbutton(slave, text='Show Fit',
                            variable=self.ortho)
         w.pack(side=LEFT, padx=2, pady=2)
-        w = tk.Checkbutton(slave, text='Residual Table',
+        w = ttk.Checkbutton(slave, text='Residual Table',
                            variable=self.ortho_resid)
         w.pack(side=LEFT, padx=2, pady=2)
-        slave = tk.Frame(master)
+        slave = ttk.Frame(master)
         slave.pack(side=TOP, fill=BOTH)
-        w = tk.Label(slave, text="Error variance ratio (y/x)")
+        w = ttk.Label(slave, text="Error variance ratio (y/x)")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(slave, textvariable=self.ortho_ratio, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
@@ -138,76 +138,76 @@ class LinearFitDialog(Dialogs):
 class CorrelationDialog(LinearFitDialog):
     def createWidgets(self, m):
         master = self.main
-        f = tk.LabelFrame(m, text='X Y Values')
+        f = ttk.LabelFrame(m, text='X Y Values')
         f.pack(side=TOP, fill=BOTH, padx=2)
         self.xvar = tk.StringVar(value="")
         self.yvar = tk.StringVar(value="")
-        w = tk.Label(f, text="X")
+        w = ttk.Label(f, text="X")
         w.pack(side=LEFT, fill=X, padx=2, pady=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.xvar,
             width=14)
         w.pack(side=LEFT, padx=2, pady=2)
-        w = tk.Label(f, text="Y")
+        w = ttk.Label(f, text="Y")
         w.pack(side=LEFT, fill=X, padx=2, pady=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.yvar,
             width=14)
         w.pack(side=LEFT, padx=2, pady=2)
 
-        master = tk.LabelFrame(m, text='Correlation Select')
+        master = ttk.LabelFrame(m, text='Correlation Select')
         master.pack(side=TOP, fill=BOTH, padx=2)
         #  cor_list=['Pearson',"Hoeffding's D",
         #            "Spearman's rho", "Kendall's tau"]
         #  self.cor=tk.StringVar(value=cor_list[0])
-        #  w = tk.Label(master, text="Box Width")
+        #  w = ttk.Label(master, text="Box Width")
         #  w.pack(side=LEFT, fill=X, padx=2)
         #  w = ttk.Combobox(
         #      master, values=stat_list, textvariable=self.stat,
         #      width=5)
         #  w.pack(side=LEFT, padx=2)
         #  self.cor = tk.IntVar(value=4)
-        #  w = tk.Radiobutton(master, text="Pearson: linear relationship", variable=self.cor, value=4)
+        #  w = ttk.Radiobutton(master, text="Pearson: linear relationship", variable=self.cor, value=4)
         #  w.pack(side=TOP, anchor=W)
-        #  w = tk.Radiobutton(master, text="Spearman's rho: monotonic relationship", variable=self.cor, value=0)
+        #  w = ttk.Radiobutton(master, text="Spearman's rho: monotonic relationship", variable=self.cor, value=0)
         #  w.pack(side=TOP, anchor=W)
-        #  w = tk.Radiobutton(master, text="Kendall's tau: monotonic relationship", variable=self.cor, value=1)
+        #  w = ttk.Radiobutton(master, text="Kendall's tau: monotonic relationship", variable=self.cor, value=1)
         #  w.pack(side=TOP, anchor=W)
-        #  w = tk.Radiobutton(master, text="Hoeffding's D: independent or not", variable=self.cor, value=2)
+        #  w = ttk.Radiobutton(master, text="Hoeffding's D: independent or not", variable=self.cor, value=2)
         #  w.pack(side=TOP, anchor=W)
 
         self.cor_p = tk.BooleanVar(value=True)
         self.cor_s = tk.BooleanVar(value=False)
         self.cor_k = tk.BooleanVar(value=False)
         self.cor_h = tk.BooleanVar(value=False)
-        w = tk.Checkbutton(master, text="Pearson: linear relationship", variable=self.cor_p)
+        w = ttk.Checkbutton(master, text="Pearson: linear relationship", variable=self.cor_p)
         w.pack(side=TOP, anchor=W)
-        w = tk.Checkbutton(master, text="Spearman's rho: monotonic relationship", variable=self.cor_s)
+        w = ttk.Checkbutton(master, text="Spearman's rho: monotonic relationship", variable=self.cor_s)
         w.pack(side=TOP, anchor=W)
-        w = tk.Checkbutton(master, text="Kendall's tau: monotonic relationship", variable=self.cor_k)
+        w = ttk.Checkbutton(master, text="Kendall's tau: monotonic relationship", variable=self.cor_k)
         w.pack(side=TOP, anchor=W)
-        w = tk.Checkbutton(master, text="Hoeffding's D: independent or not (Slow, O(n^2))", variable=self.cor_h)
+        w = ttk.Checkbutton(master, text="Hoeffding's D: independent or not (Slow, O(n^2))", variable=self.cor_h)
         w.pack(side=TOP, anchor=W)
 
-        master = tk.LabelFrame(m, text='Scatter Plot')
+        master = ttk.LabelFrame(m, text='Scatter Plot')
         master.pack(side=TOP, fill=BOTH, padx=2)
         self.scatter = tk.BooleanVar(value=True)
-        #  w = tk.Checkbutton(master, text='Scatter Dots',
+        #  w = ttk.Checkbutton(master, text='Scatter Dots',
         #                     variable=self.scatter)
         #  w.pack(side=LEFT, padx=2, pady=2)
 
-        slave = tk.LabelFrame(master, text="Pearson's Correlation Only")
+        slave = ttk.LabelFrame(master, text="Pearson's Correlation Only")
         slave.pack(side=TOP, fill=BOTH, padx=2)
         self.ellipse = tk.BooleanVar(value=True)
         self.red_ellipse = tk.BooleanVar(value=False)
-        w = tk.Checkbutton(slave, text='Correlation Ellipse',
+        w = ttk.Checkbutton(slave, text='Correlation Ellipse',
                            variable=self.ellipse)
         w.pack(side=LEFT, padx=2, pady=2)
-        w = tk.Checkbutton(slave, text='Ellipse Outline',
+        w = ttk.Checkbutton(slave, text='Ellipse Outline',
                            variable=self.red_ellipse)
         w.pack(side=LEFT, padx=2, pady=2)
         self.alpha = tk.DoubleVar(value=0.05)
-        w = tk.Label(slave, text="Alpha")
+        w = ttk.Label(slave, text="Alpha")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(slave, textvariable=self.alpha, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
@@ -286,20 +286,20 @@ class OrthoFitDialog(LinearFitDialog):
 class ResidDialog(Dialogs):
     def createWidgets(self, m):
         """Create a set of grp-agg-func options together"""
-        #  w = tk.Label(
+        #  w = ttk.Label(
         #      m, text="Residual plots are only available for linear regressions.")
         #  w.pack(side=TOP, fill=BOTH, padx=2)
-        f = tk.LabelFrame(m, text='X Y Values')
+        f = ttk.LabelFrame(m, text='X Y Values')
         f.pack(side=TOP, fill=BOTH, padx=2)
         self.xvar = tk.StringVar(value="")
         self.yvar = tk.StringVar(value="")
-        w = tk.Label(f, text="X")
+        w = ttk.Label(f, text="X")
         w.pack(side=LEFT, fill=X, padx=2, pady=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.xvar,
             width=14)
         w.pack(side=LEFT, padx=2, pady=2)
-        w = tk.Label(f, text="Y")
+        w = ttk.Label(f, text="Y")
         w.pack(side=LEFT, fill=X, padx=2, pady=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.yvar,
@@ -324,9 +324,9 @@ class ResidDialog(Dialogs):
 
 class MCorDialog(Dialogs):
     def createWidgets(self, m):
-        f = tk.LabelFrame(m, text='Variables')
+        f = ttk.LabelFrame(m, text='Variables')
         f.pack(side=TOP, fill=BOTH, padx=2)
-        w = tk.Label(f, text="Will only include rows " +
+        w = ttk.Label(f, text="Will only include rows " +
                      "with valid numbers " +
                      "in all selected columns.",
                      anchor="e", justify=LEFT, wraplength=100)
@@ -335,19 +335,19 @@ class MCorDialog(Dialogs):
             f, values=self.cols, width=20, label='columns')
         w.pack(side=LEFT, fill=X, padx=10)
 
-        master = tk.LabelFrame(m, text='Correlation Select')
+        master = ttk.LabelFrame(m, text='Correlation Select')
         master.pack(side=TOP, fill=BOTH, padx=2)
         self.cor_p = tk.BooleanVar(value=True)
         self.cor_s = tk.BooleanVar(value=False)
         self.cor_k = tk.BooleanVar(value=False)
         self.cor_h = tk.BooleanVar(value=False)
-        w = tk.Checkbutton(master, text="Pearson: linear relationship", variable=self.cor_p)
+        w = ttk.Checkbutton(master, text="Pearson: linear relationship", variable=self.cor_p)
         w.pack(side=TOP, anchor=W)
-        w = tk.Checkbutton(master, text="Spearman's rho: monotonic relationship", variable=self.cor_s)
+        w = ttk.Checkbutton(master, text="Spearman's rho: monotonic relationship", variable=self.cor_s)
         w.pack(side=TOP, anchor=W)
-        w = tk.Checkbutton(master, text="Kendall's tau: monotonic relationship", variable=self.cor_k)
+        w = ttk.Checkbutton(master, text="Kendall's tau: monotonic relationship", variable=self.cor_k)
         w.pack(side=TOP, anchor=W)
-        w = tk.Checkbutton(master, text="Hoeffding's D: independent or not (Slow, O(n^2))", variable=self.cor_h)
+        w = ttk.Checkbutton(master, text="Hoeffding's D: independent or not (Slow, O(n^2))", variable=self.cor_h)
         w.pack(side=TOP, anchor=W)
 
         self.ax_margin = tk.DoubleVar(value=0.1)
@@ -356,42 +356,42 @@ class MCorDialog(Dialogs):
         self.xlabel_45deg = tk.BooleanVar(value=False)
         self.xtick_45deg = tk.BooleanVar(value=False)
 
-        master = tk.LabelFrame(m, text='Plot Setting')
+        master = ttk.LabelFrame(m, text='Plot Setting')
         master.pack(side=TOP, fill=BOTH, padx=2)
-        slave = tk.Frame(master)
+        slave = ttk.Frame(master)
         slave.pack(side=TOP, fill=BOTH, padx=2)
-        w = tk.Label(slave, text="Margin (0.1=10% of data range)")
+        w = ttk.Label(slave, text="Margin (0.1=10% of data range)")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(slave, textvariable=self.ax_margin, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
-        w = tk.Checkbutton(master, text="Horizontal Y-labels",
+        w = ttk.Checkbutton(master, text="Horizontal Y-labels",
                            variable=self.ylabel_0deg)
         w.pack(side=TOP, anchor=W, padx=2, pady=2)
-        slave = tk.Frame(master)
+        slave = ttk.Frame(master)
         slave.pack(side=TOP, fill=BOTH, padx=0)
-        w = tk.Checkbutton(slave, text="45-degree X-labels",
+        w = ttk.Checkbutton(slave, text="45-degree X-labels",
                            variable=self.xlabel_45deg)
         w.pack(side=LEFT, padx=2, pady=2)
-        w = tk.Checkbutton(slave, text="45-degree X-ticks",
+        w = ttk.Checkbutton(slave, text="45-degree X-ticks",
                            variable=self.xtick_45deg)
         w.pack(side=LEFT, padx=2, pady=2)
 
-        slave = tk.LabelFrame(master, text="Pearson's Correlation Only")
+        slave = ttk.LabelFrame(master, text="Pearson's Correlation Only")
         slave.pack(side=TOP, fill=BOTH, padx=2)
         self.ellipse = tk.BooleanVar(value=True)
         self.red_ellipse = tk.BooleanVar(value=False)
-        w = tk.Checkbutton(slave, text='Correlation Ellipse',
+        w = ttk.Checkbutton(slave, text='Correlation Ellipse',
                            variable=self.ellipse)
         w.pack(side=LEFT, padx=2, pady=2)
-        w = tk.Checkbutton(slave, text='Ellipse Outline',
+        w = ttk.Checkbutton(slave, text='Ellipse Outline',
                            variable=self.red_ellipse)
         w.pack(side=LEFT, padx=2, pady=2)
         self.alpha = tk.DoubleVar(value=0.05)
-        w = tk.Label(slave, text="Alpha")
+        w = ttk.Label(slave, text="Alpha")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(slave, textvariable=self.alpha, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
-        #  w = tk.Checkbutton(master, text='Ellipse Outline',
+        #  w = ttk.Checkbutton(master, text='Ellipse Outline',
         #                     variable=self.red_ellipse)
         #  w.pack(side=LEFT, padx=2, pady=2)
         #  self.add_alpha(m)

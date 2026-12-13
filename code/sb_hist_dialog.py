@@ -11,10 +11,10 @@ from sbplot_dialog import SBDialog
 
 class singleHistoDialog(SBDialog):
     def createWidgets(self, m):
-        f = tk.LabelFrame(m, text='Data')
+        f = ttk.LabelFrame(m, text='Data')
         f.pack(side=TOP, fill=BOTH, padx=2)
         self.xvar = tk.StringVar(value="")
-        w = tk.Label(f, text="Data Column")
+        w = ttk.Label(f, text="Data Column")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.xvar,
@@ -24,7 +24,7 @@ class singleHistoDialog(SBDialog):
         self.update_vars()
 
         self.add_histo_setting(m)
-        master = tk.LabelFrame(m, text='Distribution Fit')
+        master = ttk.LabelFrame(m, text='Distribution Fit')
         master.pack(side=TOP, fill=BOTH, padx=2)
         dist_list = [
             "Normal",
@@ -34,7 +34,7 @@ class singleHistoDialog(SBDialog):
             "Exponential",
             "Weibull"]
         self.dist = tk.StringVar(value=dist_list[0])
-        w = tk.Label(master, text="Distribution")
+        w = ttk.Label(master, text="Distribution")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Combobox(
             master, values=dist_list, textvariable=self.dist,
@@ -42,7 +42,7 @@ class singleHistoDialog(SBDialog):
         w.pack(side=LEFT, padx=2)
 
         self.fit_dist = tk.BooleanVar(value=False)
-        w = tk.Checkbutton(master, text='Show Fit',
+        w = ttk.Checkbutton(master, text='Show Fit',
                            variable=self.fit_dist)
         w.pack(side=LEFT, padx=2, pady=2)
 
@@ -51,23 +51,23 @@ class singleHistoDialog(SBDialog):
         return
 
     def add_histo_setting(self, m):
-        master = tk.LabelFrame(m, text='Histogram Setting')
+        master = ttk.LabelFrame(m, text='Histogram Setting')
         master.pack(side=TOP, fill=BOTH, padx=2)
         stat_list = ['count', 'frequency', 'proportion', 'percent', 'density']
         self.stat = tk.StringVar(value=stat_list[0])
-        w = tk.Label(master, text="Stats.")
+        w = ttk.Label(master, text="Stats.")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Combobox(
             master, values=stat_list, textvariable=self.stat,
             width=14)
         w.pack(side=LEFT, padx=2)
         self.bins = tk.StringVar(value="Auto")
-        w = tk.Label(master, text="Bins")
+        w = ttk.Label(master, text="Bins")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.bins, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
         self.binwidth = tk.StringVar(value="Auto")
-        w = tk.Label(master, text="Bin Width")
+        w = ttk.Label(master, text="Bin Width")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.binwidth, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
@@ -129,26 +129,26 @@ class singleHistoDialog(SBDialog):
 
 class multiHistoDialog(singleHistoDialog):
     def createWidgets(self, m):
-        f = tk.LabelFrame(m, text='Data in one column')
+        f = ttk.LabelFrame(m, text='Data in one column')
         f.pack(side=TOP, fill=BOTH, padx=2)
         self.xvar = tk.StringVar(value="")
-        w = tk.Label(f, text="Data Col.")
+        w = ttk.Label(f, text="Data Col.")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.xvar,
             width=14)
         w.pack(side=LEFT, padx=2)
         self.grouping = tk.StringVar(value="")
-        w = tk.Label(f, text="Group Col.")
+        w = ttk.Label(f, text="Group Col.")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.grouping,
             width=14)
         w.pack(side=LEFT, padx=2)
 
-        f = tk.LabelFrame(m, text='Data in its own column')
+        f = ttk.LabelFrame(m, text='Data in its own column')
         f.pack(side=TOP, fill=BOTH, padx=2)
-        w = tk.Label(f, text="Overriding selections above"
+        w = ttk.Label(f, text="Overriding selections above"
                      + "\nESC to deselect.")  # ,
         #  anchor="e", justify=LEFT, wraplength=100)
         w.pack(side=LEFT, fill=X, padx=10)
@@ -157,11 +157,11 @@ class multiHistoDialog(singleHistoDialog):
             f, values=self.cols, width=20, label='columns')
         w.pack(side=LEFT, fill=X, padx=10)
 
-        master = tk.LabelFrame(m, text='Extended Features')
+        master = ttk.LabelFrame(m, text='Extended Features')
         master.pack(side=TOP, fill=BOTH, padx=2)
         multiple_list = ['layer', 'dodge', 'stack', 'fill']
         self.multiple = tk.StringVar(value=multiple_list[0])
-        w = tk.Label(master, text="Multiple")
+        w = ttk.Label(master, text="Multiple")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Combobox(
             master, values=multiple_list, textvariable=self.multiple,
@@ -169,18 +169,18 @@ class multiHistoDialog(singleHistoDialog):
         w.pack(side=LEFT, padx=2)
         element_list = ['bars', 'step', 'poly']
         self.element = tk.StringVar(value=element_list[0])
-        w = tk.Label(master, text="Element")
+        w = ttk.Label(master, text="Element")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Combobox(
             master, values=element_list, textvariable=self.element,
             width=5)
         w.pack(side=LEFT, padx=2)
         self.kde = tk.BooleanVar(value=False)
-        w = tk.Checkbutton(master, text='KDE',
+        w = ttk.Checkbutton(master, text='KDE',
                            variable=self.kde)
         w.pack(side=LEFT, padx=2, pady=2)
         self.kde_only = tk.BooleanVar(value=False)
-        w = tk.Checkbutton(master, text='KDE Only',
+        w = ttk.Checkbutton(master, text='KDE Only',
                            variable=self.kde_only)
         w.pack(side=LEFT, padx=2, pady=2)
 
@@ -256,27 +256,27 @@ class multiHistoDialog(singleHistoDialog):
 
 class xyHistoDialog(SBDialog):
     def createWidgets(self, m):
-        f = tk.LabelFrame(m, text='Data')
+        f = ttk.LabelFrame(m, text='Data')
         f.pack(side=TOP, fill=BOTH, padx=2)
         self.xvar = tk.StringVar(value="")
-        w = tk.Label(f, text="X Data Column")
+        w = ttk.Label(f, text="X Data Column")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.xvar,
             width=14)
         w.pack(side=LEFT, padx=2)
         self.yvar = tk.StringVar(value="")
-        w = tk.Label(f, text="Y Data Column")
+        w = ttk.Label(f, text="Y Data Column")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.yvar,
             width=14)
         w.pack(side=LEFT, padx=2)
 
-        f = tk.LabelFrame(m, text='Grouping Data (Optional)')
+        f = ttk.LabelFrame(m, text='Grouping Data (Optional)')
         f.pack(side=TOP, fill=BOTH, padx=2)
         self.hue = tk.StringVar(value="")
-        w = tk.Label(f, text="Hue Data Column")
+        w = ttk.Label(f, text="Hue Data Column")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.hue,
@@ -291,15 +291,15 @@ class xyHistoDialog(SBDialog):
         return
 
     def add_histo_setting(self, m):
-        master = tk.LabelFrame(m, text='Histogram Setting')
+        master = ttk.LabelFrame(m, text='Histogram Setting')
         master.pack(side=TOP, fill=BOTH, padx=2)
         self.bins = tk.StringVar(value="Auto")
-        w = tk.Label(master, text="Bins")
+        w = ttk.Label(master, text="Bins")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.bins, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
         self.binwidth = tk.StringVar(value="Auto")
-        w = tk.Label(master, text="Bin Width")
+        w = ttk.Label(master, text="Bin Width")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.binwidth, width=5)
         w.pack(side=LEFT, padx=2, pady=2)

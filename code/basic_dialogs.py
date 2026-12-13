@@ -12,7 +12,7 @@ from dist_fit import compare_dist
 
 class FitDistDialog(Dialogs):
     def createWidgets(self, m):
-        f = tk.LabelFrame(m, text='Data Col. Select')
+        f = ttk.LabelFrame(m, text='Data Col. Select')
         f.pack(side=TOP, fill=BOTH, padx=2)
         self.xvar = tk.StringVar(value="")
         w = ttk.Combobox(
@@ -35,11 +35,11 @@ class FitDistDialog(Dialogs):
                  ": Input values >=0",
                  ": Input values > 0"]
 
-        f = tk.LabelFrame(m, text='Models')
+        f = ttk.LabelFrame(m, text='Models')
         f.pack(side=TOP, fill=BOTH, padx=2)
         for i, name in enumerate(self.dists):
             self.picks[name] = tk.BooleanVar(value=False)
-            w = tk.Checkbutton(f, text=name + " " + notes[i],
+            w = ttk.Checkbutton(f, text=name + " " + notes[i],
                                variable=self.picks[name])
             w.pack(side=TOP, anchor=W)
         return
@@ -62,7 +62,7 @@ class FitDistDialog(Dialogs):
 
 class MultiDescribeDialog(Dialogs):
     def createWidgets(self, m):
-        f = tk.LabelFrame(m, text='Data')
+        f = ttk.LabelFrame(m, text='Data')
         f.pack(side=TOP, fill=BOTH, padx=2)
         w, self.grpvar = addListBox(
             f, values=self.cols, width=20, label='columns')
@@ -76,7 +76,7 @@ class MultiDescribeDialog(Dialogs):
                       "Range", "Interquartile Range",
                       "Skewness", "Kurtosis", "Mode", "N of Mode"]
 
-        f = tk.LabelFrame(m, text='Statistics')
+        f = ttk.LabelFrame(m, text='Statistics')
         f.pack(side=TOP, fill=BOTH, padx=2)
         for i, name in enumerate(self.names):
             self.picks[name] = tk.BooleanVar(value=True)
@@ -85,7 +85,7 @@ class MultiDescribeDialog(Dialogs):
                 master.pack(side=LEFT, padx=2)
             slave = ttk.Frame(master)
             slave.pack(side=TOP, fill=BOTH, padx=2, pady=2)
-            w = tk.Checkbutton(slave, text=name,
+            w = ttk.Checkbutton(slave, text=name,
                                variable=self.picks[name])
             w.pack(side=LEFT)
         return
@@ -125,7 +125,7 @@ class MultiDescribeDialog(Dialogs):
 class DescribeDialog(Dialogs):
     def createWidgets(self, m):
 
-        f = tk.LabelFrame(m, text='Stats Summary')
+        f = ttk.LabelFrame(m, text='Stats Summary')
         f.pack(side=TOP, fill=BOTH, padx=2)
         self.xvar = tk.StringVar(value="")
         w = ttk.Combobox(
@@ -135,7 +135,7 @@ class DescribeDialog(Dialogs):
 
         self.pct = tk.StringVar(
             value="100, 99.5, 97.5, 90, 75, 50,25, 10, 2.5, 0.5, 0")
-        f = tk.LabelFrame(m, text='Percentiles')
+        f = ttk.LabelFrame(m, text='Percentiles')
         f.pack(side=TOP, fill=BOTH, padx=2)
         w = ttk.Entry(f, textvariable=self.pct, width=35)
         w.pack(side=LEFT, padx=2)
@@ -158,17 +158,17 @@ class DescribeDialog(Dialogs):
 
 class NormTestDialog(Dialogs):
     def createWidgets(self, m):
-        f = tk.LabelFrame(m, text='Data Col. Select')
+        f = ttk.LabelFrame(m, text='Data Col. Select')
         f.pack(side=TOP, fill=BOTH, padx=2)
         self.xvar = tk.StringVar(value="")
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.xvar,
             width=14)
         w.pack(side=LEFT, padx=2)
-        f = tk.LabelFrame(m, text='Plot')
+        f = ttk.LabelFrame(m, text='Plot')
         f.pack(side=TOP, fill=BOTH, padx=2)
         self.qq = tk.BooleanVar(value=False)
-        w = tk.Checkbutton(f, text='Show QQ Plot',
+        w = ttk.Checkbutton(f, text='Show QQ Plot',
                            variable=self.qq)
         w.pack(side=LEFT, padx=2, pady=2)
         return
@@ -192,7 +192,7 @@ class NormTestDialog(Dialogs):
 
 class CIDialog(Dialogs):
     def createWidgets(self, m):
-        f = tk.LabelFrame(m, text='Data Col. Select')
+        f = ttk.LabelFrame(m, text='Data Col. Select')
         f.pack(side=TOP, fill=BOTH, padx=2)
         self.xvar = tk.StringVar(value="")
         w = ttk.Combobox(

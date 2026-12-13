@@ -117,6 +117,9 @@ def _bind_tip(widget, control, section, title):
 
     widget.bind('<Enter>', enter)
     widget.bind('<Leave>', tip.hidetip)
+    # A click (e.g. opening a combobox list) hides the tip; otherwise
+    # the list pops up over it and the tip is left showing behind.
+    widget.bind('<ButtonPress>', tip.hidetip, add='+')
 
 
 def attach_tooltips(top, title):

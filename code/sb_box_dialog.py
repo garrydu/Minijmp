@@ -11,26 +11,26 @@ from sb_boxplot import single_boxplot, multi_boxplot
 
 class singleBoxDialog(SBDialog):
     def createWidgets(self, m):
-        f = tk.LabelFrame(m, text='Data in one column')
+        f = ttk.LabelFrame(m, text='Data in one column')
         f.pack(side=TOP, fill=BOTH, padx=2)
         self.xvar = tk.StringVar(value="")
-        w = tk.Label(f, text="Data Col.")
+        w = ttk.Label(f, text="Data Col.")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.xvar,
             width=14)
         w.pack(side=LEFT, padx=2)
         self.grouping = tk.StringVar(value="")
-        w = tk.Label(f, text="Group Col.")
+        w = ttk.Label(f, text="Group Col.")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.grouping,
             width=14)
         w.pack(side=LEFT, padx=2)
 
-        f = tk.LabelFrame(m, text='Data in its own column')
+        f = ttk.LabelFrame(m, text='Data in its own column')
         f.pack(side=TOP, fill=BOTH, padx=2)
-        w = tk.Label(f, text="Overriding selections above"
+        w = ttk.Label(f, text="Overriding selections above"
                      + "\nESC to deselect.")  # ,
         w.pack(side=LEFT, fill=X, padx=10)
         f.pack(side=TOP, fill=BOTH, padx=2)
@@ -39,9 +39,9 @@ class singleBoxDialog(SBDialog):
         w.pack(side=LEFT, fill=X, padx=10)
 
         self.xlabel = tk.StringVar(value="")
-        master = tk.LabelFrame(m, text='X Axis')
+        master = ttk.LabelFrame(m, text='X Axis')
         master.pack(side=TOP, fill=BOTH, padx=2)
-        w = tk.Label(master, text="Label")
+        w = ttk.Label(master, text="Label")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.xlabel, width=15)
         w.pack(side=LEFT, padx=2, pady=2)
@@ -57,17 +57,17 @@ class singleBoxDialog(SBDialog):
         self.show_legend = tk.BooleanVar(value=False)
         self.ax_margin = tk.DoubleVar(value=0.1)
 
-        master = tk.LabelFrame(m, text='Plot Setting')
+        master = ttk.LabelFrame(m, text='Plot Setting')
         master.pack(side=TOP, fill=BOTH, padx=2)
-        w = tk.Checkbutton(master, text='Show Grid',
+        w = ttk.Checkbutton(master, text='Show Grid',
                            variable=self.grid)
         w.pack(side=LEFT, padx=2, pady=2)
-        w = tk.Checkbutton(master, text='Show Legend',
+        w = ttk.Checkbutton(master, text='Show Legend',
                            variable=self.show_legend)
         w.pack(side=LEFT, padx=2, pady=2)
         stat_list = ['Half', 'Full', '1/4']
         self.stat = tk.StringVar(value=stat_list[0])
-        w = tk.Label(master, text="Box Width")
+        w = ttk.Label(master, text="Box Width")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Combobox(
             master, values=stat_list, textvariable=self.stat,
@@ -83,33 +83,33 @@ class singleBoxDialog(SBDialog):
         return
 
     def add_box_settings(self, m):
-        master = tk.LabelFrame(m, text='Extended Features')
+        master = ttk.LabelFrame(m, text='Extended Features')
         master.pack(side=TOP, fill=BOTH, padx=2)
         self.swarm = tk.BooleanVar(value=False)
-        w = tk.Checkbutton(master, text='Swarm Dots',
+        w = ttk.Checkbutton(master, text='Swarm Dots',
                            variable=self.swarm)
         w.pack(side=LEFT, padx=2, pady=2)
         self.swarm_only = tk.BooleanVar(value=False)
-        w = tk.Checkbutton(master, text='Swarm Only',
+        w = ttk.Checkbutton(master, text='Swarm Only',
                            variable=self.swarm_only)
         w.pack(side=LEFT, padx=2, pady=2)
         self.flier = tk.BooleanVar(value=False)
-        w = tk.Checkbutton(master, text='Hide Fliers',
+        w = ttk.Checkbutton(master, text='Hide Fliers',
                            variable=self.flier)
         w.pack(side=LEFT, padx=2, pady=2)
         self.logY = tk.BooleanVar(value=False)
-        w = tk.Checkbutton(master, text='Log Y',
+        w = ttk.Checkbutton(master, text='Log Y',
                            variable=self.logY)
         w.pack(side=LEFT, padx=2, pady=2)
 
-        master = tk.LabelFrame(m, text='Professional Settings')
+        master = ttk.LabelFrame(m, text='Professional Settings')
         master.pack(side=TOP, fill=BOTH, padx=2)
         self.native = tk.BooleanVar(value=False)
-        w = tk.Checkbutton(master, text='Native X Scale',
+        w = ttk.Checkbutton(master, text='Native X Scale',
                            variable=self.native)
         w.pack(side=LEFT, padx=2, pady=2)
         self.whis = tk.StringVar(value="1.5")
-        w = tk.Label(master, text="Whisker Length or Percentiles")
+        w = ttk.Label(master, text="Whisker Length or Percentiles")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.whis, width=10)
         w.pack(side=LEFT, padx=2, pady=2)
@@ -141,16 +141,16 @@ class singleBoxDialog(SBDialog):
         return
 
     def add_y_refs(self, m):
-        master = tk.LabelFrame(m, text='Horizontal ref lines (optional)')
+        master = ttk.LabelFrame(m, text='Horizontal ref lines (optional)')
         master.pack(side=TOP, fill=BOTH, padx=2)
         self.yref = tk.StringVar(value="")
 
-        w = tk.Label(master, text="Y positions (sep by ,)")
+        w = ttk.Label(master, text="Y positions (sep by ,)")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.yref, width=15)
         w.pack(side=LEFT, padx=2, pady=2)
         self.yref_label = tk.BooleanVar(value=False)
-        w = tk.Checkbutton(master, text='Show Label',
+        w = ttk.Checkbutton(master, text='Show Label',
                            variable=self.yref_label)
         w.pack(side=LEFT, padx=2, pady=2)
 
@@ -218,27 +218,27 @@ class singleBoxDialog(SBDialog):
 
 class multiBoxDialog(singleBoxDialog):
     def createWidgets(self, m):
-        f = tk.LabelFrame(m, text='Data have to be stacked')
+        f = ttk.LabelFrame(m, text='Data have to be stacked')
         f.pack(side=TOP, fill=BOTH, padx=2)
         self.xvar = tk.StringVar(value="")
-        w = tk.Label(f, text="Data Col.")
+        w = ttk.Label(f, text="Data Col.")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.xvar,
             width=14)
         w.pack(side=LEFT, padx=2)
         self.grouping = tk.StringVar(value="")
-        w = tk.Label(f, text="Group Col.")
+        w = ttk.Label(f, text="Group Col.")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.grouping,
             width=14)
         w.pack(side=LEFT, padx=2)
 
-        f = tk.LabelFrame(m, text='Subgrouping')
+        f = ttk.LabelFrame(m, text='Subgrouping')
         f.pack(side=TOP, fill=BOTH, padx=2)
         self.hue = tk.StringVar(value="")
-        w = tk.Label(f, text="Subgrouping Col. (Hue)")
+        w = ttk.Label(f, text="Subgrouping Col. (Hue)")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.hue,
@@ -246,9 +246,9 @@ class multiBoxDialog(singleBoxDialog):
         w.pack(side=LEFT, padx=2)
 
         self.xlabel = tk.StringVar(value="")
-        master = tk.LabelFrame(m, text='X Axis')
+        master = ttk.LabelFrame(m, text='X Axis')
         master.pack(side=TOP, fill=BOTH, padx=2)
-        w = tk.Label(master, text="Label")
+        w = ttk.Label(master, text="Label")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.xlabel, width=15)
         w.pack(side=LEFT, padx=2, pady=2)
@@ -267,47 +267,47 @@ class multiBoxDialog(singleBoxDialog):
         return
 
     def add_box_settings(self, m):
-        master = tk.LabelFrame(m, text='Extended Features')
+        master = ttk.LabelFrame(m, text='Extended Features')
         master.pack(side=TOP, fill=BOTH, padx=2)
         self.swarm = tk.BooleanVar(value=False)
-        w = tk.Checkbutton(master, text='Swarm Dots',
+        w = ttk.Checkbutton(master, text='Swarm Dots',
                            variable=self.swarm)
         w.pack(side=LEFT, padx=2, pady=2)
         self.flier = tk.BooleanVar(value=False)
-        w = tk.Checkbutton(master, text='Hide Fliers',
+        w = ttk.Checkbutton(master, text='Hide Fliers',
                            variable=self.flier)
         w.pack(side=LEFT, padx=2, pady=2)
         self.logY = tk.BooleanVar(value=False)
-        w = tk.Checkbutton(master, text='Log Y Scale',
+        w = ttk.Checkbutton(master, text='Log Y Scale',
                            variable=self.logY)
         w.pack(side=LEFT, padx=2, pady=2)
 
-        master = tk.LabelFrame(m, text='Swarm Dots Setting')
+        master = ttk.LabelFrame(m, text='Swarm Dots Setting')
         master.pack(side=TOP, fill=BOTH, padx=2)
         self.swarm_only = tk.BooleanVar(value=False)
-        w = tk.Checkbutton(master, text='Swarm Only',
+        w = ttk.Checkbutton(master, text='Swarm Only',
                            variable=self.swarm_only)
         w.pack(side=LEFT, padx=2, pady=2)
         self.swarm_dodge = tk.BooleanVar(value=True)
-        w = tk.Checkbutton(master, text='Seperate',
+        w = ttk.Checkbutton(master, text='Seperate',
                            variable=self.swarm_dodge)
         w.pack(side=LEFT, padx=2, pady=2)
         # StringVar, not DoubleVar: get_box_settings falls back to 5 when the
         # text is not a positive number (DoubleVar.get() would raise).
         self.swarm_size = tk.StringVar(value="5")
-        w = tk.Label(master, text="Size")
+        w = ttk.Label(master, text="Size")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.swarm_size, width=15)
         w.pack(side=LEFT, padx=2, pady=2)
 
-        master = tk.LabelFrame(m, text='Professional Settings')
+        master = ttk.LabelFrame(m, text='Professional Settings')
         master.pack(side=TOP, fill=BOTH, padx=2)
         self.native = tk.BooleanVar(value=False)
-        w = tk.Checkbutton(master, text='Native X Scale',
+        w = ttk.Checkbutton(master, text='Native X Scale',
                            variable=self.native)
         w.pack(side=LEFT, padx=2, pady=2)
         self.whis = tk.StringVar(value="1.5")
-        w = tk.Label(master, text="Whisker Length or Percentiles")
+        w = ttk.Label(master, text="Whisker Length or Percentiles")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.whis, width=10)
         w.pack(side=LEFT, padx=2, pady=2)

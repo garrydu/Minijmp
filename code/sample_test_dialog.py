@@ -13,14 +13,14 @@ from proportion_test import prop_test_1sample, prop_2sample
 class Mean1SampleDialog(Dialogs):
     def createWidgets(self, m):
         """Create a set of grp-agg-func options together"""
-        #  w = tk.Label(
+        #  w = ttk.Label(
         #      m, anchor="e", justify=LEFT, wraplength=300,
         #      text="Calculated probability of the population where the samples came " +
         #      "from has its mean equal to the hypothesized mean. When hypothesized " +
         #      "standard deviation given, Z-test will be performed, otherwise, " +
         #      "t-test will be performed.")
         #  w.pack(side=TOP, fill=BOTH, padx=2)
-        f = tk.LabelFrame(m, text='Sample Values')
+        f = ttk.LabelFrame(m, text='Sample Values')
         f.pack(side=TOP, fill=BOTH, padx=2)
         self.xvar = tk.StringVar(value="")
         w = ttk.Combobox(
@@ -28,28 +28,28 @@ class Mean1SampleDialog(Dialogs):
             width=14)
         w.pack(side=LEFT, padx=2)
 
-        master = tk.LabelFrame(m, text='Summarized Data (Overriding)')
+        master = ttk.LabelFrame(m, text='Summarized Data (Overriding)')
         master.pack(side=TOP, fill=BOTH, padx=2)
         self.sample_mean = tk.StringVar(value="")
         self.sample_std = tk.StringVar(value="")
         self.sample_n = tk.StringVar(value="")
-        w = tk.Label(master, text="N")
+        w = ttk.Label(master, text="N")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.sample_n, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
-        w = tk.Label(master, text="Std Dev")
+        w = ttk.Label(master, text="Std Dev")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.sample_std, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
-        w = tk.Label(master, text="Mean")
+        w = ttk.Label(master, text="Mean")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.sample_mean, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
 
-        master = tk.LabelFrame(m, text='Hypothesis Test')
+        master = ttk.LabelFrame(m, text='Hypothesis Test')
         master.pack(side=TOP, fill=BOTH, padx=2)
         self.u0 = tk.StringVar(value="")
-        w = tk.Label(master, text="Mean")
+        w = ttk.Label(master, text="Mean")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.u0, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
@@ -88,7 +88,7 @@ class Mean1SampleDialog(Dialogs):
 
 class Mean1SampleZDialog(Dialogs):
     def createWidgets(self, m):
-        f = tk.LabelFrame(m, text='Sample Values')
+        f = ttk.LabelFrame(m, text='Sample Values')
         f.pack(side=TOP, fill=BOTH, padx=2)
         self.xvar = tk.StringVar(value="")
         w = ttk.Combobox(
@@ -96,30 +96,30 @@ class Mean1SampleZDialog(Dialogs):
             width=14)
         w.pack(side=LEFT, padx=2)
 
-        master = tk.LabelFrame(m, text='Summarized Data (Overriding)')
+        master = ttk.LabelFrame(m, text='Summarized Data (Overriding)')
         master.pack(side=TOP, fill=BOTH, padx=2)
         self.sample_mean = tk.StringVar(value="")
         self.sample_n = tk.StringVar(value="")
-        w = tk.Label(master, text="N")
+        w = ttk.Label(master, text="N")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.sample_n, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
-        w = tk.Label(master, text="Mean")
+        w = ttk.Label(master, text="Mean")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.sample_mean, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
 
-        master = tk.LabelFrame(m, text='Hypothesis Test')
+        master = ttk.LabelFrame(m, text='Hypothesis Test')
         master.pack(side=TOP, fill=BOTH, padx=2)
         self.u0 = tk.StringVar(value="")
         self.s0 = tk.StringVar(value="")
-        w = tk.Label(master, text="Mean")
+        w = ttk.Label(master, text="Mean")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.u0, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
-        master = tk.LabelFrame(m, text='Known Value')
+        master = ttk.LabelFrame(m, text='Known Value')
         master.pack(side=TOP, fill=BOTH, padx=2)
-        w = tk.Label(master, text="Std Dev")
+        w = ttk.Label(master, text="Std Dev")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.s0, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
@@ -163,7 +163,7 @@ class Mean1SampleZDialog(Dialogs):
 class Var1SampleDialog(Dialogs):
     def createWidgets(self, m):
         """Create a set of grp-agg-func options together"""
-        f = tk.LabelFrame(m, text='Sample Values')
+        f = ttk.LabelFrame(m, text='Sample Values')
         f.pack(side=TOP, fill=BOTH, padx=2)
         self.xvar = tk.StringVar(value="")
         w = ttk.Combobox(
@@ -171,23 +171,23 @@ class Var1SampleDialog(Dialogs):
             width=14)
         w.pack(side=LEFT, padx=2)
 
-        master = tk.LabelFrame(m, text='Summarized Data (Overriding)')
+        master = ttk.LabelFrame(m, text='Summarized Data (Overriding)')
         master.pack(side=TOP, fill=BOTH, padx=2)
         self.sample_n = tk.StringVar(value="")
         self.sample_std = tk.StringVar(value="")
-        w = tk.Label(master, text="N")
+        w = ttk.Label(master, text="N")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.sample_n, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
-        w = tk.Label(master, text="Std Dev")
+        w = ttk.Label(master, text="Std Dev")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.sample_std, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
 
-        master = tk.LabelFrame(m, text='Hypothesis Test')
+        master = ttk.LabelFrame(m, text='Hypothesis Test')
         master.pack(side=TOP, fill=BOTH, padx=2)
         self.s0 = tk.StringVar(value="")
-        w = tk.Label(master, text="Std Dev")
+        w = ttk.Label(master, text="Std Dev")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.s0, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
@@ -225,69 +225,69 @@ class Var1SampleDialog(Dialogs):
 class Mean2SampleDialog(Dialogs):
     def createWidgets(self, m):
         """Create a set of grp-agg-func options together"""
-        master = tk.LabelFrame(m, text='Sample Values')
+        master = ttk.LabelFrame(m, text='Sample Values')
         master.pack(side=TOP, fill=BOTH, padx=2)
         self.xvar = tk.StringVar(value="")
         self.yvar = tk.StringVar(value="")
-        w = tk.Label(master, text="Sample 1")
+        w = ttk.Label(master, text="Sample 1")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Combobox(
             master, values=self.cols, textvariable=self.xvar,
             width=14)
         w.pack(side=LEFT, padx=2)
-        w = tk.Label(master, text="Sample 2")
+        w = ttk.Label(master, text="Sample 2")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Combobox(
             master, values=self.cols, textvariable=self.yvar,
             width=14)
         w.pack(side=LEFT, padx=2)
 
-        f = tk.LabelFrame(m, text='Summarized Data (Overriding)')
+        f = ttk.LabelFrame(m, text='Summarized Data (Overriding)')
         f.pack(side=TOP, fill=BOTH, padx=2)
-        master = tk.LabelFrame(f, text='Sample 1')
+        master = ttk.LabelFrame(f, text='Sample 1')
         master.pack(side=TOP, fill=BOTH, padx=2)
         self.u1 = tk.StringVar(value="")
         self.s1 = tk.StringVar(value="")
         self.n1 = tk.StringVar(value="")
-        w = tk.Label(master, text="N")
+        w = ttk.Label(master, text="N")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.n1, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
-        w = tk.Label(master, text="Std Dev")
+        w = ttk.Label(master, text="Std Dev")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.s1, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
-        w = tk.Label(master, text="Mean (u1)")
+        w = ttk.Label(master, text="Mean (u1)")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.u1, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
-        master = tk.LabelFrame(f, text='Sample 2')
+        master = ttk.LabelFrame(f, text='Sample 2')
         master.pack(side=TOP, fill=BOTH, padx=2)
         self.u2 = tk.StringVar(value="")
         self.s2 = tk.StringVar(value="")
         self.n2 = tk.StringVar(value="")
-        w = tk.Label(master, text="N")
+        w = ttk.Label(master, text="N")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.n2, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
-        w = tk.Label(master, text="Std Dev")
+        w = ttk.Label(master, text="Std Dev")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.s2, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
-        w = tk.Label(master, text="Mean (u2)")
+        w = ttk.Label(master, text="Mean (u2)")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.u2, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
 
-        master = tk.LabelFrame(m, text='Hypothesis Test')
+        master = ttk.LabelFrame(m, text='Hypothesis Test')
         master.pack(side=TOP, fill=BOTH, padx=2)
         self.d0 = tk.StringVar(value="0")
-        w = tk.Label(master, text="u2 - u1 = ")
+        w = ttk.Label(master, text="u2 - u1 = ")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.d0, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
         self.pooled = tk.BooleanVar(value=False)
-        w = tk.Checkbutton(master, text=' Assume Equal Variances',
+        w = ttk.Checkbutton(master, text=' Assume Equal Variances',
                            variable=self.pooled)
         w.pack(side=LEFT, padx=2, pady=2)
 
@@ -331,28 +331,28 @@ class Mean2SampleDialog(Dialogs):
 
 class PairedTDialog(Dialogs):
     def createWidgets(self, m):
-        master = tk.LabelFrame(m, text='Sample Values')
+        master = ttk.LabelFrame(m, text='Sample Values')
         master.pack(side=TOP, fill=BOTH, padx=2)
         self.xvar = tk.StringVar(value="")
         self.yvar = tk.StringVar(value="")
-        w = tk.Label(master, text="Sample 1")
+        w = ttk.Label(master, text="Sample 1")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Combobox(
             master, values=self.cols, textvariable=self.xvar,
             width=14)
         w.pack(side=LEFT, padx=2)
-        w = tk.Label(master, text="Sample 2")
+        w = ttk.Label(master, text="Sample 2")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Combobox(
             master, values=self.cols, textvariable=self.yvar,
             width=14)
         w.pack(side=LEFT, padx=2)
 
-        master = tk.LabelFrame(
+        master = ttk.LabelFrame(
             m, text='Hypothesized mean of the differences')
         master.pack(side=TOP, fill=BOTH, padx=2)
         self.d0 = tk.StringVar(value="0")
-        w = tk.Label(master, text="Sample 1 - Sample 2")
+        w = ttk.Label(master, text="Sample 1 - Sample 2")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.d0, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
@@ -403,7 +403,7 @@ class PairedTDialog(Dialogs):
 
 class MultiVarDialog(Dialogs):
     def createWidgets(self, m):
-        f = tk.LabelFrame(m, text='Variables')
+        f = ttk.LabelFrame(m, text='Variables')
         f.pack(side=TOP, fill=BOTH, padx=2)
         w, self.grpvar = addListBox(
             f, values=self.cols, width=20, label='columns')
@@ -444,38 +444,38 @@ class MultiVarDialog(Dialogs):
 
 class Prop1SDialog(Dialogs):
     def createWidgets(self, m):
-        f = tk.LabelFrame(m, text='Sample Values')
+        f = ttk.LabelFrame(m, text='Sample Values')
         f.pack(side=TOP, fill=BOTH, padx=2)
-        w = tk.Label(f, text="Sample")
+        w = ttk.Label(f, text="Sample")
         w.pack(side=LEFT, fill=X, padx=2)
         self.xvar = tk.StringVar(value="")
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.xvar,
             width=14)
         w.pack(side=LEFT, padx=2)
-        w = tk.Label(f, text="Name of Event")
+        w = ttk.Label(f, text="Name of Event")
         w.pack(side=LEFT, fill=X, padx=2)
         self.event_name = tk.StringVar(value="")
         w = ttk.Entry(f, textvariable=self.event_name, width=15)
         w.pack(side=LEFT, padx=2, pady=2)
 
-        master = tk.LabelFrame(m, text='Summarized Data (Overriding)')
+        master = ttk.LabelFrame(m, text='Summarized Data (Overriding)')
         master.pack(side=TOP, fill=BOTH, padx=2)
         self.ttl_cnt = tk.StringVar(value="")
         self.event_cnt = tk.StringVar(value="")
-        w = tk.Label(master, text="Number of events")
+        w = ttk.Label(master, text="Number of events")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.event_cnt, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
-        w = tk.Label(master, text="Number of trials")
+        w = ttk.Label(master, text="Number of trials")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.ttl_cnt, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
 
-        master = tk.LabelFrame(m, text='Hypothesis Test')
+        master = ttk.LabelFrame(m, text='Hypothesis Test')
         master.pack(side=TOP, fill=BOTH, padx=2)
         self.p0 = tk.DoubleVar(value=0.5)
-        w = tk.Label(master, text="Hypothesized proportion")
+        w = ttk.Label(master, text="Hypothesized proportion")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.p0, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
@@ -510,24 +510,24 @@ class Prop1SDialog(Dialogs):
 
 class Prop2SDialog(Dialogs):
     def createWidgets(self, m):
-        f = tk.LabelFrame(m, text='Sample 1')
+        f = ttk.LabelFrame(m, text='Sample 1')
         f.pack(side=TOP, fill=BOTH, padx=2)
         self.xvar = tk.StringVar(value="")
-        w = tk.Label(f, text="Col.")
+        w = ttk.Label(f, text="Col.")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.xvar,
             width=14)
         w.pack(side=LEFT, padx=2)
         self.event_name = tk.StringVar(value="")
-        w = tk.Label(f, text="Name of Event")
+        w = ttk.Label(f, text="Name of Event")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(f, textvariable=self.event_name, width=15)
         w.pack(side=LEFT, padx=2, pady=2)
 
-        f = tk.LabelFrame(m, text='Sample 2')
+        f = ttk.LabelFrame(m, text='Sample 2')
         f.pack(side=TOP, fill=BOTH, padx=2)
-        w = tk.Label(f, text="Col.")
+        w = ttk.Label(f, text="Col.")
         w.pack(side=LEFT, fill=X, padx=2)
         self.yvar = tk.StringVar(value="")
         w = ttk.Combobox(
@@ -535,33 +535,33 @@ class Prop2SDialog(Dialogs):
             width=14)
         w.pack(side=LEFT, padx=2)
         self.event_name2 = tk.StringVar(value="")
-        w = tk.Label(f, text="Name of Event")
+        w = ttk.Label(f, text="Name of Event")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(f, textvariable=self.event_name2, width=15)
         w.pack(side=LEFT, padx=2, pady=2)
 
-        master = tk.LabelFrame(m, text='Summarized Sample 1 (Overriding)')
+        master = ttk.LabelFrame(m, text='Summarized Sample 1 (Overriding)')
         master.pack(side=TOP, fill=BOTH, padx=2)
         self.ttl_cnt = tk.StringVar(value="")
         self.event_cnt = tk.StringVar(value="")
-        w = tk.Label(master, text="Number of events")
+        w = ttk.Label(master, text="Number of events")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.event_cnt, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
-        w = tk.Label(master, text="Number of trials")
+        w = ttk.Label(master, text="Number of trials")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.ttl_cnt, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
 
-        master = tk.LabelFrame(m, text='Summarized Sample 2 (Overriding)')
+        master = ttk.LabelFrame(m, text='Summarized Sample 2 (Overriding)')
         master.pack(side=TOP, fill=BOTH, padx=2)
         self.ttl_cnt2 = tk.StringVar(value="")
         self.event_cnt2 = tk.StringVar(value="")
-        w = tk.Label(master, text="Number of events")
+        w = ttk.Label(master, text="Number of events")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.event_cnt2, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
-        w = tk.Label(master, text="Number of trials")
+        w = ttk.Label(master, text="Number of trials")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.ttl_cnt2, width=5)
         w.pack(side=LEFT, padx=2, pady=2)

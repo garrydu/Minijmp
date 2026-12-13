@@ -111,16 +111,16 @@ class SBDialog(Dialogs):
         return
 
     def add_y_refs(self, m):
-        master = tk.LabelFrame(m, text='Horizontal ref lines (optional)')
+        master = ttk.LabelFrame(m, text='Horizontal ref lines (optional)')
         master.pack(side=TOP, fill=BOTH, padx=2)
         self.yref = tk.StringVar(value="")
 
-        w = tk.Label(master, text="Y positions (sep by ,)")
+        w = ttk.Label(master, text="Y positions (sep by ,)")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.yref, width=15)
         w.pack(side=LEFT, padx=2, pady=2)
         self.yref_label = tk.BooleanVar(value=False)
-        w = tk.Checkbutton(master, text='Show Label',
+        w = ttk.Checkbutton(master, text='Show Label',
                            variable=self.yref_label)
         w.pack(side=LEFT, padx=2, pady=2)
 
@@ -136,9 +136,9 @@ class SBDialog(Dialogs):
             "RdYlGn", "Spectral"
         ]
 
-        f = tk.LabelFrame(m, text='Color Palettes')
+        f = ttk.LabelFrame(m, text='Color Palettes')
         f.pack(side=TOP, fill=BOTH, padx=2)
-        w = tk.Label(f, text="Palettes")
+        w = ttk.Label(f, text="Palettes")
         w.pack(side=LEFT, fill=X, padx=2)
         # Dropdown menu to select a palette
         self.palette = tk.StringVar(value=palettes[0])

@@ -364,7 +364,28 @@ def dialog_style(master):
         style.theme_use('vista')
     elif plf == 'linux':
         style.theme_use('default')
+    # Labeled-frame titles in the normal text size and bold, so the
+    # sections stand out (aqua draws them small and light by default).
+    style.configure('TLabelframe.Label', font=_frame_title_font(master))
     return style
+
+
+def _frame_title_font(master):
+    """The bold section-title font, created once per Tk interpreter."""
+
+    import tkinter.font as tkfont
+    name = 'MiniJmpFrameTitle'
+    if name not in tkfont.names(master):
+        f = tkfont.nametofont('TkDefaultFont', root=master).actual()
+        # Keep a reference: tkinter deletes the named font when the
+        # Font object is garbage collected.
+        _frame_title_fonts.append(tkfont.Font(
+            master, name=name, exists=False, family=f['family'],
+            size=f['size'], weight='bold'))
+    return name
+
+
+_frame_title_fonts = []
 
 
 def system_is_dark():
@@ -726,6 +747,7 @@ class ToolTip(object):
             toolTip.hidetip(event)
         widget.bind('<Enter>', enter)
         widget.bind('<Leave>', leave)
+        widget.bind('<ButtonPress>', leave, add='+')  # hide on click
         return
 
 class ProgressDialog(Toplevel):

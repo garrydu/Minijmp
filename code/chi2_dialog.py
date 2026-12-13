@@ -12,30 +12,30 @@ from chi_sq import chi_square
 
 class Chi2TableDialog(Dialogs):
     def createWidgets(self, m):
-        f = tk.LabelFrame(m, text='Raw Data (categorical values)')
+        f = ttk.LabelFrame(m, text='Raw Data (categorical values)')
         f.pack(side=TOP, fill=BOTH, padx=2, pady=2)
         self.xvar = tk.StringVar(value="")
         self.yvar = tk.StringVar(value="")
-        w = tk.Label(f, text="Rows")
+        w = ttk.Label(f, text="Rows")
         w.pack(side=LEFT, fill=X, padx=2, pady=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.xvar,
             width=14)
         w.pack(side=LEFT, padx=2, pady=2)
-        w = tk.Label(f, text="Columns")
+        w = ttk.Label(f, text="Columns")
         w.pack(side=LEFT, fill=X, padx=2, pady=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.yvar,
             width=14)
         w.pack(side=LEFT, padx=2, pady=2)
 
-        f = tk.LabelFrame(m, text='Summarized in a 2 way table (overriding)')
+        f = ttk.LabelFrame(m, text='Summarized in a 2 way table (overriding)')
         f.pack(side=TOP, fill=BOTH, padx=2)
         w, self.grpvar = addListBox(
             f, values=self.cols, width=20, label='columns')
         w.pack(side=LEFT, fill=X, padx=10)
         self.rvar = tk.StringVar(value="")
-        w = tk.Label(f, text="Row labels (optional col.)")
+        w = ttk.Label(f, text="Row labels (optional col.)")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.rvar,
@@ -94,27 +94,27 @@ class Chi2TableDialog(Dialogs):
 
 class Chi2PropDialog(Dialogs):
     def createWidgets(self, m):
-        f = tk.LabelFrame(m, text='Raw Data (categorical values)')
+        f = ttk.LabelFrame(m, text='Raw Data (categorical values)')
         f.pack(side=TOP, fill=BOTH, padx=2, pady=2)
         self.xvar = tk.StringVar(value="")
-        w = tk.Label(f, text="Sample")
+        w = ttk.Label(f, text="Sample")
         w.pack(side=LEFT, fill=X, padx=2, pady=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.xvar,
             width=14)
         w.pack(side=LEFT, padx=2, pady=2)
 
-        f = tk.LabelFrame(m, text='Summarized counts (overriding)')
+        f = ttk.LabelFrame(m, text='Summarized counts (overriding)')
         f.pack(side=TOP, fill=BOTH, padx=2, pady=2)
         self.rvar = tk.StringVar(value="")
-        w = tk.Label(f, text="Levels")
+        w = ttk.Label(f, text="Levels")
         w.pack(side=LEFT, fill=X, padx=2, pady=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.rvar,
             width=14)
         w.pack(side=LEFT, padx=2, pady=2)
         self.cnt = tk.StringVar(value="")
-        w = tk.Label(f, text="Counts")
+        w = ttk.Label(f, text="Counts")
         w.pack(side=LEFT, fill=X, padx=2, pady=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.cnt,

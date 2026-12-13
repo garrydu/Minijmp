@@ -15,7 +15,7 @@ class comboNEntries:
                  entry_name_list, master_frame):
         f = ttk.Frame(master_frame)
         f.pack(side=TOP, padx=2, pady=2)
-        w = tk.Label(f, text=combo_name)
+        w = ttk.Label(f, text=combo_name)
         w.pack(side=LEFT, padx=2)
         self.combo_select = tk.StringVar(value=combo_list[0])
         self.combo = ttk.Combobox(
@@ -31,7 +31,7 @@ class comboNEntries:
             entry["input"] = tk.StringVar(value="")
             f = ttk.Frame(master_frame)
             f.pack(side=TOP, padx=2, pady=2)
-            w = tk.Label(f, text=label)
+            w = ttk.Label(f, text=label)
             w.pack(side=LEFT, padx=2)
             entry["label"] = w
             w = ttk.Entry(f, textvariable=entry["input"], width=10)
@@ -77,16 +77,16 @@ class displayProbDialog(SBDialog):
                              ["Scale mu", "Shape sigma"],
                              ["Degrees of freedom"],
                              ["Number of trials", "Event probability"], ["Mean"]]
-        f = tk.LabelFrame(m, text='Distribution')
+        f = ttk.LabelFrame(m, text='Distribution')
         f.pack(side=TOP, fill=BOTH, padx=2)
         self.dist = comboNEntries("Distribution",
                                   self.dist_list, self.dist_entries, f)
 
-        f = tk.LabelFrame(m, text='Show the area corresponding to the following')
+        f = ttk.LabelFrame(m, text='Show the area corresponding to the following')
         f.pack(side=TOP, fill=BOTH, padx=2)
         master = ttk.Frame(f)
         master.pack(side=TOP, padx=2, pady=2)
-        w = tk.Label(master, text="A specified probability")
+        w = ttk.Label(master, text="A specified probability")
         w.pack(side=LEFT, padx=2)
         self.P = tk.StringVar(value="")
         w = ttk.Entry(master, textvariable=self.P, width=10)
@@ -94,14 +94,14 @@ class displayProbDialog(SBDialog):
 
         master = ttk.Frame(f)
         master.pack(side=TOP, padx=2, pady=2)
-        w = tk.Label(master, text="A specified x value (overriding)")
+        w = ttk.Label(master, text="A specified x value (overriding)")
         w.pack(side=LEFT, padx=2)
         self.X = tk.StringVar(value="")
         w = ttk.Entry(master, textvariable=self.X, width=10)
         w.pack(side=LEFT, padx=2, pady=2)
 
         self.plot_out = tk.BooleanVar(value=True)
-        w = tk.Checkbutton(f, text='Show Plot',
+        w = ttk.Checkbutton(f, text='Show Plot',
                            variable=self.plot_out)
         w.pack(side=TOP, padx=2, pady=2)
         return
@@ -140,11 +140,11 @@ class displayProb2xDialog(SBDialog):
                              ["Scale mu", "Shape sigma"],
                              ["Degrees of freedom"],
                              ["Number of trials", "Event probability"], ["Mean"]]
-        f = tk.LabelFrame(m, text='Distribution 1')
+        f = ttk.LabelFrame(m, text='Distribution 1')
         f.pack(side=TOP, fill=BOTH, padx=2)
         self.dist1 = comboNEntries("Distribution",
                                    self.dist_list, self.dist_entries, f)
-        f = tk.LabelFrame(m, text='Distribution 2')
+        f = ttk.LabelFrame(m, text='Distribution 2')
         f.pack(side=TOP, fill=BOTH, padx=2)
         self.dist2 = comboNEntries("Distribution",
                                    self.dist_list, self.dist_entries, f)

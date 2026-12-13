@@ -11,26 +11,26 @@ from sbplot_dialog import SBDialog
 
 class countPlotDialog(singleBoxDialog):
     def createWidgets(self, m):
-        f = tk.LabelFrame(m, text='Data in one column')
+        f = ttk.LabelFrame(m, text='Data in one column')
         f.pack(side=TOP, fill=BOTH, padx=2)
         self.xvar = tk.StringVar(value="")
-        w = tk.Label(f, text="Data Col.")
+        w = ttk.Label(f, text="Data Col.")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.xvar,
             width=14)
         w.pack(side=LEFT, padx=2)
         self.grouping = tk.StringVar(value="")
-        w = tk.Label(f, text="Group Col.(optional)")
+        w = ttk.Label(f, text="Group Col.(optional)")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.grouping,
             width=14)
         w.pack(side=LEFT, padx=2)
 
-        f = tk.LabelFrame(m, text='Data in its own column')
+        f = ttk.LabelFrame(m, text='Data in its own column')
         f.pack(side=TOP, fill=BOTH, padx=2)
-        w = tk.Label(f, text="Overriding selections above"
+        w = ttk.Label(f, text="Overriding selections above"
                      + "\nESC to deselect.")  # ,
         #  anchor="e", justify=LEFT, wraplength=100)
         w.pack(side=LEFT, fill=X, padx=10)
@@ -40,15 +40,15 @@ class countPlotDialog(singleBoxDialog):
         w.pack(side=LEFT, fill=X, padx=10)
 
         self.xlabel = tk.StringVar(value="")
-        master = tk.LabelFrame(m, text='Plot Settings')
+        master = ttk.LabelFrame(m, text='Plot Settings')
         master.pack(side=TOP, fill=BOTH, padx=2)
-        w = tk.Label(master, text="Label")
+        w = ttk.Label(master, text="Label")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.xlabel, width=15)
         w.pack(side=LEFT, padx=2, pady=2)
         stat_list = ['count', 'probability', 'proportion', 'percent']
         self.stat = tk.StringVar(value=stat_list[0])
-        w = tk.Label(master, text="Stats.")
+        w = ttk.Label(master, text="Stats.")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Combobox(
             master, values=stat_list, textvariable=self.stat,
@@ -66,12 +66,12 @@ class countPlotDialog(singleBoxDialog):
         self.show_legend = tk.BooleanVar(value=False)
         self.ax_margin = tk.DoubleVar(value=0.1)
 
-        master = tk.LabelFrame(m, text='Plot Setting')
+        master = ttk.LabelFrame(m, text='Plot Setting')
         master.pack(side=TOP, fill=BOTH, padx=2)
-        w = tk.Checkbutton(master, text='Show Grid',
+        w = ttk.Checkbutton(master, text='Show Grid',
                            variable=self.grid)
         w.pack(side=LEFT, padx=2, pady=2)
-        w = tk.Checkbutton(master, text='Show Legend',
+        w = ttk.Checkbutton(master, text='Show Legend',
                            variable=self.show_legend)
         w.pack(side=LEFT, padx=2, pady=2)
         return
@@ -135,26 +135,26 @@ class countPlotDialog(singleBoxDialog):
 
 class linePlotDialog(SBDialog):
     def createWidgets(self, m):
-        f = tk.LabelFrame(m, text='Y Data in one column')
+        f = ttk.LabelFrame(m, text='Y Data in one column')
         f.pack(side=TOP, fill=BOTH, padx=2)
         self.xvar = tk.StringVar(value="")
-        w = tk.Label(f, text="Y Data Col.")
+        w = ttk.Label(f, text="Y Data Col.")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.xvar,
             width=14)
         w.pack(side=LEFT, padx=2)
         self.grouping = tk.StringVar(value="")
-        w = tk.Label(f, text="Group Col.(optional)")
+        w = ttk.Label(f, text="Group Col.(optional)")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.grouping,
             width=14)
         w.pack(side=LEFT, padx=2)
 
-        f = tk.LabelFrame(m, text='Y Data in its own column')
+        f = ttk.LabelFrame(m, text='Y Data in its own column')
         f.pack(side=TOP, fill=BOTH, padx=2)
-        w = tk.Label(f, text="Overriding selections above"
+        w = ttk.Label(f, text="Overriding selections above"
                      + "\nESC to deselect.")  # ,
         #  anchor="e", justify=LEFT, wraplength=100)
         w.pack(side=LEFT, fill=X, padx=10)
@@ -163,10 +163,10 @@ class linePlotDialog(SBDialog):
             f, values=self.cols, width=20, label='columns')
         w.pack(side=LEFT, fill=X, padx=10)
 
-        f = tk.LabelFrame(m, text='X Data')
+        f = ttk.LabelFrame(m, text='X Data')
         f.pack(side=TOP, fill=BOTH, padx=2)
         self.yvar = tk.StringVar(value="")
-        w = tk.Label(f, text="X Data Col.")
+        w = ttk.Label(f, text="X Data Col.")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.yvar,
@@ -240,26 +240,26 @@ class linePlotDialog(SBDialog):
 
 class dotPlotDialog(SBDialog):
     def createWidgets(self, m):
-        f = tk.LabelFrame(m, text='Y Data in one column')
+        f = ttk.LabelFrame(m, text='Y Data in one column')
         f.pack(side=TOP, fill=BOTH, padx=2)
         self.xvar = tk.StringVar(value="")
-        w = tk.Label(f, text="Y Data Col.")
+        w = ttk.Label(f, text="Y Data Col.")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.xvar,
             width=14)
         w.pack(side=LEFT, padx=2)
         self.grouping = tk.StringVar(value="")
-        w = tk.Label(f, text="Group Col.(optional)")
+        w = ttk.Label(f, text="Group Col.(optional)")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.grouping,
             width=14)
         w.pack(side=LEFT, padx=2)
 
-        f = tk.LabelFrame(m, text='Y Data in its own column')
+        f = ttk.LabelFrame(m, text='Y Data in its own column')
         f.pack(side=TOP, fill=BOTH, padx=2)
-        w = tk.Label(f, text="Overriding selections above"
+        w = ttk.Label(f, text="Overriding selections above"
                      + "\nESC to deselect.")  # ,
         #  anchor="e", justify=LEFT, wraplength=100)
         w.pack(side=LEFT, fill=X, padx=10)
@@ -268,10 +268,10 @@ class dotPlotDialog(SBDialog):
             f, values=self.cols, width=20, label='columns')
         w.pack(side=LEFT, fill=X, padx=10)
 
-        f = tk.LabelFrame(m, text='X Data')
+        f = ttk.LabelFrame(m, text='X Data')
         f.pack(side=TOP, fill=BOTH, padx=2)
         self.yvar = tk.StringVar(value="")
-        w = tk.Label(f, text="X Data Col.")
+        w = ttk.Label(f, text="X Data Col.")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.yvar,

@@ -19,25 +19,25 @@ class IMRDialog(Dialogs):
         return
 
     def ctrl_chart_setting(self, m):
-        f = tk.LabelFrame(m, text='Known Historical Parameters (optional)')
+        f = ttk.LabelFrame(m, text='Known Historical Parameters (optional)')
         f.pack(side=TOP, fill=BOTH, padx=2)
         self.mean = tk.StringVar(value="")
         self.sigma = tk.StringVar(value="")
 
-        w = tk.Label(f, text="Process Mean")
+        w = ttk.Label(f, text="Process Mean")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(f, textvariable=self.mean, width=15)
         w.pack(side=LEFT, padx=2, pady=2)
-        w = tk.Label(f, text="Process SD")
+        w = ttk.Label(f, text="Process SD")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(f, textvariable=self.sigma, width=15)
         w.pack(side=LEFT, padx=2, pady=2)
 
-        f = tk.LabelFrame(m, text='Misc.')
+        f = ttk.LabelFrame(m, text='Misc.')
         f.pack(side=TOP, fill=BOTH, padx=2)
         self.pooled_SD(f)
         self.all_lines = tk.BooleanVar(value=False)
-        w = tk.Checkbutton(f, text='All SD lines',
+        w = ttk.Checkbutton(f, text='All SD lines',
                            variable=self.all_lines)
         w.pack(side=LEFT, padx=2, pady=2)
 
@@ -45,24 +45,24 @@ class IMRDialog(Dialogs):
 
     def pooled_SD(self, m):
         self.pooled = tk.BooleanVar(value=False)
-        w = tk.Checkbutton(m, text='Pooled SD',
+        w = ttk.Checkbutton(m, text='Pooled SD',
                            variable=self.pooled)
         w.pack(side=LEFT, padx=2, pady=2)
         w.config(state="disabled")
         return
 
     def input_data(self, m):
-        f = tk.LabelFrame(m, text='Input Column')
+        f = ttk.LabelFrame(m, text='Input Column')
         f.pack(side=TOP, fill=BOTH, padx=2)
         self.xvar = tk.StringVar(value="")
-        w = tk.Label(f, text="Values")
+        w = ttk.Label(f, text="Values")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.xvar,
             width=14)
         w.pack(side=LEFT, padx=2)
         self.mr_range = tk.IntVar(value=2)
-        w = tk.Label(f, text="Moving Range")
+        w = ttk.Label(f, text="Moving Range")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(f, textvariable=self.mr_range, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
@@ -81,12 +81,12 @@ class IMRDialog(Dialogs):
         return
 
     def y_refs(self, m, label1=None, label2=None):
-        master = tk.LabelFrame(m, text='Y ref lines (optional)')
+        master = ttk.LabelFrame(m, text='Y ref lines (optional)')
         master.pack(side=TOP, fill=BOTH, padx=2)
         self.y1ref = tk.StringVar(value=label1)
         self.y2ref = tk.StringVar(value=label2)
 
-        w = tk.Label(master, text="Y positions (sep by ,)")
+        w = ttk.Label(master, text="Y positions (sep by ,)")
         w.pack(side=LEFT, fill=X, padx=2)
         if label1 is None:
             w = ttk.Entry(master, textvariable=self.y2ref, width=13)
@@ -95,19 +95,19 @@ class IMRDialog(Dialogs):
         w.pack(side=LEFT, padx=2, pady=2)
         if label2 is None or label1 is None:
             return
-        w = tk.Label(master, text="Y pos for chart 2")
+        w = ttk.Label(master, text="Y pos for chart 2")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.y2ref, width=13)
         w.pack(side=LEFT, padx=2, pady=2)
         return
 
     def y_options(self, m, label1=None, label2=None):
-        master = tk.LabelFrame(m, text='Y axis setting (optional)')
+        master = ttk.LabelFrame(m, text='Y axis setting (optional)')
         master.pack(side=TOP, fill=BOTH, padx=2)
         self.y1label = tk.StringVar(value=label1)
         self.y2label = tk.StringVar(value=label2)
 
-        w = tk.Label(master, text="Y Label")
+        w = ttk.Label(master, text="Y Label")
         w.pack(side=LEFT, fill=X, padx=2)
         if label1 is None:
             w = ttk.Entry(master, textvariable=self.y2label, width=15)
@@ -116,36 +116,36 @@ class IMRDialog(Dialogs):
         w.pack(side=LEFT, padx=2, pady=2)
         if label2 is None or label1 is None:
             return
-        w = tk.Label(master, text="Y Label for chart 2")
+        w = ttk.Label(master, text="Y Label for chart 2")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(master, textvariable=self.y2label, width=15)
         w.pack(side=LEFT, padx=2, pady=2)
         return
 
     def x_options(self, m):
-        master = tk.LabelFrame(m, text='X axis setting (optional)')
+        master = ttk.LabelFrame(m, text='X axis setting (optional)')
         master.pack(side=TOP, fill=BOTH, padx=2)
         self.max_x_labels = tk.DoubleVar(value=25)
         self.xlabel = tk.StringVar(value="")
         self.xlabelID = tk.StringVar(value="")
 
-        slave = tk.Frame(master)
+        slave = ttk.Frame(master)
         slave.pack(side=TOP, fill=X)
-        w = tk.Label(slave, text="X Label")
+        w = ttk.Label(slave, text="X Label")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(slave, textvariable=self.xlabel, width=15)
         w.pack(side=LEFT, padx=2, pady=2)
 
-        w = tk.Label(slave, text="Axes Label Col.")
+        w = ttk.Label(slave, text="Axes Label Col.")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Combobox(
             slave, values=self.cols, textvariable=self.xlabelID,
             width=14)
         w.pack(side=LEFT, padx=2)
-        slave = tk.Frame(master)
+        slave = ttk.Frame(master)
         slave.pack(side=TOP, fill=X)
         #  slave.pack(side=TOP)
-        w = tk.Label(slave, text="Max Axes Labels")
+        w = ttk.Label(slave, text="Max Axes Labels")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(slave, textvariable=self.max_x_labels, width=15)
         w.pack(side=LEFT, padx=2, pady=2)
@@ -220,10 +220,10 @@ class IMRDialog(Dialogs):
 
 class IDialog(IMRDialog):
     def input_data(self, m):
-        f = tk.LabelFrame(m, text='Input Column')
+        f = ttk.LabelFrame(m, text='Input Column')
         f.pack(side=TOP, fill=BOTH, padx=2)
         self.xvar = tk.StringVar(value="")
-        w = tk.Label(f, text="Values")
+        w = ttk.Label(f, text="Values")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.xvar,
@@ -271,31 +271,31 @@ class MRDialog(IMRDialog):
 class XBRDialog(IMRDialog):
     def pooled_SD(self, m):
         self.pooled = tk.BooleanVar(value=False)
-        w = tk.Checkbutton(m, text='Pooled SD',
+        w = ttk.Checkbutton(m, text='Pooled SD',
                            variable=self.pooled)
         w.pack(side=LEFT, padx=2, pady=2)
         #  w.config(state="disabled")
         return
 
     def input_data(self, m):
-        f = tk.LabelFrame(m, text='Input Column')
+        f = ttk.LabelFrame(m, text='Input Column')
         f.pack(side=TOP, fill=BOTH, padx=2)
         self.xvar = tk.StringVar(value="")
-        w = tk.Label(f, text="Values")
+        w = ttk.Label(f, text="Values")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.xvar,
             width=14)
         w.pack(side=LEFT, padx=2)
-        ff = tk.LabelFrame(f, text='Grouping By')
+        ff = ttk.LabelFrame(f, text='Grouping By')
         ff.pack(side=RIGHT, fill=X, padx=2)
         self.gsize = tk.StringVar(value="")
         self.gid = tk.StringVar(value="")
-        w = tk.Label(ff, text="Size")
+        w = ttk.Label(ff, text="Size")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(ff, textvariable=self.gsize, width=5)
         w.pack(side=LEFT, padx=2, pady=2)
-        w = tk.Label(ff, text="ID Col.")
+        w = ttk.Label(ff, text="ID Col.")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Combobox(
             ff, values=self.cols, textvariable=self.gid,
@@ -391,10 +391,10 @@ class NPDialog(IMRDialog):
     y_label = "Y, n Defective"
 
     def input_data(self, m):
-        f = tk.LabelFrame(m, text='Input Column')
+        f = ttk.LabelFrame(m, text='Input Column')
         f.pack(side=TOP, fill=BOTH, padx=2)
         self.xvar = tk.StringVar(value="")
-        w = tk.Label(f, text=self.y_label)
+        w = ttk.Label(f, text=self.y_label)
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.xvar,
@@ -402,15 +402,15 @@ class NPDialog(IMRDialog):
         w.pack(side=LEFT, padx=2)
         # Sample size: one number for every subgroup, or a column with
         # each subgroup's own size (the column wins when chosen).
-        ff = tk.LabelFrame(f, text=self.n_title)
+        ff = ttk.LabelFrame(f, text=self.n_title)
         ff.pack(side=RIGHT, fill=X, padx=2)
         self.N = tk.StringVar(value=self.n_default)
         self.Ncol = tk.StringVar(value="")
-        w = tk.Label(ff, text="Size")
+        w = ttk.Label(ff, text="Size")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(ff, textvariable=self.N, width=6)
         w.pack(side=LEFT, padx=2, pady=2)
-        w = tk.Label(ff, text="Size Col.")
+        w = ttk.Label(ff, text="Size Col.")
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Combobox(
             ff, values=self.cols, textvariable=self.Ncol,
@@ -531,10 +531,10 @@ class CDialog(NPDialog):
     y_label = "Y, n Defects"
 
     def input_data(self, m):
-        f = tk.LabelFrame(m, text='Input Column')
+        f = ttk.LabelFrame(m, text='Input Column')
         f.pack(side=TOP, fill=BOTH, padx=2)
         self.xvar = tk.StringVar(value="")
-        w = tk.Label(f, text=self.y_label)
+        w = ttk.Label(f, text=self.y_label)
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.xvar,
