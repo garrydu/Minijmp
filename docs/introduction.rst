@@ -16,14 +16,14 @@ Minijmp is a free, open-source program that functions similarly to Minitab Expre
 Current Features
 ----------------
 
-The software was developed based on `PandasTable <https://github.com/dmnfarrell/pandastable>`_ (by D. Farrell), utilizing its spreadsheet UI and DataFrame backend. Minijmp replicates approximately 70% of Minitab Express's statistical functions (Ver. 0.2) and includes features like orthogonal regression, GRR, and Cpk calculations. It also has JMP features I like, such as the comparison of means under JMP ANOVA, and Hoeffding's D correlation.
+The software was developed based on `PandasTable <https://github.com/dmnfarrell/pandastable>`_ (by D. Farrell), utilizing its spreadsheet UI and DataFrame backend. Minijmp replicates approximately 70% of Minitab Express's statistical functions (Ver. |version|) and includes features like orthogonal regression, GRR, and Cpk calculations. It also has JMP features I like, such as the comparison of means under JMP ANOVA, and Hoeffding's D correlation.
 
 All mathematical calculations have been calibrated against both Minitab and JMP. Since these software packages sometimes produce different results (e.g., in variance tests), Minijmp either:
 
 - Provides options to choose between different algorithms, or
 - Follows one software's approach and notes which one it follows
 
-A quick overview of available functions (as of version 0.2) is shown below. More functions will be added after documentation and help files are completed.
+A quick overview of available functions (as of version |version|) is shown below. More functions will be added after documentation and help files are completed.
 
 .. image:: images/menu.gif
    :alt: Menu Screenshot
