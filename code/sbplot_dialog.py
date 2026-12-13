@@ -6,7 +6,7 @@ import numpy as np
 import seaborn as sb
 ########### Own Modules ###########
 from dialog import Dialogs
-from utilities import get_number, is_void, grouping_by_labels, transpose_2D_list, number_list
+from utilities import get_number, is_void, grouping_by_labels, transpose_2D_list
 
 
 class SBDialog(Dialogs):

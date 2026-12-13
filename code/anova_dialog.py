@@ -2,12 +2,11 @@ from tkinter import ttk
 import tkinter as tk
 from tkinter import TOP, LEFT, X, BOTH
 from numpy import nan
-from pandas import DataFrame as DF
 ###################################
 #  from pandastable_local.dialogs import addListBox
 ########### Own Modules ###########
 from dialog import Dialogs, addListBox
-from utilities import number_list, stack_df_num_cols, is_void, group_df_to_list, hash_combined, is_number
+from utilities import number_list, stack_df_num_cols, group_df_to_list, hash_combined, is_number
 from one_way_ANOVA import one_way_anova, JMP_ANOVA_t_test
 from two_way_anova import two_way_anova
 from sb_misc import interval_plot

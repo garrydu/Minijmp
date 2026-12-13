@@ -1,4 +1,4 @@
-from tkinter import Frame, Menu, BOTH, Toplevel, END, Tk, PhotoImage
+from tkinter import Frame, Menu, BOTH, Toplevel, END, Tk
 from PIL import Image, ImageTk
 import pickle
 import os

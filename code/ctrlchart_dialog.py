@@ -6,7 +6,7 @@ from tkinter import TOP, LEFT, X, BOTH, RIGHT
 #  from pandastable_local.dialogs import addListBox
 ########### Own Modules ###########
 from dialog import Dialogs
-from utilities import is_number, number_list, filter_voids, grouping_by_labels, get_number, is_void
+from utilities import is_number, number_list, filter_voids, get_number, is_void
 from control_chart import x_plot, p_np_plot, cu_plot
 
 

@@ -1,5 +1,4 @@
 from tkinter import Toplevel, Label, CENTER, LEFT
-import tkinter as tk
 import pandas as pd
 import matplotlib
 import scipy

@@ -1,7 +1,7 @@
 from pandastable_local.dialogs import (
     BaseDialog, EasyListbox, FindReplaceDialog,
     apply_dialog_theme, dialog_style, listbox_colors)
-from tkinter import Frame, TOP, LEFT, X, BOTH, Listbox, Scrollbar, VERTICAL, N, S, E, W, END, EXTENDED
+from tkinter import TOP, LEFT, X, BOTH, Listbox, VERTICAL, N, S, E, W, END, EXTENDED
 from tkinter import ttk
 import tkinter as tk
 import numpy as np
