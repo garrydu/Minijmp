@@ -367,9 +367,6 @@ def dialog_style(master):
     # Labeled-frame titles in the normal text size and bold, so the
     # sections stand out (aqua draws them small and light by default).
     style.configure('TLabelframe.Label', font=_frame_title_font(master))
-    # A little room between a frame's border and its controls; aqua
-    # otherwise puts them right against the left edge.
-    style.configure('TLabelframe', padding=(4, 2, 4, 2))
     return style
 
 
