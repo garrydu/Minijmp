@@ -7,7 +7,7 @@ CHANGES
 0.2.0
 ------
 
-First version with standalone programs: every push to main builds Windows, macOS and Linux (x64 and ARM64) packages with GitHub Actions (nightly pre-release), and a v* tag publishes a release. No Python installation needed to run them. Packaged builds keep their settings in ~/.minijmp.
+First version with standalone programs: every push to main builds Windows (x64), macOS and Linux (x64 and ARM64) packages with GitHub Actions (nightly pre-release), and a v* tag publishes a release. No Python installation needed to run them. Packaged builds keep their settings in ~/.minijmp.
 
 ------
 0.1.0

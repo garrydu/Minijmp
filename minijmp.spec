@@ -56,7 +56,7 @@ exe = EXE(
     exclude_binaries=True,
     name='Minijmp',
     console=False,          # GUI program: no terminal window
-    strip=sys.platform.startswith('linux'),
+    strip=False,            # strip breaks the patchelf-edited .so files of numpy/scipy wheels
     upx=False,              # releases are zipped anyway; UPX saves little and can break numpy/scipy libraries
     icon=icon,
 )
@@ -65,7 +65,7 @@ coll = COLLECT(
     exe,
     a.binaries,
     a.datas,
-    strip=sys.platform.startswith('linux'),
+    strip=False,
     upx=False,
     name='Minijmp',
 )

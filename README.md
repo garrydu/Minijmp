@@ -29,8 +29,7 @@ Ready-to-run programs are on the [Releases page](https://github.com/garrydu/Mini
 
 | System | Processor | File |
 |---|---|---|
-| Windows | Intel / AMD (x64) | [Minijmp-windows-x64.zip](https://github.com/garrydu/Minijmp/releases/latest/download/Minijmp-windows-x64.zip) |
-| Windows | ARM (e.g. Snapdragon) | [Minijmp-windows-arm64.zip](https://github.com/garrydu/Minijmp/releases/latest/download/Minijmp-windows-arm64.zip) (if missing, the x64 file also runs on ARM Windows) |
+| Windows | Intel / AMD (x64); also runs on ARM (e.g. Snapdragon) through emulation | [Minijmp-windows-x64.zip](https://github.com/garrydu/Minijmp/releases/latest/download/Minijmp-windows-x64.zip) |
 | macOS | Apple Silicon (M1 and later) | [Minijmp-macos-arm64.zip](https://github.com/garrydu/Minijmp/releases/latest/download/Minijmp-macos-arm64.zip) |
 | macOS | Intel | [Minijmp-macos-x64.zip](https://github.com/garrydu/Minijmp/releases/latest/download/Minijmp-macos-x64.zip) |
 | Linux | x64 | [Minijmp-linux-x64.tar.xz](https://github.com/garrydu/Minijmp/releases/latest/download/Minijmp-linux-x64.tar.xz) |
@@ -82,7 +81,7 @@ An installation guide for macOS 15 is available [here](MacOSInstall.md).
 
 ### Building the Standalone Programs
 
-Every push to `main` that changes the code builds all six programs with GitHub Actions ([build.yml](.github/workflows/build.yml)) and updates the nightly pre-release. Pushing a version tag publishes a stable release:
+Every push to `main` that changes the code builds all five programs with GitHub Actions ([build.yml](.github/workflows/build.yml)) and updates the nightly pre-release. Pushing a version tag publishes a stable release:
 
 ```
 git tag v0.2.0

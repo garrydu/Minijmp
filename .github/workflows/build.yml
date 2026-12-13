@@ -31,24 +31,19 @@ jobs:
   build:
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.runner }}
-    # Windows on ARM: SciPy < 1.16 ships no wheels for it yet; a failure there
-    # must not hold back the other five builds. (x64 Windows builds also run on
-    # ARM Windows through emulation.)
-    continue-on-error: ${{ matrix.experimental }}
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { name: linux-x64,     runner: ubuntu-latest,     experimental: false }
-          - { name: linux-arm64,   runner: ubuntu-24.04-arm,  experimental: false }
-          - { name: windows-x64,   runner: windows-latest,    experimental: false }
-          - { name: windows-arm64, runner: windows-11-arm,    experimental: true }
-          - { name: macos-x64,     runner: macos-15-intel,    experimental: false }
-          - { name: macos-arm64,   runner: macos-latest,      experimental: false }
+          - { name: linux-x64,     runner: ubuntu-latest }
+          - { name: linux-arm64,   runner: ubuntu-24.04-arm }
+          - { name: windows-x64,   runner: windows-latest }
+          - { name: macos-x64,     runner: macos-15-intel }
+          - { name: macos-arm64,   runner: macos-latest }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           cache: pip
@@ -63,12 +58,25 @@ jobs:
 
       # Starts the packaged program with --smoke-test: it imports every module
       # and exits before opening a window.
-      - name: Smoke test (Linux)
-        if: runner.os == 'Linux'
-        run: dist/Minijmp/Minijmp --smoke-test
-      - name: Smoke test (macOS)
-        if: runner.os == 'macOS'
-        run: dist/Minijmp.app/Contents/MacOS/Minijmp --smoke-test
+      # On failure the last lines of output also become an annotation, which
+      # shows on the run page without signing in to read the logs.
+      - name: Smoke test (Linux, macOS)
+        if: runner.os != 'Windows'
+        run: |
+          # Linux runners have no display, and matplotlib refuses TkAgg without
+          # one: run under a virtual X server there.
+          if [ "$RUNNER_OS" = macOS ]; then
+            run="dist/Minijmp.app/Contents/MacOS/Minijmp"
+          else
+            command -v xvfb-run >/dev/null || { sudo apt-get update -q && sudo apt-get install -yq xvfb; }
+            run="xvfb-run -a dist/Minijmp/Minijmp"
+          fi
+          if ! out=$($run --smoke-test 2>&1); then
+            echo "$out"
+            msg=$(echo "$out" | tail -n 15 | sed -e 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+            echo "::error title=Smoke test failed::$msg"
+            exit 1
+          fi
       - name: Smoke test (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
@@ -87,7 +95,7 @@ jobs:
         shell: pwsh
         run: 7z a -tzip -mx=9 Minijmp-${{ matrix.name }}.zip .\dist\Minijmp
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: Minijmp-${{ matrix.name }}
           path: Minijmp-${{ matrix.name }}.*
@@ -96,8 +104,9 @@ jobs:
 
   release:
     needs: build
-    # Publish whatever built; a failed experimental build is just left out.
-    if: ${{ !cancelled() && github.event_name == 'push' }}
+    # Windows on ARM is not built: SciPy < 1.16 has no wheels for it, and the
+    # x64 build runs there through emulation.
+    if: ${{ github.event_name == 'push' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -105,7 +114,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           path: files
           merge-multiple: true
