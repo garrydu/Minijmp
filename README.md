@@ -45,9 +45,10 @@ The links above download the latest stable release. The **nightly** pre-release 
 
 ### macOS
 
-1. Unzip the file and move `Minijmp.app` to the Applications folder.
-2. Double-click `Minijmp.app`. The program is not signed by Apple, so macOS says it cannot verify the developer. Click **Done**.
-3. Open **System Settings > Privacy & Security**, scroll down to the message about Minijmp and click **Open Anyway**, then confirm with your password. This is needed only the first time.
+1. Unzip the file.
+2. Move `Minijmp.app` to the Applications folder.
+3. Double-click `Minijmp.app`. The program is not signed by Apple, so macOS says it cannot verify the developer. Click **Done**.
+4. Open **System Settings > Privacy & Security**, scroll down to the message about Minijmp and click **Open Anyway**, then confirm with your password. This is needed only the first time.
 
 Alternatively, in Terminal:
 
@@ -66,7 +67,7 @@ The packaged program keeps its settings in `~/.minijmp`.
 
 ## Run from Source
 
-Running from the source code works on all major platforms (**Linux, Windows, and macOS**) with Python 3.8 or higher, and is the way to go for development.
+Running from the source code works on all major platforms (**Linux, Windows, and macOS**) with Python 3.13 (the tested version), and is the way to go for development.
 
 It is highly recommended to run Minijmp in a **virtual environment** (`.venv` in the Minijmp folder is picked up automatically by `start.py`). The software requires specific NumPy versions compatible with SciPy.
 
@@ -77,37 +78,9 @@ python3 -m venv .venv
 python3 start.py
 ```
 
-An installation guide for macOS 15 is available [here](MacOSInstall.md).
-
-### Building the Standalone Programs
-
-Every push to `main` that changes the code builds all five programs with GitHub Actions ([build.yml](.github/workflows/build.yml)) and updates the nightly pre-release. Pushing a version tag publishes a stable release:
-
-```
-git tag v0.2.0
-git push origin v0.2.0
-```
-
-To build locally for the current system, in a clean virtual environment:
-
-```
-pip install -r requirements.txt pyinstaller
-pyinstaller minijmp.spec --noconfirm
-```
-
-The result is in `dist/`.
-
-### Troubleshooting
-
-Check the Python version (3.8 or higher):
-
-```
-python --version
-```
-
-On some systems, you may need to use `python3` to start the program if `python` points to an older version.
+On macOS with Homebrew Python, first run `brew install python-tk` so that Tk is 8.6 or newer; older Tk fails with `couldn't recognize image data`. The python.org installer already includes a suitable Tk.
 
 ### Dependencies
 
-The code requires Python 3.8.10 or higher (although there are known issues with 3.12 when loading Tk). PandasTable is already included in the source code. Due to significant modifications to the original PandasTable class, it is maintained within the package to avoid code complexity. For all other dependencies, please refer to the requirements.txt file.
+Python 3.13 is the tested version (the standalone builds use it). PandasTable is included in the source code: it has been modified heavily, so it is kept inside the package. The other dependencies are listed in requirements.txt.
 
