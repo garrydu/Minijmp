@@ -2016,7 +2016,7 @@
     "tooltip": "Sets the ellipse coverage: (1-alpha) probability. 0.05 = 95%. The printed r and p-value tables do not depend on alpha."
    }
   ],
-  "Mutli-sample Std Dev Test": [
+  "Multi-sample Std Dev Test": [
    {
     "section": "Variables",
     "label": "columns",
@@ -2591,7 +2591,7 @@
     "tooltip": "Alpha for the confidence intervals of the capability indices (default 0.05). Values outside (0, 0.5] fall back to 0.05."
    }
   ],
-  "Propabilities Chi SQ Test": [
+  "Probabilities Chi SQ Test": [
    {
     "section": "Raw Data (categorical values)",
     "label": "Sample",

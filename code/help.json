@@ -1,5 +1,5 @@
 {
-    "__comment": "link is the weblink for HELP button. Window is for the brief description for each dialog.",
+    "__comment": "link is the weblink for HELP button. window is the brief description of each dialog.",
     "Main Help Menu": {
         "link": "https://minijmp.readthedocs.io/en/latest/",
         "window": ""},
@@ -11,7 +11,7 @@
         "window": "Generate statistical summaries, including measures such as Mean and Median, for multiple datasets (several columns of data). Users can select which statistical measures to include in the final output table."},
     "Normality Test": {
         "link": "https://minijmp.readthedocs.io/en/latest/usage/normality.html",
-        "window": "Perform normality test to one column of data. Shapiro-Wilk and Anderson-Darling tests will be performed." 
+        "window": "Perform a normality test on one column of data. Shapiro-Wilk and Anderson-Darling tests will be performed."
     },
     "Confidence Intervals": {
         "link": "https://minijmp.readthedocs.io/en/latest/usage/ci.html",
@@ -19,7 +19,7 @@
     },
     "Fit Distributions": {
         "link":"https://minijmp.readthedocs.io/en/latest/usage/fit_dist.html",
-        "window": "A fitted distribution is a theoretical distribution calculated using parameter estimates derived from a sample that you enter. This dialog can help to find the most suitable distribution to the sample. If plotting required, please use Plots>Histogram & Dist. Fit, however which can't compare across distributions."
+        "window": "A fitted distribution is a theoretical distribution calculated using parameter estimates derived from a sample that you enter. This dialog can help find the most suitable distribution for the sample. If plotting is required, use Plots > Histogram & Dist. Fit, although it can't compare across distributions."
     },
     "Correlation": {
         "link":"https://minijmp.readthedocs.io/en/latest/usage/cor.html",
@@ -27,39 +27,39 @@
     },
     "Linear Regression": {
         "link":"https://minijmp.readthedocs.io/en/latest/usage/linear_fit.html",
-        "window":"Find the linear model that best describes how the response variable (Y) changes with the predictor variable (X), using the least squares estimation method which minimizes the sum of the squared distances between the points and the fitted line. "
+        "window":"Find the linear model that best describes how the response variable (Y) changes with the predictor variable (X), using the least squares estimation method which minimizes the sum of the squared distances between the points and the fitted line."
     },
     "Residual Plots": {
         "link":"https://minijmp.readthedocs.io/en/latest/usage/residuals.html",
-        "window":"A supplimental tool of Linear Regression to plot Residuals versus fits, Residuals versus order, Histogram of residuals and QQ plot of normality test.\nChoose the predictor variable (X) and the response variable (Y) of the Linear Regression."
+        "window":"A supplemental tool for Linear Regression that plots residuals versus fits, residuals versus order, a histogram of residuals, and a normal Q-Q plot.\nChoose the predictor variable (X) and the response variable (Y) of the Linear Regression."
     },
     "Orthogonal Regression": {
         "link":"https://minijmp.readthedocs.io/en/latest/usage/orthogonal.html",
-        "window":"Calculate the orthogonal regression of the variables, which considering both predictor and response carrying measurement errors."
+        "window":"Calculate the orthogonal regression of the variables, which assumes both the predictor and the response carry measurement errors."
     },
     "Multi Column Correlation": {
         "link":"https://minijmp.readthedocs.io/en/latest/usage/multi_cor.html",
-        "window":"Select multiple variables using CTRL-click (⌘-click on macOS) for individual selections or SHIFT-click for ranges. Calculate correlations simultaneously using one or multiple algorithm(s) of your choice."
+        "window":"Select multiple variables using CTRL-click (⌘-click on macOS) for individual selections or SHIFT-click for ranges. Calculate correlations simultaneously using one or more algorithms of your choice."
     },
     "One sample mean t-test": {
         "link":"https://minijmp.readthedocs.io/en/latest/usage/1sample_t.html",
-        "window":"Testing whether the population mean (estimated using the sample mean) is likely to be equal to a hypothesized value."
+        "window":"Test whether the population mean (estimated using the sample mean) is likely to be equal to a hypothesized value."
 },
     "One sample mean Z-test": {
         "link":"https://minijmp.readthedocs.io/en/latest/usage/1sample_z.html",
-        "window":"Testing whether the population mean (estimated using the sample mean) is likely to be equal to a hypothesized value, when the population standard deviation is known."
+        "window":"Test whether the population mean (estimated using the sample mean) is likely to be equal to a hypothesized value, when the population standard deviation is known."
 },
     "One sample Std Dev test": {
         "link":"https://minijmp.readthedocs.io/en/latest/usage/1sample_dev.html",
-        "window":"Testing whether the population standard deviation (estimated using the sample) is likely to be equal to a hypothesized value. Both Chi sq and Bonett tests will be performed."
+        "window":"Test whether the population standard deviation (estimated using the sample) is likely to be equal to a hypothesized value. Both Chi sq and Bonett tests will be performed."
 },
     "One Proportion Test": {
         "link":"https://minijmp.readthedocs.io/en/latest/usage/1sample_prop.html",
-        "window":"Use 1 Proportion to estimate a population proportion and to compare the proportion to a target value. The test includes binomial exact, normal approximate and chi square results."
+        "window":"Use 1 Proportion to estimate a population proportion and to compare the proportion to a target value. The test includes binomial exact, normal approximation, and chi-square results."
 },
     "Two samples t-test": {
         "link":"https://minijmp.readthedocs.io/en/latest/usage/2sample_t.html",
-        "window":"Test whether mean values of two sample sets have their difference being equal to the hypothesized value."
+        "window":"Test whether the difference between the means of two samples equals the hypothesized value."
 },
     "Paired t-test": {
         "link":"https://minijmp.readthedocs.io/en/latest/usage/paired_t.html",
@@ -69,13 +69,13 @@
         "link":"https://minijmp.readthedocs.io/en/latest/usage/2sample_prop.html",
         "window":"When your data contain only two categories, such as pass/fail, use the two proportions test to determine whether the population proportions of two groups differ."
 },
-    "Mutli-sample Std Dev Test": {
+    "Multi-sample Std Dev Test": {
         "link":"https://minijmp.readthedocs.io/en/latest/usage/multi_sample_dev.html",
-        "window":"Test if standard deviations of all the samples are equal. Data need to be in separated columns. If data are stacked in one column, use Split Data Column in Data Menu. Select multiple columns with CTRL+click (⌘+click on macOS) and SHIFT+click."
+        "window":"Test whether the standard deviations of all samples are equal. Data must be in separate columns. If data are stacked in one column, use Split Data Column in Data Menu. Select multiple columns with CTRL+click (⌘+click on macOS) and SHIFT+click."
 },
     "One-Way ANOVA": {
         "link":"https://minijmp.readthedocs.io/en/latest/usage/anova_1way.html",
-        "window":"Use One-Way ANOVA to determine whether the population means of two or more groups differ. If the ANOVA finds that at least one group is different, perform a comparisons analysis to identify pairs of groups that are significantly different. The input data can be a stack of continuous responses and corresponding a categorical factor column, or separated columns of continuous samples."
+        "window":"Use One-Way ANOVA to determine whether the population means of two or more groups differ. If the ANOVA finds that at least one group is different, perform a comparisons analysis to identify pairs of groups that are significantly different. The input data can be a stacked column of continuous responses with a corresponding categorical factor column, or separate columns of continuous samples."
 },
     "Two-Way ANOVA": {
         "link":"https://minijmp.readthedocs.io/en/latest/usage/anova_2way.html",
@@ -85,7 +85,7 @@
         "link":"https://minijmp.readthedocs.io/en/latest/usage/chi2.html",
         "window":"Use Cross Tabulation and Chi-Square analysis when your data is categorized by two categorical variables. Input the categorical data with two columns. Use a summarized table when the rows and columns contain total counts for each cross-category."
 },
-"Propabilities Chi SQ Test": {
+"Probabilities Chi SQ Test": {
         "link":"https://minijmp.readthedocs.io/en/latest/usage/chi2_prob.html",
         "window":"Test the estimated probabilities of the levels of a categorical variable against the specified hypothesized probabilities."
 },
@@ -99,15 +99,15 @@
 },
 "Process Capability": {
         "link":"https://minijmp.readthedocs.io/en/latest/usage/cpk.html",
-        "window":"Process capability measurement is a statistical method used to evaluate how well a manufacturing process can produce parts within specified limits consistently. The main indices used for this measurement are Cp, Cpk, Pp, and Ppk. The function is to evaluate data without subgrouping, for example, lot, machine, etc.. Use the function of 'Cpk with subgroups' for subgrouped data instead."
+        "window":"Process capability measurement is a statistical method used to evaluate how well a manufacturing process can produce parts within specified limits consistently. The main indices used for this measurement are Cp, Cpk, Pp, and Ppk. This function evaluates data without subgroups (e.g., lot or machine). For subgrouped data, use 'Process Capability with Subgroups' instead."
 },
 "Process Capability with Subgroups": {
         "link":"https://minijmp.readthedocs.io/en/latest/usage/cpk_sub.html",
-        "window":"Process capability measurement is a statistical method used to evaluate how well a manufacturing process can produce parts within specified limits consistently. The function requires samples having subgroups, like lot, shift, equipment etc.. Use the function of 'Process Capability' for data without subgroups instead."
+        "window":"Process capability measurement is a statistical method used to evaluate how well a manufacturing process can produce parts within specified limits consistently. This function requires data with subgroups, such as lot, shift, or equipment. For data without subgroups, use 'Process Capability' instead."
 },
 "Normal Dist TI": {
         "link":"https://minijmp.readthedocs.io/en/latest/usage/ti.html",
-        "window":"A tolerance interval defines the upper and/or lower bounds within which a certain percent of the process output falls with a stated confidence. Computes an interval that contains at least the specified proportion of the population with (1-alpha) confidence, assuming Normal Distribution."
+        "window":"A tolerance interval defines the upper and/or lower bounds within which a certain percent of the process output falls with a stated confidence. This function computes an interval that contains at least the specified proportion of the population with (1-alpha) confidence, assuming a normal distribution."
 },
 "Control Chart I/MR": {
         "link":"https://minijmp.readthedocs.io/en/latest/usage/ctrl_chart_imr.html",
@@ -115,7 +115,7 @@
 },
 "Control Chart I": {
         "link":"https://minijmp.readthedocs.io/en/latest/usage/ctrl_chart_i.html",
-        "window":"An Individuals control chart is a process control tool designed for situations where data is collected one observation at a time, without traditional subgrouping. This function will solely draw the control chart with individual observations without a moving range control chart. To use the chart, select the 'value' as the process measurement to be controlled." 
+        "window":"An Individuals control chart is a process control tool designed for situations where data is collected one observation at a time, without traditional subgrouping. This function draws only the individuals chart, without a moving range chart. To use the chart, select the 'value' as the process measurement to be controlled."
 },
 "Control Chart MR": {
         "link":"https://minijmp.readthedocs.io/en/latest/usage/ctrl_chart_mr.html",
@@ -144,5 +144,9 @@
 "Control Chart U": {
         "link":"https://minijmp.readthedocs.io/en/latest/usage/ctrl_chart_u.html",
         "window":"A U control chart is a process control tool designed for situations where data is collected in subgroups. The U chart monitors the number of nonconformities (defects) per unit in each subgroup. To use the chart, select the 'value' as the process measurement to be controlled, and specify the subgroup size to determine how many observations are included in each subgroup."
+},
+"Histogram + Distribution Fit": {
+        "link":"https://minijmp.readthedocs.io/en/latest/usage/hist_fit.html",
+        "window":"A histogram is a graphical representation of the distribution of a dataset. It divides the data into intervals (bins) and displays the frequency of data points within each bin. The distribution fit overlay allows users to compare the empirical data distribution with theoretical distributions, helping to identify the best-fitting model for the data."
 }
 }

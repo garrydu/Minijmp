@@ -148,7 +148,7 @@ class Minijmp(Minijmp_pre):
 
         self.stats_menu = {
             '01Describe': {'cmd': self.describe},
-            '02Describe MutliVar': {'cmd': self.multi_describe},
+            '02Describe MultiVar': {'cmd': self.multi_describe},
             '04Normality': {'cmd': self.norm_test},
             '05Confidence Intervals': {'cmd': self.confidence_interval},
             '06Fit Distributions': {'cmd': self.fit_dist},
@@ -445,7 +445,7 @@ class Minijmp(Minijmp_pre):
         _ = MultiVarDialog(
             self.table, app=self,
             df=self.table.model.df,
-            title='Mutli-sample Std Dev Test')
+            title='Multi-sample Std Dev Test')
         return
 
     def prop_1sample(self):
@@ -494,7 +494,7 @@ class Minijmp(Minijmp_pre):
         _ = Chi2PropDialog(
             self.table, app=self,
             df=self.table.model.df,
-            title='Propabilities Chi SQ Test')
+            title='Probabilities Chi SQ Test')
         return
 
     def grr(self):
