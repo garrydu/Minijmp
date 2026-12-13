@@ -22,10 +22,10 @@ To perform the study, choose Quality > Control Chart P:
 - **Input Column**
 
   - **Y, n Defective**: The column containing the counts of defective units (or events) to monitor. The values should be integers in chronological order. 
-  - **Grouping By**: Specify how to group the data into subgroups, either by a fixed subgroup size or by a column containing subgroup identifiers.
+  - **n Trials**: Specify sizes of subgroups, either by a fixed subgroup size or by a column containing subgroup sizes.
 
     - **Size**: Specify the number of observations in each subgroup.
-    - **ID Col.**: Select a column containing subgroup identifiers. The values in the column should be categorical.
+    - **Size Col.**: Select a column containing subgroup sizes. The values in the column should be integers.
 
 - **X Axis Settings**:
 

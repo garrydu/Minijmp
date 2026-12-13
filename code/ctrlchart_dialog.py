@@ -387,12 +387,14 @@ class NPDialog(IMRDialog):
     n_title = "n Trials"
     n_default = "200"
     per_n = True
+    # NP / P count defective items; C / U count defects.
+    y_label = "Y, n Defective"
 
     def input_data(self, m):
         f = tk.LabelFrame(m, text='Input Column')
         f.pack(side=TOP, fill=BOTH, padx=2)
         self.xvar = tk.StringVar(value="")
-        w = tk.Label(f, text="Y, n Defective")
+        w = tk.Label(f, text=self.y_label)
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.xvar,
@@ -442,7 +444,7 @@ class NPDialog(IMRDialog):
     def get_data(self):
         xcol = self.xvar.get()
         if xcol not in list(self.df):
-            self.error("Choose the Y, n Defective column.")
+            self.error("Choose the " + self.y_label + " column.")
             return
         ncol = self.Ncol.get()
         if ncol != "":
@@ -526,11 +528,13 @@ class PDialog(NPDialog):
 
 
 class CDialog(NPDialog):
+    y_label = "Y, n Defects"
+
     def input_data(self, m):
         f = tk.LabelFrame(m, text='Input Column')
         f.pack(side=TOP, fill=BOTH, padx=2)
         self.xvar = tk.StringVar(value="")
-        w = tk.Label(f, text="Y, n Defective")
+        w = tk.Label(f, text=self.y_label)
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Combobox(
             f, values=self.cols, textvariable=self.xvar,

@@ -473,7 +473,7 @@
   "Control Chart C": [
    {
     "section": "Input Column",
-    "label": "Y, n Defective",
+    "label": "Y, n Defects",
     "tooltip": "Column with the number of defects counted in each subgroup (equal opportunity per subgroup)."
    },
    {
@@ -795,7 +795,7 @@
   "Control Chart U": [
    {
     "section": "Input Column",
-    "label": "Y, n Defective",
+    "label": "Y, n Defects",
     "tooltip": "Column with the number of defects counted in each subgroup."
    },
    {

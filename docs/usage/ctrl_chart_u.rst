@@ -21,11 +21,11 @@ To perform the study, choose Quality > Control Chart U:
 
 - **Input Column**
 
-  - **Y, n Defective**: The column containing the counts of defects (or events) to monitor. The values should be integers in chronological order.
-  - **Grouping By**: Specify how to group the data into subgroups, either by a fixed subgroup size or by a column containing subgroup identifiers.
+  - **Y, n Defects**: The column containing the counts of defects (or events) to monitor. The values should be integers in chronological order.
+  - **Unit Size**: Specify size of the unit subgroups, either by a fixed subgroup size or by a column containing subgroup size.
 
     - **Size**: Specify the number of observations in each subgroup.
-    - **ID Col.**: Select a column containing subgroup identifiers. The values in the column should be categorical.
+    - **Size Col.**: Select a column containing subgroup sizes. The values in the column should be integers.
 
 - **X Axis Settings**:
 
@@ -54,7 +54,7 @@ Prerequisite: the area of opportunity for each sample (exposed area, time, lengt
 
 **When to use a U chart?**
 
-Use a U chart when the inspection scope, area, length, or sample size varies between observations, and the defect count needs to be converted to an average number of defects per unit:
+Use a U chart when the inspection scope, area, length, or sample size varies between observations, and the defect count needs to be converted to an average number of defects per unit. U chart can also be used when the inspection scope is constant, but the number of defects per unit is of interest. Examples include:
 
 - **Varying inspected area or length**: for example, 12 square meters of fabric are inspected today and 18 square meters tomorrow, and you track the number of flaws per square meter.
 - **Varying batch size or workload**: for example, the number of customer tickets handled differs each day, and you track the number of errors per hundred tickets; or the number of wards or machines covered by each inspection round differs, and you track the average number of hazards per machine.
