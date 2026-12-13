@@ -15,7 +15,7 @@ To perform the study, choose Quality > Control Chart C:
 
 .. image:: images/ctrl_chart_c.png
    :align: center
-   :scale: 35 %
+   :scale: 45 %
 
 - **Input Column**
 
