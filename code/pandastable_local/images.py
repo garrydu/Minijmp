@@ -418,6 +418,15 @@ def plot_clear():
             +'FiQQGBAAOw==')
     return img
 
+def text_clear():
+    """Text page with a red cross: clear the output text."""
+    img = tk.PhotoImage(format='gif', data=
+             'R0lGODlhEAAQAIIAAP///1qM0m54h9wyL6AeHgAAAAAAAAAAACH5BAEAAAUA'
+            +'LAAAAAAQABAAQAhoAAsIHEiw4EABABIqBECgIQGCCBcmFEBRAESJBAYMSKjx'
+            +'YYGIEikaBClx4sWFGQFoVOmxosuMGgd4/OjSpcGPJQEgtHgxgM+fCnkKRPiz'
+            +'aACdPYvC7HgQgNKVKmUOxbhxpdSbAh16DAgAOw==')
+    return img
+
 def plot_prefs():
     img = tk.PhotoImage(format='gif',data=
              'R0lGODlhEAAQAIcAAAAAAFU9ETxyvz10wj51wz52xD92xT93xltujUJ3xkB4'

@@ -65,7 +65,7 @@ class txt_viewer(plot_viewer):
         bf = ttk.Frame(self.ctrlfr, padding=2)
         bf.pack(side=TOP, fill=BOTH)
         side = LEFT
-        addButton(bf, 'Clear', self.clear, images.plot_clear(),
+        addButton(bf, 'Clear', self.clear, images.text_clear(),
                   tipgroup='Output Window', side=side)
         addButton(bf, 'Save', self.save, images.save(),
                   tipgroup='Output Window', side=side)
