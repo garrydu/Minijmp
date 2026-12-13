@@ -9,6 +9,7 @@ To perform the study, choose Quality > Control Chart MR
 
 .. image:: images/ctrl_chart_mr1.png
    :align: center
+   :scale: 50 %
 
 - **Input Column**
 

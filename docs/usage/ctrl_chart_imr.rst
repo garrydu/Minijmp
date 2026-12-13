@@ -11,6 +11,7 @@ To perform the study, choose Quality > Control Chart I/MR
 
 .. image:: images/ctrl_chart_imr1.png
    :align: center
+   :scale: 50 %
 
 - **Input Column**
 
