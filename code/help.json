@@ -148,5 +148,41 @@
 "Histogram + Distribution Fit": {
         "link":"https://minijmp.readthedocs.io/en/latest/usage/hist_fit.html",
         "window":"A histogram is a graphical representation of the distribution of a dataset. It divides the data into intervals (bins) and displays the frequency of data points within each bin. The distribution fit overlay allows users to compare the empirical data distribution with theoretical distributions, helping to identify the best-fitting model for the data."
+},
+"Histogram with Groups": {
+        "link":"https://minijmp.readthedocs.io/en/latest/usage/hist_group.html",
+        "window":"A histogram is a graphical representation of the distribution of a dataset. It divides the data into intervals (bins) and displays the frequency of data points within each bin. When data is grouped, the histogram can display separate distributions for each group, allowing for comparison between different categories or conditions."
+},
+"2D Histogram": {
+        "link":"https://minijmp.readthedocs.io/en/latest/usage/hist_2d.html",
+        "window":"A 2D histogram is a graphical representation of the joint distribution of two variables. It divides the data into bins along both axes and displays the frequency of data points within each bin, allowing for visualization of the relationship between the two variables."
+},
+"Box Plot": {
+        "link":"https://minijmp.readthedocs.io/en/latest/usage/boxplot.html",
+        "window":"A box plot (or whisker plot) is a graphical representation of the distribution of a dataset. It displays the median, quartiles, and potential outliers, providing a visual summary of the data's central tendency and variability."
+},
+"Box Plot with Groups": {
+        "link":"https://minijmp.readthedocs.io/en/latest/usage/boxplot_group.html",
+        "window":"A box plot (or whisker plot) is a graphical representation of the distribution of a dataset. When data is grouped, the box plot can display separate distributions for each group, allowing for comparison between different categories or conditions."
+},
+"Count Plot with Groups": {
+        "link":"https://minijmp.readthedocs.io/en/latest/usage/countplot_group.html",
+        "window":"A count plot is a graphical representation of the counts of categorical data. When data is grouped, the count plot can display separate counts for each group, allowing for comparison between different categories or conditions."
+},
+"Line Plot with Groups": {
+        "link":"https://minijmp.readthedocs.io/en/latest/usage/lineplot_group.html",
+        "window":"A line plot is a graphical representation of data points connected by straight lines, often used to visualize trends over time. When data is grouped, the line plot can display separate lines for each group, allowing for comparison between different categories or conditions."
+},
+"Dot Plot with Groups": {
+        "link":"https://minijmp.readthedocs.io/en/latest/usage/dotplot_group.html",
+        "window":"A dot plot is a graphical representation of data points scattered in X-Y space, often used to visualize the distribution of a dataset. When data is grouped, the dot plot can display separate distributions for each group, allowing for comparison between different categories or conditions."
+},
+"Distribution Plot": {
+        "link":"https://minijmp.readthedocs.io/en/latest/usage/distplot.html",
+        "window":"A distribution plot visualizes the PDF (Probability Density Function) of a continuous distribution, or the PMF (Probability Mass Function) of a discrete distribution (Binomial, Poisson), with the given parameters. It does not use a dataset; it is purely a visualization of the mathematical distribution. Given a specified probability, it finds the corresponding x values; given a specified x value, it finds the corresponding probabilities. In both cases the left-tail, right-tail, and two-sided equal-tail results are printed in the output window, and the x positions are marked on the plot."
+},
+"Distribution Plot Compare": {
+        "link":"https://minijmp.readthedocs.io/en/latest/usage/distplot_compare.html",
+        "window":"A distribution plot comparison overlays two probability distributions with the given parameters on the same plot. Continuous distributions are drawn as PDF (Probability Density Function) curves, and discrete distributions (Binomial, Poisson) as PMF (Probability Mass Function) bars. It does not use a dataset; it is purely a visualization of the mathematical distributions."
 }
 }
