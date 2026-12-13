@@ -1,6 +1,15 @@
+import os
+import sys
+if getattr(sys, 'frozen', False):
+    # PyInstaller points matplotlib at a temporary folder that is deleted on
+    # exit, so the font cache (a minute or more to build) would be rebuilt at
+    # every start. Keep it in ~/.minijmp/matplotlib instead. Must run before
+    # matplotlib is first imported.
+    _mpl_dir = os.path.join(os.path.expanduser('~'), '.minijmp', 'matplotlib')
+    os.makedirs(_mpl_dir, exist_ok=True)
+    os.environ['MPLCONFIGDIR'] = _mpl_dir
 from tkinter import Frame, Menu, BOTH, Tk
 from PIL import Image, ImageTk
-import os
 import platform
 ###############################
 from pandastable_local import config
@@ -632,6 +641,13 @@ def main():
 
     # Create an instance of the custom frame
     _ = Minijmp(root)
+
+    # Bring the window to the front. Started from a terminal (or by the
+    # packaged program's executable), macOS leaves it behind other windows.
+    root.lift()
+    root.attributes('-topmost', True)
+    root.after(300, lambda: root.attributes('-topmost', False))
+    root.focus_force()
 
     # Run the application
     root.mainloop()
