@@ -19,9 +19,12 @@ To perform the study, choose Quality > Control Chart I
   - **X Label**: The label for the x-axis. By default, the label is the name of the measurement data column.
   - **Axis Label Column**: By default, the x-axis ticks will be labeled with the numerical order of the data points. To specify custom labels (for example, production time), select the column containing the information. The label column should have the same number of data points as the measurement column.
   - **Max Axes Labels**: When there are a large number of data points, use this setting to customize how many x-axis tick labels should be displayed. 
+  - **Slant Labels 45deg**: Use this setting to slant the x-axis tick labels by 45 degrees to improve readability.
 
-- **Y Axis Settings**: Customize y-axis labels. The first setting is for the top chart. The second setting is for the bottom chart.
-- **Y Ref Lines**: Additional reference lines to be displayed on the charts. The first setting is for the top chart. The second setting is for the bottom chart. Separate multiple values by commas.
+- **Y Axis Settings**: 
+
+  - **Y Label**: Customize y-axis label. 
+  - **Y Ref Lines**: Additional reference lines to be displayed on the charts. Separate multiple values by commas.
 
 - **Known Historical Parameters**:
 

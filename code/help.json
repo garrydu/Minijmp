@@ -128,5 +128,21 @@
 "Control Chart X Bar/S": {
         "link":"https://minijmp.readthedocs.io/en/latest/usage/ctrl_chart_xbar_s.html",
         "window":"An Xbar/S control chart is a process control tool designed for situations where data is collected in subgroups. The Xbar chart monitors the mean of the subgroups, while the S chart monitors the standard deviation within each subgroup. To use the chart, select the 'value' as the process measurement to be controlled, and specify the subgroup size to determine how many observations are included in each subgroup."
+},
+"Control Chart NP": {
+        "link":"https://minijmp.readthedocs.io/en/latest/usage/ctrl_chart_np.html",
+        "window":"An NP control chart is a process control tool designed for situations where data is collected in subgroups. The NP chart monitors the number of nonconforming units in each subgroup. To use the chart, select the 'value' as the process measurement to be controlled, and specify the subgroup size to determine how many observations are included in each subgroup."
+},
+"Control Chart P": {
+        "link":"https://minijmp.readthedocs.io/en/latest/usage/ctrl_chart_p.html",
+        "window":"A P control chart is a process control tool designed for situations where data is collected in subgroups. The P chart monitors the proportion of nonconforming units in each subgroup. To use the chart, select the 'value' as the process measurement to be controlled, and specify the subgroup size to determine how many observations are included in each subgroup."
+},
+"Control Chart C": {
+        "link":"https://minijmp.readthedocs.io/en/latest/usage/ctrl_chart_c.html",
+        "window":"A C control chart is a process control tool designed for situations where data is collected in subgroups. The C chart monitors the number of nonconformities (defects) in each subgroup. To use the chart, select the 'value' as the process measurement to be controlled, while the subgroup size should be consistent."
+},
+"Control Chart U": {
+        "link":"https://minijmp.readthedocs.io/en/latest/usage/ctrl_chart_u.html",
+        "window":"A U control chart is a process control tool designed for situations where data is collected in subgroups. The U chart monitors the number of nonconformities (defects) per unit in each subgroup. To use the chart, select the 'value' as the process measurement to be controlled, and specify the subgroup size to determine how many observations are included in each subgroup."
 }
 }

@@ -216,6 +216,28 @@ def additional_SD(ax, sd, cl, ucl=None):
     return
 
 
+def set_x_tick_labels(ax, xLabels, max_label_num=25, slant=False):
+    """Label the X ticks with xLabels, at most max_label_num of them.
+    Labels are vertical, or slanted 45 degrees when slant is True (the
+    end of each label then sits under its tick)."""
+    if xLabels is None:
+        return
+    step = 1
+    if len(xLabels) > max_label_num:
+        step = len(xLabels) / max_label_num
+        if step > int(step):
+            step = int(step) + 1
+        else:
+            step = int(step)
+    if slant:
+        ax.set_xticks(range(len(xLabels)), xLabels, rotation=45,
+                      ha='right', rotation_mode='anchor')
+    else:
+        ax.set_xticks(range(len(xLabels)), xLabels, rotation='vertical')
+    ax.set_xticks(ax.get_xticks()[::step])
+
+
+
 def x_plot(data, bar1=None, pooled=False,
            mean=None, k=3, sigma=None,
            all_SD_lines=True,
@@ -227,7 +249,7 @@ def x_plot(data, bar1=None, pooled=False,
            axs=None, fig=None, refY1=None, refY2=None,
            one_chart=False, show_plot=False,
            chart_two_only=False, mr_range=2,
-           filename=None, plot_type="x_mR"):
+           slant_x=False, filename=None, plot_type="x_mR"):
 
     plot_type = plot_type.upper()
     if "BAR" in plot_type and "R" in plot_type.replace("BAR", ""):
@@ -297,17 +319,7 @@ def x_plot(data, bar1=None, pooled=False,
         axs[1].set(ylabel=ylabel2)
         axs[1].set_xlim(left=min_x, right=max_x)
 
-    if xLabels is not None:
-        step = 1
-        if len(xLabels) > max_label_num:
-            step = len(xLabels) / max_label_num
-            if step > int(step):
-                step = int(step) + 1
-            else:
-                step = int(step)
-        axs[1].set_xticks(range(len(xLabels)), xLabels,
-                          rotation='vertical')
-        axs[1].set_xticks(axs[1].get_xticks()[::step])
+    set_x_tick_labels(axs[1], xLabels, max_label_num, slant_x)
 
     if xlabel is not None:
         axs[1].set(xlabel=xlabel)
@@ -369,7 +381,7 @@ def p_np_plot(p=None, n=1,
               print_out=False, max_label_num=25, print_port=print,
               ylabel="P", NP=False,
               xlabel=None, ax=None, fig=None, refY=None,
-              filename=None):
+              slant_x=False, filename=None):
 
     if not isinstance(n, list):
         nlist = [n] * len(p)
@@ -436,17 +448,7 @@ def p_np_plot(p=None, n=1,
     ax.set(ylabel=ylabel)
     add_Y_refs(ax=ax, y_values=refY)
 
-    if xLabels is not None:
-        step = 1
-        if len(xLabels) > max_label_num:
-            step = len(xLabels) / max_label_num
-            if step > int(step):
-                step = int(step) + 1
-            else:
-                step = int(step)
-        ax.set_xticks(range(len(xLabels)), xLabels,
-                      rotation='vertical')
-        ax.set_xticks(ax.get_xticks()[::step])
+    set_x_tick_labels(ax, xLabels, max_label_num, slant_x)
     if xlabel is not None:
         ax.set(xlabel=xlabel)
     plt.show()
@@ -476,7 +478,7 @@ def cu_plot(c=None, n=1,
             print_out=False, max_label_num=25, print_port=print,
             ylabel="P", C=False,
             xlabel=None, ax=None, fig=None, refY=None,
-            filename=None):
+            slant_x=False, filename=None):
     p = c
     if not isinstance(n, list):
         nlist = [n] * len(p)
@@ -522,17 +524,7 @@ def cu_plot(c=None, n=1,
     ax.set(ylabel=ylabel)
     add_Y_refs(ax=ax, y_values=refY)
 
-    if xLabels is not None:
-        step = 1
-        if len(xLabels) > max_label_num:
-            step = len(xLabels) / max_label_num
-            if step > int(step):
-                step = int(step) + 1
-            else:
-                step = int(step)
-        ax.set_xticks(range(len(xLabels)), xLabels,
-                      rotation='vertical')
-        ax.set_xticks(ax.get_xticks()[::step])
+    set_x_tick_labels(ax, xLabels, max_label_num, slant_x)
     if xlabel is not None:
         ax.set(xlabel=xlabel)
 

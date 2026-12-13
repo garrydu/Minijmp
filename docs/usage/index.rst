@@ -47,3 +47,7 @@ Quality Menu
    ctrl_chart_mr
    ctrl_chart_xbar_r
    ctrl_chart_xbar_s
+   ctrl_chart_np
+   ctrl_chart_p
+   ctrl_chart_c
+   ctrl_chart_u

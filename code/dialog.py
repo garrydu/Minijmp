@@ -67,6 +67,9 @@ class Dialogs(BaseDialog):
     def __init__(self, parent=None, df=None, title='', app=None):
 
         BaseDialog.__init__(self, parent, df, title)
+        # Kept hidden until it is fully laid out (see fit_help_text), so
+        # it doesn't appear at one size and then jump to another.
+        self.main.withdraw()
         self.app = app
         m = ttk.Frame(self.main)
         m.pack(side=TOP)
@@ -85,6 +88,28 @@ class Dialogs(BaseDialog):
         self.buttonsFrame()
         attach_tooltips(self.main, title)  # texts from tooltips.json
         apply_dialog_theme(self.main)
+        self.fit_help_text()
+        self.main.deiconify()
+        try:
+            self.main.grab_set()  # again, after being hidden
+        except tk.TclError:
+            pass
+        return
+
+    def fit_help_text(self):
+        """Wrap the help text to the width the controls give the window
+        (at least 400 px), so it fills the window without making it wider.
+        Done once while the window is hidden: rewrapping after it is shown
+        resized it on screen, and macOS drew it cut off for a moment."""
+        w = getattr(self, 'help_label', None)
+        if w is None:
+            return
+        w.configure(wraplength=1)  # narrowest: the controls set the width
+        self.main.update_idletasks()
+        f, m = w.master, w.master.master
+        frame_extra = f.winfo_reqwidth() - w.winfo_reqwidth()
+        width = m.winfo_reqwidth() - 4 - frame_extra  # 4: f's padx
+        w.configure(wraplength=max(400, width - 4))  # keep off the edge
         return
 
     def add_window_help(self, m):
@@ -95,9 +120,7 @@ class Dialogs(BaseDialog):
         if len(txt) == 0:
             return
         txt = txt + " [Click HELP for more info.]"
-        # 400 px is the narrowest the text wraps at; when the controls make
-        # the window wider, the label is stretched (fill) and the text is
-        # rewrapped to the label's actual width, so it uses the full window.
+        # The wrap width is set by fit_help_text once all controls exist.
         w = ttk.Label(
             f,
             anchor="w",
@@ -105,12 +128,7 @@ class Dialogs(BaseDialog):
             wraplength=400,
             text=txt)
         w.pack(side=TOP, fill=BOTH, padx=3, pady=3)
-
-        def rewrap(event):
-            width = max(400, event.width - 4)  # keep off the label's edge
-            if int(str(w.cget('wraplength')) or 0) != width:
-                w.configure(wraplength=width)
-        w.bind('<Configure>', rewrap)
+        self.help_label = w
         return
 
     def help(self):

@@ -149,6 +149,10 @@ class IMRDialog(Dialogs):
         w.pack(side=LEFT, fill=X, padx=2)
         w = ttk.Entry(slave, textvariable=self.max_x_labels, width=15)
         w.pack(side=LEFT, padx=2, pady=2)
+        self.slant_x = tk.BooleanVar(value=False)
+        w = ttk.Checkbutton(slave, text="Slant Labels 45\u00b0",
+                            variable=self.slant_x)
+        w.pack(side=LEFT, padx=8, pady=2)
         return
 
     def get_data(self):
@@ -202,6 +206,7 @@ class IMRDialog(Dialogs):
             ylabel1=None if self.y1label.get() == "" else self.y1label.get(),
             ylabel2=None if self.y2label.get() == "" else self.y2label.get(),
             max_label_num=self.max_x_labels.get(),
+            slant_x=self.slant_x.get(),
             one_chart=self.one_chart,
             chart_two_only=self.chart_two_only,
             refY1=self.y1ref.get(), refY2=self.y2ref.get(),
@@ -501,6 +506,7 @@ class NPDialog(IMRDialog):
             ylabel=ylabel,
             #  "NP" if self.y1label.get() == "" else self.y1label.get(),
             max_label_num=self.max_x_labels.get(),
+            slant_x=self.slant_x.get(),
             refY=self.y1ref.get(),
             print_out=True,
             n=n, NP=NP,
@@ -577,6 +583,7 @@ class CDialog(NPDialog):
             ylabel=ylabel,
             #  "NP" if self.y1label.get() == "" else self.y1label.get(),
             max_label_num=self.max_x_labels.get(),
+            slant_x=self.slant_x.get(),
             refY=self.y1ref.get(),
             print_out=True,
             n=n, C=C,

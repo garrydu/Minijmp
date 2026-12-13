@@ -492,6 +492,11 @@
     "tooltip": "Maximum number of X tick labels (default 25); labels are thinned out when there are more points."
    },
    {
+    "section": "X axis setting (optional)",
+    "label": "Slant Labels 45°",
+    "tooltip": "Tilt the X tick labels 45 degrees instead of standing them up vertically, so long labels such as dates are easier to read."
+   },
+   {
     "section": "Y axis setting (optional)",
     "label": "Y Label",
     "tooltip": "Y axis label. Leave empty for 'Count (column name)'."
@@ -522,6 +527,11 @@
     "section": "X axis setting (optional)",
     "label": "Max Axes Labels",
     "tooltip": "Maximum number of X tick labels (default 25); labels are thinned out when there are more points."
+   },
+   {
+    "section": "X axis setting (optional)",
+    "label": "Slant Labels 45°",
+    "tooltip": "Tilt the X tick labels 45 degrees instead of standing them up vertically, so long labels such as dates are easier to read."
    },
    {
     "section": "Y axis setting (optional)",
@@ -579,6 +589,11 @@
     "section": "X axis setting (optional)",
     "label": "Max Axes Labels",
     "tooltip": "Maximum number of X tick labels (default 25); labels are thinned out when there are more points."
+   },
+   {
+    "section": "X axis setting (optional)",
+    "label": "Slant Labels 45°",
+    "tooltip": "Tilt the X tick labels 45 degrees instead of standing them up vertically, so long labels such as dates are easier to read."
    },
    {
     "section": "Y axis setting (optional)",
@@ -648,6 +663,11 @@
     "tooltip": "Maximum number of X tick labels (default 25); labels are thinned out when there are more points."
    },
    {
+    "section": "X axis setting (optional)",
+    "label": "Slant Labels 45°",
+    "tooltip": "Tilt the X tick labels 45 degrees instead of standing them up vertically, so long labels such as dates are easier to read."
+   },
+   {
     "section": "Y axis setting (optional)",
     "label": "Y Label",
     "tooltip": "Y axis label of the Moving Range chart. Leave empty for the default label."
@@ -710,6 +730,11 @@
     "tooltip": "Maximum number of X tick labels (default 25); labels are thinned out when there are more points."
    },
    {
+    "section": "X axis setting (optional)",
+    "label": "Slant Labels 45°",
+    "tooltip": "Tilt the X tick labels 45 degrees instead of standing them up vertically, so long labels such as dates are easier to read."
+   },
+   {
     "section": "Y axis setting (optional)",
     "label": "Y Label",
     "tooltip": "Y axis label. Leave empty for 'Count (column name)'."
@@ -750,6 +775,11 @@
     "section": "X axis setting (optional)",
     "label": "Max Axes Labels",
     "tooltip": "Maximum number of X tick labels (default 25); labels are thinned out when there are more points."
+   },
+   {
+    "section": "X axis setting (optional)",
+    "label": "Slant Labels 45°",
+    "tooltip": "Tilt the X tick labels 45 degrees instead of standing them up vertically, so long labels such as dates are easier to read."
    },
    {
     "section": "Y axis setting (optional)",
@@ -794,6 +824,11 @@
     "tooltip": "Maximum number of X tick labels (default 25); labels are thinned out when there are more points."
    },
    {
+    "section": "X axis setting (optional)",
+    "label": "Slant Labels 45°",
+    "tooltip": "Tilt the X tick labels 45 degrees instead of standing them up vertically, so long labels such as dates are easier to read."
+   },
+   {
     "section": "Y axis setting (optional)",
     "label": "Y Label",
     "tooltip": "Y axis label. Leave empty for 'Count per unit for column name'."
@@ -834,6 +869,11 @@
     "section": "X axis setting (optional)",
     "label": "Max Axes Labels",
     "tooltip": "Maximum number of X tick labels (default 25); labels are thinned out when there are more points."
+   },
+   {
+    "section": "X axis setting (optional)",
+    "label": "Slant Labels 45°",
+    "tooltip": "Tilt the X tick labels 45 degrees instead of standing them up vertically, so long labels such as dates are easier to read."
    },
    {
     "section": "Y axis setting (optional)",
@@ -906,6 +946,11 @@
     "section": "X axis setting (optional)",
     "label": "Max Axes Labels",
     "tooltip": "Maximum number of X tick labels (default 25); labels are thinned out when there are more points."
+   },
+   {
+    "section": "X axis setting (optional)",
+    "label": "Slant Labels 45°",
+    "tooltip": "Tilt the X tick labels 45 degrees instead of standing them up vertically, so long labels such as dates are easier to read."
    },
    {
     "section": "Y axis setting (optional)",
