@@ -10,6 +10,20 @@ from pandastable_local import plotting, dialogs
 from plots import plot_viewer
 
 
+def copy_figure(fig):
+    """A separate copy of fig for the Stored Plots menu, made by pickling
+    it. Some figures can't be pickled: on Python 3.14 a plot with text
+    categories on an axis (e.g. a line plot of dates) fails, because
+    matplotlib keeps an itertools.count there, which 3.14 no longer
+    pickles. Then the figure itself is stored; that is safe because each
+    new plot gets a new figure, so the old one isn't drawn on again."""
+
+    try:
+        return pickle.loads(pickle.dumps(fig))
+    except Exception:
+        return fig
+
+
 def write_pdf_report(filename, plots):
     """Write the figures in plots ({name: figure}) to a PDF, one per page,
     with the name above each plot. The page is trimmed to the plot plus
@@ -66,9 +80,7 @@ class PlotStoreMixin:
         while label in self.plots:  # same plot type in the same minute
             label = "%s (%d)" % (base, n)
             n += 1
-        # dump and reload the figure to get a new object
-        fig = pickle.loads(pickle.dumps(pf.fig))
-        self.plots[label] = fig
+        self.plots[label] = copy_figure(pf.fig)
 
         def func(label=label):
             fig = self.plots[label]
