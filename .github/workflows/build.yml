@@ -1,0 +1,128 @@
+# Builds standalone Minijmp programs with PyInstaller (recipe: minijmp.spec).
+#   push to main (code changed)  -> updates the "nightly" pre-release
+#   push a tag such as v0.2.0    -> creates the release of that version
+#   Actions tab, "Run workflow"  -> builds only; files under the run's Artifacts
+name: Build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'code/**'
+      - 'start.py'
+      - 'requirements.txt'
+      - 'minijmp.spec'
+      - 'icon/**'
+      - '.github/workflows/**'
+    tags: ['v*']            # path filters are not applied to tag pushes
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true  # a newer push to main replaces a running build
+
+permissions:
+  contents: read
+
+env:
+  PYTHON_VERSION: '3.13'
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    # Windows on ARM: SciPy < 1.16 ships no wheels for it yet; a failure there
+    # must not hold back the other five builds. (x64 Windows builds also run on
+    # ARM Windows through emulation.)
+    continue-on-error: ${{ matrix.experimental }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: linux-x64,     runner: ubuntu-latest,     experimental: false }
+          - { name: linux-arm64,   runner: ubuntu-24.04-arm,  experimental: false }
+          - { name: windows-x64,   runner: windows-latest,    experimental: false }
+          - { name: windows-arm64, runner: windows-11-arm,    experimental: true }
+          - { name: macos-x64,     runner: macos-15-intel,    experimental: false }
+          - { name: macos-arm64,   runner: macos-latest,      experimental: false }
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyinstaller
+
+      - name: Build
+        run: pyinstaller minijmp.spec --noconfirm
+
+      # Starts the packaged program with --smoke-test: it imports every module
+      # and exits before opening a window.
+      - name: Smoke test (Linux)
+        if: runner.os == 'Linux'
+        run: dist/Minijmp/Minijmp --smoke-test
+      - name: Smoke test (macOS)
+        if: runner.os == 'macOS'
+        run: dist/Minijmp.app/Contents/MacOS/Minijmp --smoke-test
+      - name: Smoke test (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $p = Start-Process dist\Minijmp\Minijmp.exe -ArgumentList '--smoke-test' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "smoke test exit code $($p.ExitCode)" }
+
+      - name: Package (Linux)
+        if: runner.os == 'Linux'
+        run: tar -C dist -cJf Minijmp-${{ matrix.name }}.tar.xz Minijmp
+      - name: Package (macOS)
+        if: runner.os == 'macOS'
+        run: ditto -c -k --keepParent dist/Minijmp.app Minijmp-${{ matrix.name }}.zip
+      - name: Package (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: 7z a -tzip -mx=9 Minijmp-${{ matrix.name }}.zip .\dist\Minijmp
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Minijmp-${{ matrix.name }}
+          path: Minijmp-${{ matrix.name }}.*
+          compression-level: 0   # already compressed
+          if-no-files-found: error
+
+  release:
+    needs: build
+    # Publish whatever built; a failed experimental build is just left out.
+    if: ${{ !cancelled() && github.event_name == 'push' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: files
+          merge-multiple: true
+
+      - run: ls -lh files
+
+      - name: Release of a version tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          gh release create "$GITHUB_REF_NAME" files/* \
+            --title "Minijmp $GITHUB_REF_NAME" --generate-notes --verify-tag
+
+      - name: Nightly pre-release
+        if: github.ref == 'refs/heads/main'
+        run: |
+          gh release delete nightly --yes --cleanup-tag || true
+          gh release create nightly files/* \
+            --prerelease --target "$GITHUB_SHA" \
+            --title "Nightly build" \
+            --notes "Built automatically from the latest commit on main ($GITHUB_SHA). Not a tested release: for the stable version use the newest v* release."

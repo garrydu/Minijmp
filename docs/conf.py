@@ -1,6 +1,8 @@
 project = 'Minijmp'
 copyright = '2024-, Garry Du'
 author = 'Garry Du'
+version = '0.2'
+release = '0.2'
 
 extensions = [
     'sphinx.ext.autodoc',

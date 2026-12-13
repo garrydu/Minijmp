@@ -23,6 +23,7 @@ from __future__ import absolute_import, division, print_function
 import math
 import time
 import os
+import sys
 import types
 import string
 import copy
@@ -42,7 +43,12 @@ from . import util, plotting, dialogs
 #  homepath = os.path.join(os.path.expanduser('~'))
 # The project folder (two levels above this file: Minijmp/code/pandastable_local),
 # wherever the program was started from
-parent_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+# A packaged (PyInstaller) build cannot write inside its own bundle, so it
+# keeps the settings in ~/.minijmp/user_config instead.
+if getattr(sys, 'frozen', False):
+    parent_dir = os.path.join(os.path.expanduser('~'), '.minijmp')
+else:
+    parent_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 configpath = os.path.join(parent_dir, 'user_config')
 if not os.path.exists(configpath):
     try:

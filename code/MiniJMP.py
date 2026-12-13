@@ -617,6 +617,12 @@ class Minijmp(PlotStoreMixin, Minijmp_pre):
 
 
 def main():
+    import sys
+    if '--smoke-test' in sys.argv:
+        # Used by the build workflow: every module above imported fine in the
+        # packaged program. Exit before any window opens.
+        import matplotlib.backends.backend_tkagg  # noqa: F401
+        sys.exit(0)
     # Create the main window
     root = Tk()
     img = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "icon.png"))

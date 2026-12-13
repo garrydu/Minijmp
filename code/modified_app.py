@@ -6,6 +6,7 @@ import statsmodels
 import prettytable
 import seaborn
 import platform
+from version import __version__
 import os
 from PIL import Image, ImageTk
 ##############
@@ -59,7 +60,7 @@ class Minijmp_pre(DataExplore):
         tkver = abwin.tk.call("info", "patchlevel")
 
         text = 'Minijmp\n'\
-            + 'version 0.1\n'\
+            + 'version ' + __version__ + '\n'\
             + 'Copyright (C) G.Du 2024-\n'
         tmp = Label(abwin, text=text, anchor=CENTER, justify=CENTER)
         tmp.grid(row=1, column=0, sticky='news', pady=2, padx=4)
