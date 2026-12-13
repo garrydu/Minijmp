@@ -71,6 +71,7 @@ class Dialogs(BaseDialog):
         # it doesn't appear at one size and then jump to another.
         self.main.withdraw()
         self.app = app
+        self._wrap_apply()
         m = ttk.Frame(self.main)
         m.pack(side=TOP)
 
@@ -150,6 +151,21 @@ class Dialogs(BaseDialog):
         self.quit()
         self.apply()
         return
+
+    def _wrap_apply(self):
+        """While apply() runs, tell the app which dialog is plotting, so
+        a stored plot can be named after it (see MiniJMP.addPlot)."""
+        apply = self.apply
+
+        def named_apply(*args, **kwargs):
+            if self.app is None:
+                return apply(*args, **kwargs)
+            self.app.plot_source = self.title
+            try:
+                return apply(*args, **kwargs)
+            finally:
+                self.app.plot_source = None
+        self.apply = named_apply
 
     def add_xy_plot_settings(self, m):
         self.add_x_plot_settings(m)

@@ -1,15 +1,13 @@
-from tkinter import Frame, Menu, BOTH, Toplevel, END, Tk
+from tkinter import Frame, Menu, BOTH, Tk
 from PIL import Image, ImageTk
-import pickle
 import os
 import platform
-import time
 ###############################
-from pandastable_local import config, plotting
+from pandastable_local import config
 # ####### Own Module ###########
 from modified_app import Minijmp_pre
 from modified_table import MTable as Table
-from plots import plot_viewer
+from plot_store import PlotStoreMixin
 from txt_output import txt_viewer
 from fit_dialog import LinearFitDialog, CorrelationDialog, OrthoFitDialog, ResidDialog, MCorDialog
 from basic_dialogs import DescribeDialog, NormTestDialog, CIDialog, MultiDescribeDialog, FitDistDialog
@@ -24,7 +22,7 @@ from sb_misc_dialog import countPlotDialog, linePlotDialog, dotPlotDialog
 from dist_plot_dialog import displayProbDialog, displayProb2xDialog
 
 
-class Minijmp(Minijmp_pre):
+class Minijmp(PlotStoreMixin, Minijmp_pre):
     """Basic test frame for the table"""
 
     def __init__(self, parent=None):
@@ -56,6 +54,7 @@ class Minijmp(Minijmp_pre):
         self.clipboarddf = None
         self.projopen = False
         self.plots = dict()
+        self.plot_source = None  # title of the dialog now plotting
         self.table.tOut = None
 
         self.main.protocol('WM_DELETE_WINDOW', self.quit)
@@ -209,10 +208,10 @@ class Minijmp(Minijmp_pre):
             '30sep': '',
             '32Display Probability': {'cmd': self.distDPPlot},
             '33Prob. Plot Compare': {'cmd': self.dist2XPlot},
-            '02sep': '', '50sep': '', '60sep': ''}
+            '02sep': '', '50sep': ''}
         self.plots_menu = self.createPulldown(self.menu, self.plots_menu)
         self.menu.add_cascade(label='Plots', menu=self.plots_menu['var'])
-        self.plot_menu_orig_len = len(self.plots_menu)
+        self.add_stored_plots_menu()
 
         self.debug_menu = {
             '01Print DF': {'cmd': self.printDF},
@@ -276,62 +275,6 @@ class Minijmp(Minijmp_pre):
 
     def getCurrentTable(self):
         return self.table
-
-    def addPlot(self):
-        """Store the current plot so it can be re-loaded"""
-
-        #  name = self.getCurrentSheet()
-        #  table = self.sheets[name]
-        table = self.getCurrentTable()
-        fig = table.pf.fig
-        t = time.strftime("%H:%M:%S")
-        label = t
-        # dump and reload the figure to get a new object
-        p = pickle.dumps(fig)
-        fig = pickle.loads(p)
-        self.plots[label] = fig
-
-        def func(label):
-            fig = self.plots[label]
-            win = Toplevel()
-            win.title(label)
-            plotting.addFigure(win, fig)
-
-        menu = self.plots_menu['var']
-        menu.add_command(label=label, command=lambda: func(label))
-        return
-
-    def updatePlotsMenu(self, clear=True):
-        """Clear stored plots"""
-
-        if clear:
-            self.plots = {}
-        menu = self.plots_menu['var']
-        menu.delete(self.plot_menu_orig_len - 1, menu.index(END))
-        return
-
-    def plot_selected(self):
-        if hasattr(self.table, 'pf') and self.table.pf is not None:
-            self.addPlot()
-            self.table.pf.close()
-        self._call('plotSelected')
-        return
-
-    def showPlotViewer(self, parent=None, figsize=(10, 7), save_last=True):
-        """Create plot frame"""
-
-        if hasattr(self.table, 'pf') and self.table.pf is not None:
-            if save_last:
-                self.addPlot()
-            self.table.pf.close()
-
-        self.table.pf = plot_viewer(
-            table=self.table,
-            parent=parent,
-            figsize=figsize)
-        if hasattr(self.table, 'child') and self.table.child is not None:
-            self.table.child.pf = self.table.pf
-        return self.table.pf
 
     def print(self, txt, end="\n"):
         if self.table.tOut is None:
