@@ -32,26 +32,83 @@ A quick overview of available functions (as of version |version|) is shown below
 Documentation
 -------------
 
-For installation instructions, see below. For usage guidelines, please refer to `the manual <https://minijmp.readthedocs.io/en/latest/>`_ (under construction).
+For installation instructions, see below. For usage guidelines, please refer to `the manual <https://minijmp.readthedocs.io/en/latest/>`_ (currently under construction).
 
-Installation
-------------
+Download and Run
+----------------
 
-Currently, the only available method is to download the `source code <https://github.com/garrydu/Minijmp/tree/main>`_ and run it using Python 3.8. This approach works across all major platforms (**Linux, Windows, and MacOS**). Compiled releases will be available in the future.
+Ready-to-run programs are on the `Releases page <https://github.com/garrydu/Minijmp/releases>`_. They include Python and every library, so nothing else needs to be installed.
 
-It is highly recommended to run Minijmp in a **VIRTUAL ENV**. The software requires specific Numpy versions compatible with Scipy. (Note: Virtual environment activation instructions are not included here.)
+.. list-table::
+   :header-rows: 1
 
-Install the required python libraries::
+   * - System
+     - Processor
+     - File
+   * - Windows
+     - Intel / AMD (x64); also runs on ARM (e.g. Snapdragon) through emulation
+     - `Minijmp-windows-x64.zip <https://github.com/garrydu/Minijmp/releases/latest/download/Minijmp-windows-x64.zip>`_
+   * - macOS
+     - Apple Silicon (M1 and later)
+     - `Minijmp-macos-arm64.zip <https://github.com/garrydu/Minijmp/releases/latest/download/Minijmp-macos-arm64.zip>`_
+   * - macOS
+     - Intel
+     - `Minijmp-macos-x64.zip <https://github.com/garrydu/Minijmp/releases/latest/download/Minijmp-macos-x64.zip>`_
+   * - Linux
+     - x64
+     - `Minijmp-linux-x64.tar.xz <https://github.com/garrydu/Minijmp/releases/latest/download/Minijmp-linux-x64.tar.xz>`_
+   * - Linux
+     - ARM64
+     - `Minijmp-linux-arm64.tar.xz <https://github.com/garrydu/Minijmp/releases/latest/download/Minijmp-linux-arm64.tar.xz>`_
+
+The links above download the latest stable release. The **nightly** pre-release on the same page is rebuilt from every change to the code and may contain untested features.
+
+Windows
+~~~~~~~
+
+1. Unzip the file and open the ``Minijmp`` folder.
+2. Double-click ``Minijmp.exe``.
+3. The program is not code-signed, so Windows may show "Windows protected your PC". Click **More info**, then **Run anyway**. This is needed only the first time.
+
+macOS
+~~~~~
+
+1. Unzip the file.
+2. Move ``Minijmp.app`` to the Applications folder.
+3. Double-click ``Minijmp.app``. The program is not signed by Apple, so macOS says it cannot verify the developer. Click **Done**.
+4. Open **System Settings > Privacy & Security**, scroll down to the message about Minijmp and click **Open Anyway**, then confirm with your password. This is needed only the first time.
+
+Alternatively, in Terminal::
+
+    xattr -dr com.apple.quarantine /Applications/Minijmp.app
+
+Linux
+~~~~~
+
+::
+
+    tar -xJf Minijmp-linux-x64.tar.xz
+    ./Minijmp/Minijmp
+
+The packaged program keeps its settings in ``~/.minijmp``.
+
+Run from Source
+---------------
+
+Running from the `source code <https://github.com/garrydu/Minijmp/tree/main>`_ works on all major platforms (**Linux, Windows, and macOS**) with Python 3.13 (the tested version), and is the way to go for development.
+
+It is highly recommended to run Minijmp in a **virtual environment** (``.venv`` in the Minijmp folder is picked up automatically by ``start.py``). The software requires specific NumPy versions compatible with SciPy.
+
+::
 
     cd Minijmp
-    pip3 install -r requirements.txt
-
-Run the software::
-
-    cd Minijmp
+    python3 -m venv .venv
+    .venv/bin/pip install -r requirements.txt      # Windows: .venv\Scripts\pip install -r requirements.txt
     python3 start.py
+
+On macOS with Homebrew Python, first run ``brew install python-tk`` so that Tk is 8.6 or newer; older Tk fails with ``couldn't recognize image data``. The python.org installer already includes a suitable Tk.
 
 Dependencies
 ~~~~~~~~~~~~
 
-The code requires Python 3.8.10 or higher (however known issues with 3.12 loading tk). PandasTable is already included in the source code. Due to significant modifications to the original PandasTable class, it's maintained within the package to avoid code complexity. For all other dependencies, please refer to the requirements.txt file.
+Python 3.13 is the tested version (the standalone builds use it). PandasTable is included in the source code: it has been modified heavily, so it is kept inside the package. The other dependencies are listed in requirements.txt.
