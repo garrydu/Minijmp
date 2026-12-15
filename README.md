@@ -40,13 +40,13 @@ The links above download the latest stable release. The **nightly** pre-release 
 ### Windows
 
 1. Unzip the file and open the `Minijmp` folder.
-2. Double-click `Minijmp.exe`.
+2. Double-click `Minijmp.exe`. Example data files are in the `sample_data` folder next to it.
 3. The program is not code-signed, so Windows may show "Windows protected your PC". Click **More info**, then **Run anyway**. This is needed only the first time.
 
 ### macOS
 
-1. Unzip the file.
-2. Move `Minijmp.app` to the Applications folder.
+1. Unzip the file. The `Minijmp` folder holds `Minijmp.app` and a `sample_data` folder of example data files.
+2. Move `Minijmp.app` to the Applications folder (keep `sample_data` wherever you like).
 3. Double-click `Minijmp.app`. The program is not signed by Apple, so macOS says it cannot verify the developer. Click **Done**.
 4. Open **System Settings > Privacy & Security**, scroll down to the message about Minijmp and click **Open Anyway**, then confirm with your password. This is needed only the first time.
 
@@ -62,6 +62,8 @@ xattr -dr com.apple.quarantine /Applications/Minijmp.app
 tar -xJf Minijmp-linux-x64.tar.xz
 ./Minijmp/Minijmp
 ```
+
+Example data files are in `Minijmp/sample_data`.
 
 The packaged program keeps its settings in `~/.minijmp`.
 

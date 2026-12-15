@@ -13,6 +13,7 @@ on:
       - 'requirements.txt'
       - 'minijmp.spec'
       - 'icon/**'
+      - 'sample_data/**'
       - '.github/workflows/**'
     tags: ['v*']            # path filters are not applied to tag pushes
   workflow_dispatch:
@@ -84,16 +85,26 @@ jobs:
           $p = Start-Process dist\Minijmp\Minijmp.exe -ArgumentList '--smoke-test' -Wait -PassThru
           if ($p.ExitCode -ne 0) { throw "smoke test exit code $($p.ExitCode)" }
 
+      # Every archive unpacks to a Minijmp folder holding the program and the
+      # sample_data folder next to it.
       - name: Package (Linux)
         if: runner.os == 'Linux'
-        run: tar -C dist -cJf Minijmp-${{ matrix.name }}.tar.xz Minijmp
+        run: |
+          cp -R sample_data dist/Minijmp/
+          tar -C dist -cJf Minijmp-${{ matrix.name }}.tar.xz Minijmp
       - name: Package (macOS)
         if: runner.os == 'macOS'
-        run: ditto -c -k --keepParent dist/Minijmp.app Minijmp-${{ matrix.name }}.zip
+        run: |
+          mkdir -p pkg/Minijmp
+          mv dist/Minijmp.app pkg/Minijmp/
+          cp -R sample_data pkg/Minijmp/
+          ditto -c -k --keepParent pkg/Minijmp Minijmp-${{ matrix.name }}.zip
       - name: Package (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
-        run: 7z a -tzip -mx=9 Minijmp-${{ matrix.name }}.zip .\dist\Minijmp
+        run: |
+          Copy-Item -Recurse sample_data dist\Minijmp\sample_data
+          7z a -tzip -mx=9 Minijmp-${{ matrix.name }}.zip .\dist\Minijmp
 
       - uses: actions/upload-artifact@v6
         with:
